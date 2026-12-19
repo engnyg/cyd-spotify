@@ -386,6 +386,14 @@ struct ThumbSlot {
 };
 ThumbSlot slots[kThumbSlots];
 uint8_t next_slot = 0;
+
+// A thumbnail image may be deleted (row dropped, screen left) while its download is in flight:
+// forget it so the late "loaded" event never touches a freed object.
+void on_thumb_deleted(lv_event_t* e) {
+  lv_obj_t* img = lv_event_get_target_obj(e);
+  for (auto& s : slots)
+    if (s.img == img) s = ThumbSlot{};
+}
 }  // namespace
 
 void ui_thumbs_reset() {
@@ -400,6 +408,9 @@ void ui_thumb_request(lv_obj_t* img, const std::string& url) {
   }
   uint8_t s = next_slot;
   next_slot = uint8_t((next_slot + 1) % kThumbSlots);
+  bool tracked = false;
+  for (auto& slot : slots) tracked |= slot.img == img;
+  if (!tracked) lv_obj_add_event_cb(img, on_thumb_deleted, LV_EVENT_DELETE, nullptr);
   slots[s].img = img;
   slots[s].url = url;
   lv_image_set_src(img, images_thumb(s));
@@ -415,7 +426,7 @@ void ui_thumbs_on_loaded(int slotPlusOne) {
   int s = slotPlusOne - 1;
   if (s < 0 || s >= kThumbSlots) return;
   images_mark_updated(slotPlusOne);
-  if (slots[s].img && lv_obj_is_valid(slots[s].img)) {
+  if (slots[s].img) {
     lv_obj_set_style_image_opa(slots[s].img, LV_OPA_COVER, 0);
     lv_obj_invalidate(slots[s].img);
   }

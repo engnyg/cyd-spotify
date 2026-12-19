@@ -181,7 +181,7 @@ ApiResult Api::setLiked(const std::string& uri, bool liked) {
 ApiResult Api::myPlaylists(uint32_t offset, sp::Page& out) {
   out = sp::Page{};
   Sink s(pageParser(out, sp::PageKind::MyPlaylists));
-  return call("GET", "/v1/me/playlists?limit=50&offset=" + std::to_string(offset), "", &s);
+  return call("GET", "/v1/me/playlists?limit=20&offset=" + std::to_string(offset), "", &s);
 }
 
 ApiResult Api::playlist(const std::string& id, sp::DetailHeader& out) {
@@ -194,7 +194,7 @@ ApiResult Api::playlistItems(const std::string& id, uint32_t offset, sp::Page& o
   out = sp::Page{};
   Sink s(pageParser(out, sp::PageKind::PlaylistItems));
   return call("GET",
-              "/v1/playlists/" + id + "/items?limit=50&additional_types=track&offset=" + std::to_string(offset) +
+              "/v1/playlists/" + id + "/items?limit=20&additional_types=track&offset=" + std::to_string(offset) +
                   "&fields=" + enc(kPlaylistItemFields),
               "", &s);
 }
@@ -202,13 +202,13 @@ ApiResult Api::playlistItems(const std::string& id, uint32_t offset, sp::Page& o
 ApiResult Api::savedTracks(uint32_t offset, sp::Page& out) {
   out = sp::Page{};
   Sink s(pageParser(out, sp::PageKind::SavedTracks));
-  return call("GET", "/v1/me/tracks?limit=50&offset=" + std::to_string(offset), "", &s);
+  return call("GET", "/v1/me/tracks?limit=20&offset=" + std::to_string(offset), "", &s);
 }
 
 ApiResult Api::recentlyPlayed(sp::Page& out) {
   out = sp::Page{};
   Sink s(pageParser(out, sp::PageKind::RecentlyPlayed));
-  return call("GET", std::string(kPlayer) + "/recently-played?limit=50", "", &s);
+  return call("GET", std::string(kPlayer) + "/recently-played?limit=30", "", &s);
 }
 
 ApiResult Api::album(const std::string& id, sp::DetailHeader& out) {
@@ -220,7 +220,7 @@ ApiResult Api::album(const std::string& id, sp::DetailHeader& out) {
 ApiResult Api::albumTracks(const std::string& id, uint32_t offset, sp::Page& out) {
   out = sp::Page{};
   Sink s(pageParser(out, sp::PageKind::AlbumTracks));
-  return call("GET", "/v1/albums/" + id + "/tracks?limit=50&offset=" + std::to_string(offset), "", &s);
+  return call("GET", "/v1/albums/" + id + "/tracks?limit=20&offset=" + std::to_string(offset), "", &s);
 }
 
 ApiResult Api::artist(const std::string& id, sp::DetailHeader& out) {

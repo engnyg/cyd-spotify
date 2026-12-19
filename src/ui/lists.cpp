@@ -9,7 +9,7 @@
 #include "ui.h"
 
 namespace {
-constexpr size_t kMaxRows = 60;  // older rows are dropped to bound LVGL memory
+constexpr size_t kMaxRows = 40;  // older rows are dropped to bound LVGL memory
 
 // A scrolling list backed by rows, with "load more" and thumbnails.
 struct PagedList {
