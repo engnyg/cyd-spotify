@@ -1,71 +1,124 @@
-// Bring-up firmware (Task 2): test pattern + touch calibration + heap log.
+// Prototype firmware (Task 3): WiFi + TLS + cover decode with heap measurements.
 // Replaced by the real app in Task 15.
 #include <Arduino.h>
+#include <WiFi.h>
 #include <lvgl.h>
 
+#include "app/images.h"
+#include "app_config.h"
 #include "hw/display.h"
 #include "hw/touch.h"
 #include "hw/touch_calib.h"
+#include "secrets.h"
+#include "sys/https.h"
 #include "sys/storage.h"
 
 namespace {
-lv_obj_t* touch_dot = nullptr;
-uint32_t last_heap_log = 0;
+Https https;
+lv_obj_t* status_label = nullptr;
+lv_obj_t* cover_img = nullptr;
+lv_obj_t* thumb_img = nullptr;
+uint32_t heap_min_seen = UINT32_MAX;
 
-void add_block(lv_obj_t* parent, int x, uint32_t color, const char* name) {
-  lv_obj_t* b = lv_obj_create(parent);
-  lv_obj_remove_style_all(b);
-  lv_obj_set_style_bg_opa(b, LV_OPA_COVER, 0);
-  lv_obj_set_style_bg_color(b, lv_color_hex(color), 0);
-  lv_obj_set_style_border_color(b, lv_color_hex(0x808080), 0);
-  lv_obj_set_style_border_width(b, 1, 0);
-  lv_obj_set_pos(b, x, 40);
-  lv_obj_set_size(b, 56, 70);
-  lv_obj_t* l = lv_label_create(parent);
-  lv_label_set_text(l, name);
-  lv_obj_set_style_text_color(l, lv_color_white(), 0);
-  lv_obj_set_pos(l, x + 4, 116);
+void log_heap(const char* stage) {
+  uint32_t freeh = ESP.getFreeHeap(), minh = ESP.getMinFreeHeap(), largest = ESP.getMaxAllocHeap();
+  if (minh < heap_min_seen) heap_min_seen = minh;
+  Serial.printf("[heap] %-14s free=%u min=%u largest=%u\n", stage, (unsigned)freeh, (unsigned)minh,
+                (unsigned)largest);
 }
 
-void on_screen_touch(lv_event_t*) {
-  lv_indev_t* indev = lv_indev_active();
-  if (!indev) return;
-  lv_point_t p;
-  lv_indev_get_point(indev, &p);
-  lv_obj_set_pos(touch_dot, p.x - 6, p.y - 6);
-  lv_obj_set_hidden(touch_dot, false);
-  Serial.printf("touch x=%d y=%d\n", (int)p.x, (int)p.y);
+void status(const char* text) {
+  Serial.printf("[status] %s\n", text);
+  lv_label_set_text(status_label, text);
+  for (int i = 0; i < 5; ++i) {
+    display_tick();
+    delay(5);
+  }
 }
 
-void build_test_pattern() {
+void build_screen() {
   lv_obj_t* scr = lv_screen_active();
-  lv_obj_set_style_bg_color(scr, lv_color_hex(0x404040), 0);
-  lv_obj_t* tl = lv_label_create(scr);
-  lv_label_set_text(tl, "TOP-LEFT");
-  lv_obj_set_style_text_color(tl, lv_color_white(), 0);
-  lv_obj_set_pos(tl, 4, 4);
+  lv_obj_set_style_bg_color(scr, lv_color_hex(0x121212), 0);
+  cover_img = lv_image_create(scr);
+  lv_image_set_src(cover_img, images_cover());
+  lv_obj_set_pos(cover_img, 10, 10);
+  thumb_img = lv_image_create(scr);
+  lv_image_set_src(thumb_img, images_thumb(0));
+  lv_obj_set_pos(thumb_img, 154, 10);
+  status_label = lv_label_create(scr);
+  lv_obj_set_style_text_color(status_label, lv_color_white(), 0);
+  lv_obj_set_width(status_label, 300);
+  lv_obj_set_pos(status_label, 10, 160);
+  lv_label_set_text(status_label, "booting");
+}
 
-  add_block(scr, 8, 0xFF0000, "RED");
-  add_block(scr, 70, 0x00FF00, "GREEN");
-  add_block(scr, 132, 0x0000FF, "BLUE");
-  add_block(scr, 194, 0xFFFFFF, "WHITE");
-  add_block(scr, 256, 0x000000, "BLACK");
+bool connect_wifi() {
+  WiFi.mode(WIFI_STA);
+  WiFi.setSleep(false);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  uint32_t start = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {
+    display_tick();
+    delay(50);
+  }
+  return WiFi.status() == WL_CONNECTED;
+}
 
-  lv_obj_t* hint = lv_label_create(scr);
-  lv_label_set_text(hint, "Touch anywhere: a yellow dot follows");
-  lv_obj_set_style_text_color(hint, lv_color_white(), 0);
-  lv_obj_set_pos(hint, 8, 190);
+bool sync_time() {
+  configTzTime(cfg::kTimeZone, "pool.ntp.org", "time.google.com");
+  uint32_t start = millis();
+  while (time(nullptr) < 1700000000 && millis() - start < 15000) {
+    display_tick();
+    delay(100);
+  }
+  return time(nullptr) >= 1700000000;
+}
 
-  touch_dot = lv_obj_create(scr);
-  lv_obj_remove_style_all(touch_dot);
-  lv_obj_set_size(touch_dot, 12, 12);
-  lv_obj_set_style_radius(touch_dot, LV_RADIUS_CIRCLE, 0);
-  lv_obj_set_style_bg_opa(touch_dot, LV_OPA_COVER, 0);
-  lv_obj_set_style_bg_color(touch_dot, lv_color_hex(0xFFFF00), 0);
-  lv_obj_set_hidden(touch_dot, true);
+void run_prototype() {
+  log_heap("boot");
+  status("WiFi connecting...");
+  if (!connect_wifi()) {
+    status("WiFi FAILED");
+    return;
+  }
+  Serial.printf("[wifi] ip=%s rssi=%d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+  log_heap("wifi");
+  status("Time sync...");
+  if (!sync_time()) {
+    status("SNTP FAILED");
+    return;
+  }
+  log_heap("sntp");
 
-  lv_obj_add_event_cb(scr, on_screen_touch, LV_EVENT_PRESSING, nullptr);
-  lv_obj_add_event_cb(scr, on_screen_touch, LV_EVENT_PRESSED, nullptr);
+  status("api.spotify.com ...");
+  if (https.begin(cfg::kApiHost)) {
+    int st = https.request("GET", "/v1/me", nullptr, nullptr, nullptr, nullptr);
+    Serial.printf("[api] GET /v1/me -> %d %s\n", st, st == 401 ? "(api 401 ok)" : "");
+    log_heap("api tls");
+    st = https.request("GET", "/v1/me", nullptr, nullptr, nullptr, nullptr);
+    Serial.printf("[api] keep-alive GET /v1/me -> %d reused=%d\n", st, https.reused());
+  } else {
+    Serial.println("[api] TLS connect failed");
+  }
+
+  status("Cover download...");
+  for (int i = 0; i < 3; ++i) {
+    uint32_t t0 = millis();
+    bool ok = images_load_cover(https, cfg::kDevCoverUrl);
+    Serial.printf("[img] cover #%d ok=%d in %lu ms\n", i, ok, (unsigned long)(millis() - t0));
+    log_heap("cover");
+  }
+  lv_obj_invalidate(cover_img);
+  uint32_t t1 = millis();
+  bool tok = images_load_thumb(https, cfg::kDevThumbUrl, 0);
+  Serial.printf("[img] thumb ok=%d in %lu ms\n", tok, (unsigned long)(millis() - t1));
+  lv_obj_invalidate(thumb_img);
+  log_heap("thumb");
+  https.close();
+  log_heap("closed");
+  char buf[96];
+  snprintf(buf, sizeof(buf), "Done. heap min=%u largest=%u", (unsigned)heap_min_seen, (unsigned)ESP.getMaxAllocHeap());
+  status(buf);
 }
 }  // namespace
 
@@ -77,25 +130,18 @@ void setup() {
   display_init();
   int rx, ry;
   bool held = display_touch_raw(rx, ry);  // touching the screen at boot forces recalibration
-  if (held || !touch_calib_load()) {
-    Serial.println("touch calibration: tap the 4 crosses");
-    touch_calib_run();
-  }
-  build_test_pattern();
+  if (held || !touch_calib_load()) touch_calib_run();
+  images_init();
+  build_screen();
+  run_prototype();
 }
 
 void loop() {
   display_tick();
-  static uint32_t last_touch_log = 0;
-  int rx, ry, rz;
-  if (millis() - last_touch_log > 200 && touch::read_raw(rx, ry, rz)) {
-    last_touch_log = millis();
-    Serial.printf("raw touch x=%d y=%d z=%d\n", rx, ry, rz);
-  }
-  if (millis() - last_heap_log > 2000) {
-    last_heap_log = millis();
-    Serial.printf("heap free=%u min=%u largest=%u\n", (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMinFreeHeap(),
-                  (unsigned)ESP.getMaxAllocHeap());
+  static uint32_t last = 0;
+  if (millis() - last > 5000) {
+    last = millis();
+    log_heap("idle");
   }
   delay(5);
 }

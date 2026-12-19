@@ -1,0 +1,153 @@
+#include "images.h"
+
+#include <Arduino.h>
+
+#include <cstring>
+
+#include "sys/https.h"
+
+extern "C" {
+#include "tjpgd.h"
+}
+
+namespace {
+uint16_t cover_px[kCoverSize * kCoverSize];
+uint16_t thumb_px[kThumbSlots][kThumbSize * kThumbSize];
+lv_image_dsc_t cover_dsc;
+lv_image_dsc_t thumb_dsc[kThumbSlots];
+alignas(4) uint8_t jd_pool[4096];
+
+void init_dsc(lv_image_dsc_t& d, uint16_t* px, int size) {
+  memset(&d, 0, sizeof(d));
+  d.header.magic = LV_IMAGE_HEADER_MAGIC;
+  d.header.cf = LV_COLOR_FORMAT_RGB565;
+  d.header.w = size;
+  d.header.h = size;
+  d.header.stride = size * 2;
+  d.data_size = size * size * 2;
+  d.data = reinterpret_cast<const uint8_t*>(px);
+}
+
+struct DecodeCtx {
+  Stream* in;
+  uint16_t* dst;
+  int size;      // target square size
+  int offX, offY;  // crop offset in the scaled image
+};
+
+size_t in_func(JDEC* jd, uint8_t* buf, size_t len) {
+  auto* ctx = static_cast<DecodeCtx*>(jd->device);
+  if (buf) return ctx->in->readBytes(reinterpret_cast<char*>(buf), len);
+  // Skip len bytes.
+  uint8_t tmp[64];
+  size_t skipped = 0;
+  while (skipped < len) {
+    size_t n = len - skipped < sizeof(tmp) ? len - skipped : sizeof(tmp);
+    size_t r = ctx->in->readBytes(reinterpret_cast<char*>(tmp), n);
+    if (!r) break;
+    skipped += r;
+  }
+  return skipped;
+}
+
+int out_func(JDEC* jd, void* bitmap, JRECT* rect) {
+  auto* ctx = static_cast<DecodeCtx*>(jd->device);
+  const uint16_t* src = static_cast<const uint16_t*>(bitmap);
+  const int rw = rect->right - rect->left + 1;
+  for (int y = rect->top; y <= rect->bottom; ++y) {
+    int dy = y - ctx->offY;
+    if (dy < 0 || dy >= ctx->size) continue;
+    for (int x = rect->left; x <= rect->right; ++x) {
+      int dx = x - ctx->offX;
+      if (dx < 0 || dx >= ctx->size) continue;
+      ctx->dst[dy * ctx->size + dx] = src[(y - rect->top) * rw + (x - rect->left)];
+    }
+  }
+  return 1;
+}
+
+class JpegSink : public ResponseSink {
+ public:
+  JpegSink(uint16_t* dst, int size) : dst_(dst), size_(size) {}
+  bool ok = false;
+  void onBody(int status, Stream& body) override {
+    if (status != 200) return;
+    DecodeCtx ctx{&body, dst_, size_, 0, 0};
+    JDEC jd;
+    JRESULT r = jd_prepare(&jd, in_func, jd_pool, sizeof(jd_pool), &ctx);
+    if (r != JDR_OK) {
+      Serial.printf("[img] jd_prepare failed: %d\n", r);
+      return;
+    }
+    uint8_t scale = 0;
+    while (scale < 3 && (jd.width >> (scale + 1)) >= unsigned(size_) && (jd.height >> (scale + 1)) >= unsigned(size_))
+      ++scale;
+    ctx.offX = int((jd.width >> scale) - size_) / 2;
+    ctx.offY = int((jd.height >> scale) - size_) / 2;
+    if (ctx.offX < 0) ctx.offX = 0;
+    if (ctx.offY < 0) ctx.offY = 0;
+    r = jd_decomp(&jd, out_func, scale);
+    if (r != JDR_OK) {
+      Serial.printf("[img] jd_decomp failed: %d\n", r);
+      return;
+    }
+    ok = true;
+  }
+
+ private:
+  uint16_t* dst_;
+  int size_;
+};
+
+// "https://host/path" -> host, path. False if not https.
+bool split_url(const char* url, char* host, size_t hostLen, const char** path) {
+  const char* p = strstr(url, "://");
+  if (!p || strncmp(url, "https", 5) != 0) return false;
+  p += 3;
+  const char* slash = strchr(p, '/');
+  if (!slash) return false;
+  size_t n = size_t(slash - p);
+  if (n >= hostLen) return false;
+  memcpy(host, p, n);
+  host[n] = 0;
+  *path = slash;
+  return true;
+}
+
+bool load(Https& https, const char* url, uint16_t* dst, int size) {
+  char host[48];
+  const char* path;
+  if (!split_url(url, host, sizeof(host), &path)) return false;
+  if (!https.begin(host)) return false;
+  JpegSink sink(dst, size);
+  int status = https.request("GET", path, nullptr, nullptr, nullptr, &sink);
+  return status == 200 && sink.ok;
+}
+}  // namespace
+
+bool images_init() {
+  memset(cover_px, 0x20, sizeof(cover_px));
+  init_dsc(cover_dsc, cover_px, kCoverSize);
+  for (uint8_t i = 0; i < kThumbSlots; ++i) {
+    memset(thumb_px[i], 0x20, sizeof(thumb_px[i]));
+    init_dsc(thumb_dsc[i], thumb_px[i], kThumbSize);
+  }
+  return true;
+}
+
+bool images_load_cover(Https& https, const char* url) {
+  bool ok = load(https, url, cover_px, kCoverSize);
+  lv_image_cache_drop(&cover_dsc);
+  return ok;
+}
+
+const lv_image_dsc_t* images_cover() { return &cover_dsc; }
+
+bool images_load_thumb(Https& https, const char* url, uint8_t slot) {
+  if (slot >= kThumbSlots) return false;
+  bool ok = load(https, url, thumb_px[slot], kThumbSize);
+  lv_image_cache_drop(&thumb_dsc[slot]);
+  return ok;
+}
+
+const lv_image_dsc_t* images_thumb(uint8_t slot) { return slot < kThumbSlots ? &thumb_dsc[slot] : nullptr; }

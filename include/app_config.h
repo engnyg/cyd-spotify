@@ -20,6 +20,10 @@ inline constexpr const char* kScopes =
     "user-read-recently-played playlist-read-private playlist-read-collaborative "
     "user-library-read user-library-modify";
 
+// Public 300px cover used by the Task 3 prototype.
+inline constexpr const char* kDevCoverUrl = "https://i.scdn.co/image/ab67616d00001e02c3e9d7a6f66a31b4697d0a90";
+inline constexpr const char* kDevThumbUrl = "https://i.scdn.co/image/ab67616d00004851c3e9d7a6f66a31b4697d0a90";
+
 // Taipei time zone for all displayed dates.
 inline constexpr const char* kTimeZone = "CST-8";
 inline constexpr int64_t kTzOffsetSeconds = 8 * 3600;
