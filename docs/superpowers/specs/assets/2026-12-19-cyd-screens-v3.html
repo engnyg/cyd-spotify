@@ -1,0 +1,216 @@
+<style>
+  .grid{display:flex;flex-wrap:wrap;gap:18px 16px;justify-content:center;margin-top:8px}
+  .shot{width:416px}
+  .cap{font-size:.8rem;color:var(--text-secondary);margin-bottom:5px}
+  .cap b{color:var(--text-primary)}
+  .dev-wrap{width:416px;height:312px;overflow:hidden;border-radius:8px;box-shadow:0 0 0 5px #2a2a2a,0 6px 16px rgba(0,0,0,.35);background:#000}
+  .scr{width:320px;height:240px;transform:scale(1.3);transform-origin:0 0;background:#121212;color:#eee;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:14px;position:relative;overflow:hidden;line-height:1.25}
+  .row{display:flex;align-items:center}
+  .cover{background:linear-gradient(135deg,#6d8fb3,#2c3e57 60%,#d9a441);border-radius:4px;flex:none}
+  .c2{filter:hue-rotate(90deg)} .c3{filter:hue-rotate(200deg)} .c4{filter:hue-rotate(300deg)} .c5{filter:hue-rotate(40deg) saturate(.6)}
+  .t1{font-size:18px;font-weight:700;color:#fff}
+  .t2{font-size:14px;color:#b3b3b3}
+  .t3{font-size:11px;color:#8a8a8a}
+  .g{color:#1ed760}
+  .bar{height:4px;background:#404040;border-radius:2px;position:relative}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:#1ed760;border-radius:2px}
+  .ib{display:flex;align-items:center;justify-content:center;color:#ddd;flex:none}
+  .play{background:#fff;color:#000;border-radius:50%}
+  .sq{background:#2a2a2a;border-radius:6px}
+  .top{height:32px;display:flex;align-items:center;gap:6px;padding:0 6px;background:#181818;border-bottom:1px solid #262626}
+  .top .ttl{flex:1;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chips{display:flex;gap:5px;padding:5px 6px}
+  .chip{font-size:11px;padding:2px 9px;border-radius:10px;background:#2a2a2a;color:#ddd}
+  .chip.on{background:#1ed760;color:#000}
+  .li{display:flex;align-items:center;gap:8px;padding:0 8px;height:38px;border-bottom:1px solid #1d1d1d}
+  .li .m{min-width:0;flex:1}
+  .li .n{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{display:flex;align-items:center;gap:3px;font-size:12px;padding:4px 10px;border-radius:14px;background:#1ed760;color:#000;font-weight:700}
+  .pill.o{background:#2a2a2a;color:#eee;font-weight:400}
+  .kb{position:absolute;left:0;right:0;bottom:0;background:#1b1b1b;padding:2px}
+  .kr{display:flex;gap:2px;margin-bottom:2px}
+  .k{flex:1;height:30px;background:#3a3a3a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+  .k.f{background:#2a2a2a;font-size:11px;color:#ccc}
+  .k.go{background:#1ed760;color:#000;font-size:11px}
+  .inp{height:26px;margin:3px 4px;background:#2a2a2a;border-radius:4px;display:flex;align-items:center;gap:5px;padding:0 6px;font-size:14px}
+  .cand{height:24px;display:flex;align-items:center;padding:0 4px;background:#181818;border-bottom:1px solid #2a2a2a}
+  .cand span{padding:0 7px;font-size:16px;border-right:1px solid #2a2a2a}
+  .cand span:first-child{color:#1ed760}
+  .drawer .li{border:none;height:38px;font-size:15px;gap:10px}
+  .note{font-size:.85rem;color:var(--text-secondary);margin:4px 0 0}
+</style>
+
+<h2>CYD 遙控器：全部畫面（v3）</h2>
+<p class="subtitle">已改成：全螢幕播放 + 選單、大千注音鍵盤、圖示全部換成線條圖示（不是 emoji）。實機 320×240，這裡放大 1.3 倍。</p>
+
+<div class="grid">
+
+  <!-- 1 正在播放 -->
+  <div class="shot"><div class="cap"><b>① 正在播放</b>：開機後的主畫面</div>
+    <div class="dev-wrap"><div class="scr">
+      <div class="cover" style="position:absolute;left:10px;top:10px;width:132px;height:132px"></div>
+      <div style="position:absolute;left:154px;top:10px;right:42px">
+        <div class="t1">晴天</div>
+        <div class="t2" style="margin-top:4px">周杰倫</div>
+        <div class="t3" style="margin-top:3px">葉惠美</div>
+      </div>
+      <div class="ib sq" style="position:absolute;right:8px;top:8px;width:28px;height:28px"><i data-ic="menu" data-s="18"></i></div>
+      <div class="row t3" style="position:absolute;left:154px;top:96px;gap:4px"><i data-ic="phone" data-s="13"></i>我的 iPhone</div>
+      <div class="row" style="position:absolute;left:150px;top:114px;gap:8px">
+        <div class="ib" style="width:26px;height:26px;color:#1ed760"><i data-ic="shuffle" data-s="18"></i></div>
+        <div class="ib" style="width:26px;height:26px"><i data-ic="repeat" data-s="18"></i></div>
+      </div>
+      <div style="position:absolute;left:10px;right:10px;top:152px">
+        <div class="bar"><i style="width:38%"></i></div>
+        <div class="row t3" style="justify-content:space-between;margin-top:3px"><span>1:44</span><span>4:29</span></div>
+      </div>
+      <div class="row" style="position:absolute;left:8px;right:8px;top:182px;justify-content:space-around">
+        <div class="ib g" style="width:36px;height:36px"><i data-ic="heart" data-s="22"></i></div>
+        <div class="ib" style="width:40px;height:40px"><i data-ic="prev" data-s="28"></i></div>
+        <div class="ib play" style="width:48px;height:48px"><i data-ic="pause" data-s="28"></i></div>
+        <div class="ib" style="width:40px;height:40px"><i data-ic="next" data-s="28"></i></div>
+        <div class="ib" style="width:36px;height:36px"><i data-ic="vol" data-s="22"></i></div>
+      </div>
+    </div></div>
+    <p class="note">進度條可以點或拖來快轉。點音量圖示會跳出一條滑桿。</p>
+  </div>
+
+  <!-- 2 選單 -->
+  <div class="shot"><div class="cap"><b>② 點右上角選單</b>：從右邊滑出</div>
+    <div class="dev-wrap"><div class="scr">
+      <div style="position:absolute;inset:0;filter:brightness(.3)"><div class="cover" style="position:absolute;left:10px;top:10px;width:132px;height:132px"></div></div>
+      <div class="drawer" style="position:absolute;right:0;top:0;bottom:0;width:150px;background:#1e1e1e;border-left:1px solid #333;padding:6px 0">
+        <div class="li g"><i data-ic="note" data-s="18"></i>播放中</div>
+        <div class="li"><i data-ic="lib" data-s="18"></i>資料庫</div>
+        <div class="li"><i data-ic="search" data-s="18"></i>搜尋</div>
+        <div class="li"><i data-ic="devices" data-s="18"></i>裝置</div>
+        <div class="li"><i data-ic="gear" data-s="18"></i>設定</div>
+      </div>
+    </div></div>
+    <p class="note">點左邊暗掉的地方會關閉選單。</p>
+  </div>
+
+  <!-- 3 資料庫 -->
+  <div class="shot"><div class="cap"><b>③ 資料庫</b>：歌單／喜歡的歌／最近播放</div>
+    <div class="dev-wrap"><div class="scr">
+      <div class="top"><div class="ib" style="width:26px;height:26px"><i data-ic="menu" data-s="18"></i></div><div class="ttl">資料庫</div><div class="ib g" style="width:26px;height:26px"><i data-ic="note" data-s="18"></i></div></div>
+      <div class="chips"><span class="chip on">歌單</span><span class="chip">喜歡的歌</span><span class="chip">最近播放</span></div>
+      <div class="li"><div class="cover" style="width:30px;height:30px"></div><div class="m"><div class="n">開車聽的</div><div class="t3">歌單 · 86 首</div></div><i data-ic="chev" data-s="16"></i></div>
+      <div class="li"><div class="cover c3" style="width:30px;height:30px"></div><div class="m"><div class="n">讀書用 lo-fi</div><div class="t3">歌單 · 214 首</div></div><i data-ic="chev" data-s="16"></i></div>
+      <div class="li"><div class="cover c4" style="width:30px;height:30px"></div><div class="m"><div class="n">五月天精選</div><div class="t3">歌單 · 40 首</div></div><i data-ic="chev" data-s="16"></i></div>
+      <div class="li"><div class="cover c2" style="width:30px;height:30px"></div><div class="m"><div class="n">Daily Mix 1</div><div class="t3">Spotify · 只能整個播放</div></div><i data-ic="play" data-s="18"></i></div>
+    </div></div>
+    <p class="note">右上角的音符隨時跳回「正在播放」。上下滑動捲動清單。</p>
+  </div>
+
+  <!-- 4 歌單內容 -->
+  <div class="shot"><div class="cap"><b>④ 點進一個歌單</b></div>
+    <div class="dev-wrap"><div class="scr">
+      <div class="top"><div class="ib" style="width:26px;height:26px"><i data-ic="back" data-s="18"></i></div><div class="ttl">開車聽的</div><div class="ib g" style="width:26px;height:26px"><i data-ic="note" data-s="18"></i></div></div>
+      <div class="row" style="padding:6px 8px;gap:8px;border-bottom:1px solid #1d1d1d">
+        <div class="cover" style="width:44px;height:44px"></div>
+        <div style="flex:1"><div style="font-size:14px">開車聽的</div><div class="t3">86 首 · 5 小時 12 分</div></div>
+        <span class="pill"><i data-ic="play" data-s="14"></i>播放</span>
+        <span class="pill o"><i data-ic="shuffle" data-s="14"></i></span>
+      </div>
+      <div class="li"><div class="m"><div class="n g">晴天</div><div class="t3">周杰倫</div></div><span class="t3">4:29</span></div>
+      <div class="li"><div class="m"><div class="n">倔強</div><div class="t3">五月天</div></div><span class="t3">4:20</span></div>
+      <div class="li"><div class="m"><div class="n">夜に駆ける</div><div class="t3">YOASOBI</div></div><span class="t3">4:21</span></div>
+      <div class="li"><div class="m"><div class="n">Blinding Lights</div><div class="t3">The Weeknd</div></div><span class="t3">3:20</span></div>
+    </div></div>
+    <p class="note">點一首歌：從那首開始播整個歌單。長按：加入佇列。</p>
+  </div>
+
+  <!-- 5 搜尋鍵盤 -->
+  <div class="shot"><div class="cap"><b>⑤ 搜尋</b>：大千注音鍵盤</div>
+    <div class="dev-wrap"><div class="scr">
+      <div class="inp"><i data-ic="search" data-s="15" style="color:#888"></i><span>周<span style="border-bottom:2px solid #1ed760">ㄐㄧㄝˊ</span><span class="g">|</span></span></div>
+      <div class="cand"><span>傑</span><span>結</span><span>節</span><span>潔</span><span>杰</span><span>捷</span><span>劫</span><span style="border:none;color:#888"><i data-ic="chev" data-s="14"></i></span></div>
+      <div class="kb">
+        <div class="kr"><div class="k">ㄅ</div><div class="k">ㄉ</div><div class="k">ˇ</div><div class="k">ˋ</div><div class="k">ㄓ</div><div class="k">ˊ</div><div class="k">˙</div><div class="k">ㄚ</div><div class="k">ㄞ</div><div class="k">ㄢ</div><div class="k">ㄦ</div></div>
+        <div class="kr"><div class="k">ㄆ</div><div class="k">ㄊ</div><div class="k">ㄍ</div><div class="k">ㄐ</div><div class="k">ㄔ</div><div class="k">ㄗ</div><div class="k">ㄧ</div><div class="k">ㄛ</div><div class="k">ㄟ</div><div class="k">ㄣ</div><div class="k f"><i data-ic="bksp" data-s="16"></i></div></div>
+        <div class="kr"><div class="k">ㄇ</div><div class="k">ㄋ</div><div class="k">ㄎ</div><div class="k">ㄑ</div><div class="k">ㄕ</div><div class="k">ㄘ</div><div class="k">ㄨ</div><div class="k">ㄜ</div><div class="k">ㄠ</div><div class="k">ㄤ</div><div class="k f">清除</div></div>
+        <div class="kr"><div class="k">ㄈ</div><div class="k">ㄌ</div><div class="k">ㄏ</div><div class="k">ㄒ</div><div class="k">ㄖ</div><div class="k">ㄙ</div><div class="k">ㄩ</div><div class="k">ㄝ</div><div class="k">ㄡ</div><div class="k">ㄥ</div><div class="k f">取消</div></div>
+        <div class="kr"><div class="k f" style="flex:1.4">中/英</div><div class="k f" style="flex:1.2">123</div><div class="k f" style="flex:4">一聲（空白）</div><div class="k go" style="flex:2">搜尋</div></div>
+      </div>
+    </div></div>
+    <p class="note">「中/英」切到 QWERTY 英文鍵盤，「123」切數字和符號。</p>
+  </div>
+
+  <!-- 6 搜尋結果 -->
+  <div class="shot"><div class="cap"><b>⑥ 搜尋結果</b></div>
+    <div class="dev-wrap"><div class="scr">
+      <div class="top"><div class="ib" style="width:26px;height:26px"><i data-ic="back" data-s="18"></i></div><div class="inp" style="flex:1;margin:0;height:24px"><i data-ic="search" data-s="14" style="color:#888"></i>周杰倫</div><div class="ib g" style="width:26px;height:26px"><i data-ic="note" data-s="18"></i></div></div>
+      <div class="chips"><span class="chip on">歌曲</span><span class="chip">歌手</span><span class="chip">專輯</span><span class="chip">歌單</span></div>
+      <div class="li"><div class="cover" style="width:30px;height:30px"></div><div class="m"><div class="n">晴天</div><div class="t3">周杰倫 · 葉惠美</div></div></div>
+      <div class="li"><div class="cover c2" style="width:30px;height:30px"></div><div class="m"><div class="n">稻香</div><div class="t3">周杰倫 · 魔杰座</div></div></div>
+      <div class="li"><div class="cover c5" style="width:30px;height:30px"></div><div class="m"><div class="n">七里香</div><div class="t3">周杰倫 · 七里香</div></div></div>
+      <div class="li"><div class="cover c3" style="width:30px;height:30px"></div><div class="m"><div class="n">告白氣球</div><div class="t3">周杰倫 · 周杰倫的床邊故事</div></div></div>
+    </div></div>
+    <p class="note">點歌曲直接播放；點歌手／專輯／歌單會進到像 ④ 那樣的頁面。</p>
+  </div>
+
+  <!-- 7 裝置 -->
+  <div class="shot"><div class="cap"><b>⑦ 裝置</b>：選要在哪裡播</div>
+    <div class="dev-wrap"><div class="scr">
+      <div class="top"><div class="ib" style="width:26px;height:26px"><i data-ic="menu" data-s="18"></i></div><div class="ttl">播放裝置</div><div class="ib" style="width:26px;height:26px"><i data-ic="refresh" data-s="18"></i></div></div>
+      <div class="li g" style="height:42px"><i data-ic="phone" data-s="20"></i><div class="m"><div class="n">我的 iPhone</div><div class="t3 g">播放中</div></div><i data-ic="check" data-s="18"></i></div>
+      <div class="li" style="height:42px"><i data-ic="computer" data-s="20"></i><div class="m"><div class="n">辦公室電腦</div><div class="t3">電腦</div></div></div>
+      <div class="li" style="height:42px"><i data-ic="speaker" data-s="20"></i><div class="m"><div class="n">客廳電視</div><div class="t3">電視</div></div></div>
+      <div class="t3" style="padding:10px 10px;line-height:1.5">看不到你的手機？在手機上打開 Spotify 隨便播一首，再按右上角重新整理。</div>
+    </div></div>
+  </div>
+
+  <!-- 8 設定 -->
+  <div class="shot"><div class="cap"><b>⑧ 設定</b></div>
+    <div class="dev-wrap"><div class="scr">
+      <div class="top"><div class="ib" style="width:26px;height:26px"><i data-ic="menu" data-s="18"></i></div><div class="ttl">設定</div></div>
+      <div class="li"><i data-ic="wifi" data-s="18"></i><div class="m"><div class="n">WiFi</div><div class="t3">Home-5F · 訊號良好</div></div><i data-ic="chev" data-s="16"></i></div>
+      <div class="li"><i data-ic="bright" data-s="18"></i><div class="m"><div class="n">亮度</div><div class="bar" style="margin-top:5px;width:150px"><i style="width:70%"></i></div></div></div>
+      <div class="li"><i data-ic="touch" data-s="18"></i><div class="m"><div class="n">觸控校正</div></div><i data-ic="chev" data-s="16"></i></div>
+      <div class="li"><i data-ic="logout" data-s="18"></i><div class="m"><div class="n">登出 Spotify</div><div class="t3">已登入：你的帳號名稱</div></div></div>
+      <div class="t3" style="padding:6px 10px">版本 0.1.0 · 設定網頁：http://cyd.local</div>
+    </div></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var P={
+    play:"M8 5v14l11-7z",
+    pause:"M6 19h4V5H6v14zm8-14v14h4V5h-4z",
+    prev:"M6 6h2v12H6zm3.5 6l8.5 6V6z",
+    next:"M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z",
+    heart:"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+    vol:"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z",
+    menu:"M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z",
+    search:"M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
+    phone:"M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z",
+    lib:"M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5c0 1.38-1.12 2.5-2.5 2.5S10 13.88 10 12.5s1.12-2.5 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z",
+    note:"M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
+    shuffle:"M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z",
+    repeat:"M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z",
+    bksp:"M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.41 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.59 12 19 15.59z",
+    back:"M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
+    chev:"M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z",
+    devices:"M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z",
+    computer:"M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z",
+    speaker:"M17 2H7c-1.1 0-2 .9-2 1.99v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 2c1.1 0 2 .9 2 2s-.9 2-2 2c-1.11 0-2-.9-2-2s.89-2 2-2zm0 16c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z",
+    check:"M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",
+    refresh:"M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z",
+    wifi:"M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z",
+    bright:"M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z",
+    touch:"M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z",
+    gear:"M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z",
+    logout:"M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"
+  };
+  document.querySelectorAll('i[data-ic]').forEach(function(e){
+    var s=e.getAttribute('data-s')||18, st=e.getAttribute('style')||'';
+    var sp=document.createElement('span');
+    sp.setAttribute('style','display:inline-flex;flex:none;'+st);
+    sp.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="currentColor"><path d="'+P[e.getAttribute('data-ic')]+'"/></svg>';
+    e.replaceWith(sp);
+  });
+})();
+</script>
