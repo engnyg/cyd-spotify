@@ -102,10 +102,12 @@ class JpegSink : public ResponseSink {
   int size_;
 };
 
-// "https://host/path" -> host, path. False if not https.
+Https img_http(false);  // plain HTTP, separate from the API's TLS connection
+
+// "http(s)://host/path" -> host, path.
 bool split_url(const char* url, char* host, size_t hostLen, const char** path) {
   const char* p = strstr(url, "://");
-  if (!p || strncmp(url, "https", 5) != 0) return false;
+  if (!p) return false;
   p += 3;
   const char* slash = strchr(p, '/');
   if (!slash) return false;
@@ -117,14 +119,17 @@ bool split_url(const char* url, char* host, size_t hostLen, const char** path) {
   return true;
 }
 
-bool load(Https& https, const char* url, uint16_t* dst, int size) {
+bool load(const char* url, uint16_t* dst, int size) {
   char host[48];
   const char* path;
   if (!split_url(url, host, sizeof(host), &path)) return false;
-  if (!https.begin(host)) return false;
-  JpegSink sink(dst, size);
-  int status = https.request("GET", path, nullptr, nullptr, nullptr, &sink);
-  return status == 200 && sink.ok;
+  for (int attempt = 0; attempt < 2; ++attempt) {  // a stale keep-alive socket gets one retry
+    if (!img_http.begin(host)) return false;
+    JpegSink sink(dst, size);
+    int status = img_http.request("GET", path, nullptr, nullptr, nullptr, &sink);
+    if (status) return status == 200 && sink.ok;
+  }
+  return false;
 }
 }  // namespace
 
@@ -142,13 +147,13 @@ bool images_init() {
   return true;
 }
 
-bool images_load_cover(Https& https, const char* url) { return load(https, url, cover_px, kCoverSize); }
+bool images_load_cover(const char* url) { return load(url, cover_px, kCoverSize); }
 
 const lv_image_dsc_t* images_cover() { return &cover_dsc; }
 
-bool images_load_thumb(Https& https, const char* url, uint8_t slot) {
+bool images_load_thumb(const char* url, uint8_t slot) {
   if (slot >= kThumbSlots) return false;
-  return load(https, url, thumb_px[slot], kThumbSize);
+  return load(url, thumb_px[slot], kThumbSize);
 }
 
 void images_mark_updated(int which) {

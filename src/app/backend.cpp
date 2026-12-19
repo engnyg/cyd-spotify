@@ -106,7 +106,7 @@ void poll() {
   emit_playback();
   if (!pb.hasItem) return;
   if (itemChanged || pb.coverUrl300 != last_cover_url) {
-    if (!pb.coverUrl300.empty() && images_load_cover(https, pb.coverUrl300.c_str())) {
+    if (!pb.coverUrl300.empty() && images_load_cover(pb.coverUrl300.c_str())) {
       last_cover_url = pb.coverUrl300;
       emit(EvtType::Cover, 0);
     }
@@ -322,7 +322,7 @@ void run(const Command& c) {
     }
     case CmdType::Transfer: handle(api.transfer(c.s1)); after_control(); break;
     case CmdType::LoadThumb:
-      if (images_load_thumb(https, c.s1, uint8_t(c.a))) emit(EvtType::Cover, c.a + 1);
+      if (images_load_thumb(c.s1, uint8_t(c.a))) emit(EvtType::Cover, c.a + 1);
       break;
     default: break;
   }
@@ -367,8 +367,8 @@ void task(void*) {
 }  // namespace
 
 void backend_start() {
-  cmd_q = xQueueCreate(16, sizeof(Command));
-  evt_q = xQueueCreate(16, sizeof(Event));
+  cmd_q = xQueueCreate(10, sizeof(Command));
+  evt_q = xQueueCreate(12, sizeof(Event));
   last_activity = millis();
   xTaskCreatePinnedToCore(task, "net", kTaskStack, nullptr, 1, nullptr, 0);
 }

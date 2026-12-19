@@ -9,7 +9,7 @@
 
 namespace {
 constexpr int kBacklightPin = 21;
-constexpr int kBufLines = 20;
+constexpr int kBufLines = 10;
 lv_display_t* disp = nullptr;
 lv_indev_t* indev = nullptr;
 TouchFilter touch_filter = nullptr;

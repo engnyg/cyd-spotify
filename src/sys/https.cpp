@@ -136,15 +136,40 @@ void BodyStream::drain() {
 
 // ---------------- Https ----------------
 
+const char* Https::rootsFor(const char* host) {
+  if (!strcmp(host, "api.spotify.com")) return kCaApi;
+  if (!strcmp(host, "accounts.spotify.com")) return kCaAccounts;
+  return kSpotifyRootCAs;
+}
+
 bool Https::begin(const char* host) {
-  if (client_.connected() && strcmp(host_, host) == 0) return true;
+  if (c_->connected() && strcmp(host_, host) == 0) return true;
   close();
   strlcpy(host_, host, sizeof(host_));
-  client_.setCACert(kSpotifyRootCAs);
-  client_.setTimeout(kTimeoutMs / 1000);
-  if (!client_.connect(host, 443)) {
+  if (!tls_) {
+    plain_.setTimeout(kTimeoutMs / 1000);
+    if (!plain_.connect(host, 80)) {
+      Serial.printf("[http] connect %s failed\n", host);
+      host_[0] = 0;
+      return false;
+    }
+    requests_on_conn_ = 0;
+    return true;
+  }
+  Serial.printf("[https] connecting %s, heap free=%u largest=%u\n", host, (unsigned)ESP.getFreeHeap(),
+                (unsigned)ESP.getMaxAllocHeap());
+  secure_.setTimeout(kTimeoutMs / 1000);
+  const char* roots = rootsFor(host);
+  secure_.setCACert(roots);
+  bool ok = secure_.connect(host, 443);
+  if (!ok && roots != kSpotifyRootCAs) {  // the host may have moved to another of the known roots
+    secure_.stop();
+    secure_.setCACert(kSpotifyRootCAs);
+    ok = secure_.connect(host, 443);
+  }
+  if (!ok) {
     char err[128] = {};
-    client_.lastError(err, sizeof(err));
+    secure_.lastError(err, sizeof(err));
     Serial.printf("[https] connect %s failed: %s\n", host, err);
     host_[0] = 0;
     return false;
@@ -154,7 +179,7 @@ bool Https::begin(const char* host) {
 }
 
 void Https::close() {
-  client_.stop();
+  c_->stop();
   host_[0] = 0;
   requests_on_conn_ = 0;
 }
@@ -163,9 +188,9 @@ bool Https::readLine(char* buf, size_t len, uint32_t timeoutMs) {
   size_t n = 0;
   uint32_t start = millis();
   while (millis() - start < timeoutMs) {
-    int ch = client_.read();
+    int ch = c_->read();
     if (ch < 0) {
-      if (!client_.connected()) return false;
+      if (!c_->connected()) return false;
       delay(1);
       continue;
     }
@@ -181,19 +206,19 @@ bool Https::readLine(char* buf, size_t len, uint32_t timeoutMs) {
 int Https::request(const char* method, const char* path, const char* bearer, const char* contentType,
                    const char* body, ResponseSink* sink, int* retryAfterS) {
   if (retryAfterS) *retryAfterS = -1;
-  if (!host_[0] || !client_.connected()) return 0;
+  if (!host_[0] || !c_->connected()) return 0;
   reused_ = requests_on_conn_ > 0;
   ++requests_on_conn_;
 
   size_t bodyLen = body ? strlen(body) : 0;
-  client_.printf("%s %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: cyd-spotify/1\r\nConnection: keep-alive\r\n", method,
+  c_->printf("%s %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: cyd-spotify/1\r\nConnection: keep-alive\r\n", method,
                  path, host_);
-  client_.print("Accept-Encoding: identity\r\n");
-  if (bearer && *bearer) client_.printf("Authorization: Bearer %s\r\n", bearer);
-  if (contentType && *contentType) client_.printf("Content-Type: %s\r\n", contentType);
-  if (strcmp(method, "GET") != 0) client_.printf("Content-Length: %u\r\n", (unsigned)bodyLen);
-  client_.print("\r\n");
-  if (bodyLen) client_.write(reinterpret_cast<const uint8_t*>(body), bodyLen);
+  c_->print("Accept-Encoding: identity\r\n");
+  if (bearer && *bearer) c_->printf("Authorization: Bearer %s\r\n", bearer);
+  if (contentType && *contentType) c_->printf("Content-Type: %s\r\n", contentType);
+  if (strcmp(method, "GET") != 0) c_->printf("Content-Length: %u\r\n", (unsigned)bodyLen);
+  c_->print("\r\n");
+  if (bodyLen) c_->write(reinterpret_cast<const uint8_t*>(body), bodyLen);
 
   char line[256];
   if (!readLine(line, sizeof(line), kTimeoutMs)) {
@@ -227,7 +252,7 @@ int Https::request(const char* method, const char* path, const char* bearer, con
 
   bool hasBody = status != 204 && status != 304 && strcmp(method, "HEAD") != 0;
   if (hasBody) {
-    body_.reset(&client_, chunked, chunked ? 0 : contentLength);
+    body_.reset(c_, chunked, chunked ? 0 : contentLength);
     if (sink) sink->onBody(status, body_);
     body_.drain();
     if (!chunked && contentLength < 0) closeAfter = true;

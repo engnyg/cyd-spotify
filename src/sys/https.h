@@ -1,7 +1,8 @@
-// Minimal HTTPS/1.1 client with keep-alive, one connection at a time (spec 3.4, 6.7).
+// Minimal HTTP(S)/1.1 client with keep-alive, one connection per instance (spec 3.4, 6.7).
 #pragma once
 
 #include <Arduino.h>
+#include <NetworkClient.h>
 #include <NetworkClientSecure.h>
 
 // Body handed to a ResponseSink: de-chunks and stops at Content-Length, so parsers can
@@ -35,6 +36,8 @@ struct ResponseSink {
 
 class Https {
  public:
+  // tls = false: plain HTTP on port 80 (used for public cover images only).
+  explicit Https(bool tls = true) : tls_(tls) { c_ = tls ? static_cast<Client*>(&secure_) : &plain_; }
   // Connect (or keep) a TLS connection to host. Closes any connection to another host first.
   bool begin(const char* host);
   // Returns the HTTP status, or 0 on a transport error. retryAfterS is -1 when absent.
@@ -47,7 +50,11 @@ class Https {
 
  private:
   bool readLine(char* buf, size_t len, uint32_t timeoutMs);
-  NetworkClientSecure client_;
+  static const char* rootsFor(const char* host);
+  NetworkClientSecure secure_;
+  NetworkClient plain_;
+  Client* c_;
+  bool tls_;
   BodyStream body_;
   char host_[48] = {};
   bool reused_ = false;
