@@ -51,7 +51,7 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 | 觸控 | XPT2046 電阻式，**獨立的 SPI**：CLK 25、MOSI 32、MISO 39、CS 33、IRQ 36 |
 | 其他 | RGB LED（4、16、17，低電位亮）、光感 GPIO 34、microSD（VSPI）、喇叭 GPIO 26（本專案不用） |
 
-**使用者的板子是「USB-C + micro-USB 雙孔」版本**，所以預設建置環境是 `cyd2usb`（ST7789 + 反色）。網路上也有人回報，部分雙孔版本其實是 ILI9341 加反色。所以第一次燒錄要先跑一個測試圖案（紅綠藍色塊和文字方向），確認驅動和顏色都正確，再往下做。兩個環境之間要能很容易切換。
+**使用者的板子是「USB-C + micro-USB 雙孔」版本。** 實機測試確認它是 **ILI9341、不開反相（INVOFF）、BGR 色序**，橫向用 MADCTL 0x20。這跟 Bruce 韌體的 `CYD-2USB` 設定一致。原本寫的「ST7789 + 反色」是錯的，已經更正。這片面板讀不出控制器 ID（MISO 沒有回應）。`cyd2usb` 和 `cyd` 兩個環境目前設定相同，保留兩個是為了以後調整。
 
 ### 3.2 Spotify Web API（2026-12 的現況）
 
@@ -71,12 +71,12 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 |---|---|
 | Arduino 核心 + WiFi + TLS + HTTP + WebServer + mDNS + DNS | ~1.2 MB |
 | LVGL 9 + 程式本身 | ~0.4 MB |
-| 中日韓字型 16 px、2 bpp、壓縮（約 2 萬字） | ~1.0 MB |
+| 中日文字型 16 px、2 bpp、壓縮（約 2.2 萬字） | ~1.0 MB |
 | 英文字型（多種大小）+ 圖示字型 | ~0.1 MB |
 | 注音字表 + 詞庫 | ≤0.5 MB |
 | **合計** | **~3.2 MB** |
 
-結論：放不下 OTA 需要的兩個 app 分割區。改用單一大 app 分割區（約 3.8 MB）加 NVS。如果超出預算，**依序**刪減：先把詞庫縮到 3 萬詞，再刪掉常用 3,500 字以外的簡體字，最後才刪韓文。
+結論：放不下 OTA 需要的兩個 app 分割區。改用單一大 app 分割區（約 3.8 MB）加 NVS。如果超出預算，**依序**刪減：先把詞庫縮到 3 萬詞，再縮小漢字範圍（只留 Big5 和 GB2312 收錄的字）。
 
 ### 3.4 RAM 預算（沒有 PSRAM，這是最大的風險）
 
@@ -171,8 +171,8 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 | 喜歡的歌 | `GET /me/tracks?limit=50&offset=` |
 | 最近播放 | `GET /me/player/recently-played?limit=50` |
 | 專輯 | `GET /albums/{id}`、`GET /albums/{id}/tracks` |
-| 歌手 | `GET /artists/{id}`、`GET /artists/{id}/albums?include_groups=album,single` |
-| 搜尋 | `GET /search?q=&type=track,artist,album,playlist&limit=10&offset=&market=from_token` |
+| 歌手 | `GET /artists/{id}`、`GET /artists/{id}/albums?include_groups=album,single&limit=10&offset=`（`limit` 上限 10，實測） |
+| 搜尋 | `GET /search?q=&type=track,artist,album,playlist&limit=10&offset=`（不帶 `market`：`from_token` 需要 `user-read-private` 權限，實測回 403） |
 | 播放某個 context | `PUT /me/player/play`，body 帶 `{context_uri, offset:{uri}}` 或 `{uris:[…]}` |
 | 加入待播 | `POST /me/player/queue?uri=` |
 | 裝置清單 | `GET /me/player/devices` |
@@ -183,7 +183,11 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 
 ### 6.3 第一次設定與登入
 
-1. **第一次開機**（NVS 裡沒有 WiFi 資料）：CYD 開一個 AP `CYD-Spotify-XXXX` 和 captive portal。螢幕顯示 AP 名稱和 QR code。使用者用手機連上後，填家裡的 WiFi。
+1. **第一次開機**（NVS 裡沒有 WiFi 資料）：**直接在 CYD 螢幕上選 WiFi**（使用者 2026-12-19 決定，取代原本的 AP captive portal）。
+   - 螢幕列出掃描到的 2.4 GHz 網路，依訊號強弱排序，每一列顯示名稱、訊號格數和鎖頭圖示。另有「重新掃描」和「手動輸入名稱」。
+   - 點了加密的網路，就用螢幕上的 QWERTY 和 123 鍵盤輸入密碼（跟 ⑤ 搜尋用的是同一套鍵盤元件），可以切換顯示密碼。
+   - 連線失敗時顯示原因（密碼錯誤或找不到網路），讓使用者重試。
+   - 連線成功後把 SSID 和密碼存進 NVS。
 2. **連上 WiFi 後**：先跑 SNTP 對時（TLS 驗證憑證需要正確時間）。再開 mDNS `cyd.local`。螢幕顯示 `http://cyd.local` 和 IP 位址，加上 QR code（LVGL 內建 QR 元件）。
 3. **設定網頁**：
    - 第一步：教使用者到 Spotify for Developers 建 App，Redirect URI 註冊成 **`http://127.0.0.1:8989/login`**（跟 spotifast 一樣，用過 spotifast 的人可以直接沿用同一個 App）。
@@ -241,7 +245,7 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 - 底部固定提示：「看不到你的手機？在手機上打開 Spotify 隨便播一首，再按右上角重新整理」。
 
 **⑧ 設定**
-- WiFi：重新進入 AP 設定模式。
+- WiFi：打開螢幕上的 WiFi 選擇畫面（見 6.3 第 1 點）。
 - 亮度：PWM 調光，存在 NVS。
 - 觸控校正：四角校正，結果存在 NVS。第一次開機時也會自動跑一次。
 - 登出：清除 token，回到登入引導畫面。
@@ -292,9 +296,9 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 
 ### 6.6 字型與分割區
 
-- **中日韓字型**：Noto Sans CJK（SIL OFL），用 `lv_font_conv` 轉成 16 px、2 bpp、壓縮格式。
-  - 收錄範圍：Big5 常用與次常用字、GB2312、日文假名、JIS 第一水準漢字、KS X 1001 的 2,350 個韓文字。
-  - 所有文字樣式都用它當後備字型。中日韓文字一律是 16 px，包括歌名。
+- **中日文字型**：Noto Sans CJK（SIL OFL），用 `lv_font_conv` 轉成 16 px、2 bpp、壓縮格式。
+  - 收錄範圍：整個 CJK 統一漢字區（U+4E00–U+9FFF，涵蓋繁體、簡體和日文漢字）、日文假名、注音和常用符號。**不收韓文**（使用者 2026-12-19 決定）。
+  - 所有文字樣式都用它當後備字型。中日文字一律是 16 px，包括歌名。
 - **英文字型**：Noto Sans，12、14、18 px 和 18 px 粗體。
 - **圖示字型**：從 Material Symbols 挑約 30 個圖示，22 px 和 28 px 兩種大小。
 - **缺字**：顯示成 □。

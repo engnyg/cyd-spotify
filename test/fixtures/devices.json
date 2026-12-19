@@ -1,0 +1,14 @@
+{
+ "devices": [
+  {
+   "id": "a464bcb999a1a954a9fd9a073d524811f62db32d",
+   "is_active": true,
+   "is_private_session": false,
+   "is_restricted": false,
+   "name": "DESKTOP-RE67C94",
+   "supports_volume": true,
+   "type": "Computer",
+   "volume_percent": 74
+  }
+ ]
+}

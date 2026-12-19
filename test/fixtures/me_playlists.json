@@ -1,0 +1,246 @@
+{
+ "href": "https://api.spotify.com/v1/me/playlists?offset=0&limit=50",
+ "limit": 50,
+ "next": null,
+ "offset": 0,
+ "previous": null,
+ "total": 6,
+ "items": [
+  {
+   "collaborative": false,
+   "description": "アニメ映画『超かぐや姫！』公式プレイリストです。Netflix世界独占配信中＆大ヒット上映中！ Official Playlist of &quot;Cosmic Princess Kaguya!&quot;",
+   "external_urls": {
+    "spotify": "https://open.spotify.com/playlist/1fyZmmKax7y9uU2ry1DD3k"
+   },
+   "href": "https://api.spotify.com/v1/playlists/1fyZmmKax7y9uU2ry1DD3k",
+   "id": "1fyZmmKax7y9uU2ry1DD3k",
+   "images": [
+    {
+     "height": null,
+     "url": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84690f1fb3fa54688f2200d852",
+     "width": null
+    }
+   ],
+   "name": "『超かぐや姫！』公式プレイリスト",
+   "owner": {
+    "display_name": "使用者",
+    "external_urls": {
+     "spotify": "https://open.spotify.com/user/user123"
+    },
+    "href": "https://api.spotify.com/v1/users/user123",
+    "id": "user123",
+    "type": "user",
+    "uri": "spotify:user:user123"
+   },
+   "primary_color": null,
+   "public": true,
+   "snapshot_id": "AAAAIV1q/8KX+aOzzWtg0CRo0NdUntpA",
+   "items": {
+    "href": "https://api.spotify.com/v1/playlists/1fyZmmKax7y9uU2ry1DD3k/items",
+    "total": 21
+   },
+   "type": "playlist",
+   "uri": "spotify:playlist:1fyZmmKax7y9uU2ry1DD3k"
+  },
+  {
+   "collaborative": false,
+   "description": "",
+   "external_urls": {
+    "spotify": "https://open.spotify.com/playlist/6pr27QHBmu01ZWzYyUq7Ls"
+   },
+   "href": "https://api.spotify.com/v1/playlists/6pr27QHBmu01ZWzYyUq7Ls",
+   "id": "6pr27QHBmu01ZWzYyUq7Ls",
+   "images": [
+    {
+     "height": 640,
+     "url": "https://mosaic.scdn.co/640/ab67616d00001e021bed192de13d5ac9e82250ccab67616d00001e0234600e0d86be12920c373859ab67616d00001e02598f07f8f668fa83999cae87ab67616d00001e02e5deed39f06395c8c5936656",
+     "width": 640
+    },
+    {
+     "height": 300,
+     "url": "https://mosaic.scdn.co/300/ab67616d00001e021bed192de13d5ac9e82250ccab67616d00001e0234600e0d86be12920c373859ab67616d00001e02598f07f8f668fa83999cae87ab67616d00001e02e5deed39f06395c8c5936656",
+     "width": 300
+    },
+    {
+     "height": 60,
+     "url": "https://mosaic.scdn.co/60/ab67616d00001e021bed192de13d5ac9e82250ccab67616d00001e0234600e0d86be12920c373859ab67616d00001e02598f07f8f668fa83999cae87ab67616d00001e02e5deed39f06395c8c5936656",
+     "width": 60
+    }
+   ],
+   "name": "我的歌單 1",
+   "owner": {
+    "display_name": "使用者",
+    "external_urls": {
+     "spotify": "https://open.spotify.com/user/user123"
+    },
+    "href": "https://api.spotify.com/v1/users/user123",
+    "id": "user123",
+    "type": "user",
+    "uri": "spotify:user:user123"
+   },
+   "primary_color": null,
+   "public": true,
+   "snapshot_id": "AAAAAitYyQisdKqor5+HeNDuvsHLQSNL",
+   "items": {
+    "href": "https://api.spotify.com/v1/playlists/6pr27QHBmu01ZWzYyUq7Ls/items",
+    "total": 43
+   },
+   "type": "playlist",
+   "uri": "spotify:playlist:6pr27QHBmu01ZWzYyUq7Ls"
+  },
+  {
+   "collaborative": false,
+   "description": "",
+   "external_urls": {
+    "spotify": "https://open.spotify.com/playlist/1wTOcKKR1hsjlqOjMWS4lI"
+   },
+   "href": "https://api.spotify.com/v1/playlists/1wTOcKKR1hsjlqOjMWS4lI",
+   "id": "1wTOcKKR1hsjlqOjMWS4lI",
+   "images": [
+    {
+     "height": null,
+     "url": "https://i.scdn.co/image/ab67616d00001e02906628a3de75d5046ba0289d",
+     "width": null
+    }
+   ],
+   "name": "我的歌單 2",
+   "owner": {
+    "display_name": "使用者",
+    "external_urls": {
+     "spotify": "https://open.spotify.com/user/user123"
+    },
+    "href": "https://api.spotify.com/v1/users/user123",
+    "id": "user123",
+    "type": "user",
+    "uri": "spotify:user:user123"
+   },
+   "primary_color": null,
+   "public": true,
+   "snapshot_id": "AAAAB5PPEaE80lEVv63eE8LPZYHsdcZY",
+   "items": {
+    "href": "https://api.spotify.com/v1/playlists/1wTOcKKR1hsjlqOjMWS4lI/items",
+    "total": 537
+   },
+   "type": "playlist",
+   "uri": "spotify:playlist:1wTOcKKR1hsjlqOjMWS4lI"
+  },
+  {
+   "collaborative": false,
+   "description": "",
+   "external_urls": {
+    "spotify": "https://open.spotify.com/playlist/5f2AGf18ohbO5rI3tpSAmu"
+   },
+   "href": "https://api.spotify.com/v1/playlists/5f2AGf18ohbO5rI3tpSAmu",
+   "id": "5f2AGf18ohbO5rI3tpSAmu",
+   "images": [
+    {
+     "height": null,
+     "url": "https://i.scdn.co/image/ab67616d00001e02c3e62d2b3d630d1edd8a062b",
+     "width": null
+    }
+   ],
+   "name": "我的歌單 3",
+   "owner": {
+    "display_name": "使用者",
+    "external_urls": {
+     "spotify": "https://open.spotify.com/user/user123"
+    },
+    "href": "https://api.spotify.com/v1/users/user123",
+    "id": "user123",
+    "type": "user",
+    "uri": "spotify:user:user123"
+   },
+   "primary_color": null,
+   "public": true,
+   "snapshot_id": "AAAAAmn3e7nuxIA98eUudN+s8mxEoV9V",
+   "items": {
+    "href": "https://api.spotify.com/v1/playlists/5f2AGf18ohbO5rI3tpSAmu/items",
+    "total": 46
+   },
+   "type": "playlist",
+   "uri": "spotify:playlist:5f2AGf18ohbO5rI3tpSAmu"
+  },
+  {
+   "collaborative": false,
+   "description": "",
+   "external_urls": {
+    "spotify": "https://open.spotify.com/playlist/1IjtkXo33t0yvSOMpaRGTk"
+   },
+   "href": "https://api.spotify.com/v1/playlists/1IjtkXo33t0yvSOMpaRGTk",
+   "id": "1IjtkXo33t0yvSOMpaRGTk",
+   "images": [
+    {
+     "height": 640,
+     "url": "https://mosaic.scdn.co/640/ab67616d00001e02552c43043d95f9c186e4f5beab67616d00001e0279a9be8af1193f50b28f7a54ab67616d00001e02843ba9a18b711695fee07e0fab67616d00001e028c14c451c6e890922a287a62",
+     "width": 640
+    },
+    {
+     "height": 300,
+     "url": "https://mosaic.scdn.co/300/ab67616d00001e02552c43043d95f9c186e4f5beab67616d00001e0279a9be8af1193f50b28f7a54ab67616d00001e02843ba9a18b711695fee07e0fab67616d00001e028c14c451c6e890922a287a62",
+     "width": 300
+    },
+    {
+     "height": 60,
+     "url": "https://mosaic.scdn.co/60/ab67616d00001e02552c43043d95f9c186e4f5beab67616d00001e0279a9be8af1193f50b28f7a54ab67616d00001e02843ba9a18b711695fee07e0fab67616d00001e028c14c451c6e890922a287a62",
+     "width": 60
+    }
+   ],
+   "name": "我的歌單 4",
+   "owner": {
+    "display_name": "使用者",
+    "external_urls": {
+     "spotify": "https://open.spotify.com/user/user123"
+    },
+    "href": "https://api.spotify.com/v1/users/user123",
+    "id": "user123",
+    "type": "user",
+    "uri": "spotify:user:user123"
+   },
+   "primary_color": null,
+   "public": true,
+   "snapshot_id": "AAAAAjsk5oRFlUXVZ+pLwn7oNFqZjA0D",
+   "items": {
+    "href": "https://api.spotify.com/v1/playlists/1IjtkXo33t0yvSOMpaRGTk/items",
+    "total": 99
+   },
+   "type": "playlist",
+   "uri": "spotify:playlist:1IjtkXo33t0yvSOMpaRGTk"
+  },
+  {
+   "collaborative": false,
+   "description": "",
+   "external_urls": {
+    "spotify": "https://open.spotify.com/playlist/3MW8EngozKYxSDLX9o2NZq"
+   },
+   "href": "https://api.spotify.com/v1/playlists/3MW8EngozKYxSDLX9o2NZq",
+   "id": "3MW8EngozKYxSDLX9o2NZq",
+   "images": [
+    {
+     "height": null,
+     "url": "https://i.scdn.co/image/ab67616d00001e02c0abe70660904439bc42deab",
+     "width": null
+    }
+   ],
+   "name": "我的歌單 5",
+   "owner": {
+    "display_name": "使用者",
+    "external_urls": {
+     "spotify": "https://open.spotify.com/user/user123"
+    },
+    "href": "https://api.spotify.com/v1/users/user123",
+    "id": "user123",
+    "type": "user",
+    "uri": "spotify:user:user123"
+   },
+   "primary_color": null,
+   "public": true,
+   "snapshot_id": "AAAAAwZArisqjCTxFGrhrbRYI9sU12nC",
+   "items": {
+    "href": "https://api.spotify.com/v1/playlists/3MW8EngozKYxSDLX9o2NZq/items",
+    "total": 165
+   },
+   "type": "playlist",
+   "uri": "spotify:playlist:3MW8EngozKYxSDLX9o2NZq"
+  }
+ ]
+}

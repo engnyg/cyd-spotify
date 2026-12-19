@@ -3,3 +3,7 @@
 .vscode/
 *.bin
 .secrets/
+include/secrets.h
+.downloads/
+backup/
+__pycache__/

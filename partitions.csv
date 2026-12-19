@@ -1,0 +1,7 @@
+# Name,   Type, SubType, Offset,   Size
+# Single large factory app, no OTA (spec 3.3 / 6.6).
+# otadata must stay at 0xE000: the Arduino upload always writes boot_app0.bin there, so NVS
+# may not extend past 0xE000 (it did once and every flash wiped the stored login).
+nvs,      data, nvs,     0x9000,   0x5000
+otadata,  data, ota,     0xE000,   0x2000
+factory,  app,  factory, 0x10000,  0x3F0000
