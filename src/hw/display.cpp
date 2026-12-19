@@ -1,6 +1,7 @@
 #include "display.h"
 
 #include <Arduino.h>
+#include <esp_heap_caps.h>
 #include <lvgl.h>
 
 #include "panel.h"
@@ -12,7 +13,7 @@ constexpr int kBufLines = 20;
 lv_display_t* disp = nullptr;
 lv_indev_t* indev = nullptr;
 TouchFilter touch_filter = nullptr;
-uint16_t draw_buf[kScreenW * kBufLines];
+uint16_t* draw_buf = nullptr;  // allocated in display_init() (see images.cpp)
 
 void flush_cb(lv_display_t* d, const lv_area_t* area, uint8_t* px) {
   panel::push_rect(area->x1, area->y1, lv_area_get_width(area), lv_area_get_height(area),
@@ -50,7 +51,9 @@ void display_init() {
   disp = lv_display_create(kScreenW, kScreenH);
   lv_display_set_color_format(disp, LV_COLOR_FORMAT_RGB565);
   lv_display_set_flush_cb(disp, flush_cb);
-  lv_display_set_buffers(disp, draw_buf, nullptr, sizeof(draw_buf), LV_DISPLAY_RENDER_MODE_PARTIAL);
+  const size_t buf_bytes = kScreenW * kBufLines * 2;
+  draw_buf = static_cast<uint16_t*>(heap_caps_malloc(buf_bytes, MALLOC_CAP_DMA | MALLOC_CAP_8BIT));
+  lv_display_set_buffers(disp, draw_buf, nullptr, buf_bytes, LV_DISPLAY_RENDER_MODE_PARTIAL);
 
   indev = lv_indev_create();
   lv_indev_set_type(indev, LV_INDEV_TYPE_POINTER);

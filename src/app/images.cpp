@@ -4,6 +4,8 @@
 
 #include <cstring>
 
+#include <esp_heap_caps.h>
+
 #include "sys/https.h"
 
 extern "C" {
@@ -11,8 +13,9 @@ extern "C" {
 }
 
 namespace {
-uint16_t cover_px[kCoverSize * kCoverSize];
-uint16_t thumb_px[kThumbSlots][kThumbSize * kThumbSize];
+// Allocated once in images_init() (not static: big .bss starves the heap before the scheduler starts).
+uint16_t* cover_px = nullptr;
+uint16_t* thumb_px[kThumbSlots] = {};
 lv_image_dsc_t cover_dsc;
 lv_image_dsc_t thumb_dsc[kThumbSlots];
 alignas(4) uint8_t jd_pool[4096];
@@ -126,10 +129,14 @@ bool load(Https& https, const char* url, uint16_t* dst, int size) {
 }  // namespace
 
 bool images_init() {
-  memset(cover_px, 0x20, sizeof(cover_px));
+  if (!cover_px) cover_px = static_cast<uint16_t*>(heap_caps_malloc(kCoverSize * kCoverSize * 2, MALLOC_CAP_8BIT));
+  if (!cover_px) return false;
+  memset(cover_px, 0x20, kCoverSize * kCoverSize * 2);
   init_dsc(cover_dsc, cover_px, kCoverSize);
   for (uint8_t i = 0; i < kThumbSlots; ++i) {
-    memset(thumb_px[i], 0x20, sizeof(thumb_px[i]));
+    if (!thumb_px[i]) thumb_px[i] = static_cast<uint16_t*>(heap_caps_malloc(kThumbSize * kThumbSize * 2, MALLOC_CAP_8BIT));
+    if (!thumb_px[i]) return false;
+    memset(thumb_px[i], 0x20, kThumbSize * kThumbSize * 2);
     init_dsc(thumb_dsc[i], thumb_px[i], kThumbSize);
   }
   return true;
