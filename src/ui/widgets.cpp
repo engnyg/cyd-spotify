@@ -46,10 +46,8 @@ lv_obj_t* ui_label(lv_obj_t* parent, const char* text, const lv_font_t* font, ui
 }
 
 void ui_single_line(lv_obj_t* label) {
-  const lv_font_t* f = lv_obj_get_style_text_font(label, LV_PART_MAIN);
-  int32_t h = lv_font_get_line_height(f);
-  int32_t cjk = lv_font_get_line_height(FONT_CJK);  // fallback glyphs may be taller
-  lv_obj_set_height(label, h > cjk ? h : cjk);
+  // The label's own font decides the line box; CJK fallback glyphs sit on the same baseline.
+  lv_obj_set_height(label, lv_font_get_line_height(lv_obj_get_style_text_font(label, LV_PART_MAIN)));
 }
 
 lv_obj_t* ui_icon_button(lv_obj_t* parent, const char* icon, const lv_font_t* font, int size, lv_event_cb_t cb,

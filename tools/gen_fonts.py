@@ -7,6 +7,7 @@ Outputs (committed): lib/fonts/src/*.c, lib/fonts/src/fonts.h, include/icons.h
 Run: python -I tools/gen_fonts.py   (needs Node; uses npx lv_font_conv@1.5.3)
 """
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -42,6 +43,12 @@ def conv(name, font, size, bpp, ranges, fallback=None):
         cmd += ["--lv-fallback", fallback]
     print("generating", name, "...", flush=True)
     subprocess.run(cmd, check=True, cwd=ROOT)  # relative paths keep local directories out of the output
+    if name == "font_cjk_16":
+        # A few symbols in the range push the computed line height to 31 px; CJK text needs ~22.
+        path = OUT / f"{name}.c"
+        src = re.sub(r"\.line_height = \d+,", ".line_height = 22,", path.read_text(encoding="utf-8"))
+        src = re.sub(r"\.base_line = \d+,", ".base_line = 5,", src)
+        path.write_text(src, encoding="utf-8")
     print(f"  {name}.c: {(OUT / f'{name}.c').stat().st_size // 1024} KB source", flush=True)
 
 

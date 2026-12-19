@@ -34,8 +34,8 @@ void init_dsc(lv_image_dsc_t& d, uint16_t* px, int size) {
 struct DecodeCtx {
   Stream* in;
   uint16_t* dst;
-  int size;      // target square size
-  int offX, offY;  // crop offset in the scaled image
+  int size;              // target square size
+  int scaledW, scaledH;  // decoded size after TJpgDec's 1/2^n scaling
 };
 
 size_t in_func(JDEC* jd, uint8_t* buf, size_t len) {
@@ -57,12 +57,13 @@ int out_func(JDEC* jd, void* bitmap, JRECT* rect) {
   auto* ctx = static_cast<DecodeCtx*>(jd->device);
   const uint16_t* src = static_cast<const uint16_t*>(bitmap);
   const int rw = rect->right - rect->left + 1;
+  // Nearest-neighbour fit of the whole decoded image into size x size (covers are square).
   for (int y = rect->top; y <= rect->bottom; ++y) {
-    int dy = y - ctx->offY;
-    if (dy < 0 || dy >= ctx->size) continue;
+    int dy = y * ctx->size / ctx->scaledH;
+    if (dy >= ctx->size) continue;
     for (int x = rect->left; x <= rect->right; ++x) {
-      int dx = x - ctx->offX;
-      if (dx < 0 || dx >= ctx->size) continue;
+      int dx = x * ctx->size / ctx->scaledW;
+      if (dx >= ctx->size) continue;
       ctx->dst[dy * ctx->size + dx] = src[(y - rect->top) * rw + (x - rect->left)];
     }
   }
@@ -75,7 +76,7 @@ class JpegSink : public ResponseSink {
   bool ok = false;
   void onBody(int status, Stream& body) override {
     if (status != 200) return;
-    DecodeCtx ctx{&body, dst_, size_, 0, 0};
+    DecodeCtx ctx{&body, dst_, size_, 1, 1};
     JDEC jd;
     JRESULT r = jd_prepare(&jd, in_func, jd_pool, sizeof(jd_pool), &ctx);
     if (r != JDR_OK) {
@@ -86,10 +87,8 @@ class JpegSink : public ResponseSink {
     // LVGL's TJpgDec has no 1/8 (DC-only) path, so scale at most 1/4.
     while (scale < 2 && (jd.width >> (scale + 1)) >= unsigned(size_) && (jd.height >> (scale + 1)) >= unsigned(size_))
       ++scale;
-    ctx.offX = int((jd.width >> scale) - size_) / 2;
-    ctx.offY = int((jd.height >> scale) - size_) / 2;
-    if (ctx.offX < 0) ctx.offX = 0;
-    if (ctx.offY < 0) ctx.offY = 0;
+    ctx.scaledW = int(jd.width >> scale) > 0 ? int(jd.width >> scale) : 1;
+    ctx.scaledH = int(jd.height >> scale) > 0 ? int(jd.height >> scale) : 1;
     r = jd_decomp(&jd, out_func, scale);
     if (r != JDR_OK) {
       Serial.printf("[img] jd_decomp failed: %d\n", r);
