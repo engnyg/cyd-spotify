@@ -35,6 +35,9 @@ def conv(name, font, size, bpp, ranges, fallback=None):
            str((OUT / f"{name}.c").relative_to(ROOT))]
     for r in ranges:
         cmd += ["-r", r]
+    if font == ICONS:
+        # Material Icons has no space glyph; borrow it so "icon icon" never shows a placeholder box.
+        cmd += ["--font", str(REG.relative_to(ROOT)), "-r", "0x20"]
     if fallback:
         cmd += ["--lv-fallback", fallback]
     print("generating", name, "...", flush=True)

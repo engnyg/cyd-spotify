@@ -246,6 +246,9 @@ void run(const Command& c) {
     default: break;
   }
   if (!logged_in || !online) return;
+#ifdef DEV_SHELL
+  if (c.type != CmdType::LoadThumb) Serial.printf("[cmd] %d a=%ld s1=%s\n", int(c.type), (long)c.a, c.s1);
+#endif
 
   switch (c.type) {
     case CmdType::PlayPause:
