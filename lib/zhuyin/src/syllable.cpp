@@ -27,6 +27,88 @@ bool nextCodepoint(const std::string& s, size_t& i, char32_t& cp) {
 }
 }  // namespace
 
+namespace {
+void appendCp(std::string& s, char32_t cp) {
+  if (cp < 0x80) {
+    s += char(cp);
+  } else if (cp < 0x800) {
+    s += char(0xC0 | (cp >> 6));
+    s += char(0x80 | (cp & 0x3F));
+  } else {
+    s += char(0xE0 | (cp >> 12));
+    s += char(0x80 | ((cp >> 6) & 0x3F));
+    s += char(0x80 | (cp & 0x3F));
+  }
+}
+const char32_t kToneMarks[] = {0, 0, U'ˊ', U'ˇ', U'ˋ', U'˙'};
+}  // namespace
+
+std::string syllableText(uint16_t code) {
+  std::string s;
+  uint8_t ini = (code >> 9) & 0x1F, med = (code >> 7) & 0x3, fin = (code >> 3) & 0xF, tone = code & 0x7;
+  if (ini) appendCp(s, kInitials[ini - 1]);
+  if (med) appendCp(s, kMedials[med - 1]);
+  if (fin) appendCp(s, kFinals[fin - 1]);
+  if (tone >= 2 && tone <= 5) appendCp(s, kToneMarks[tone]);
+  return s;
+}
+
+bool Composer::press(char32_t symbol) {
+  int k;
+  int slot = -1;
+  if ((k = indexOf(kInitials, symbol))) slot = 0;
+  else if ((k = indexOf(kMedials, symbol))) slot = 1;
+  else if ((k = indexOf(kFinals, symbol))) slot = 2;
+  if (slot >= 0) {
+    slot_[slot] = uint8_t(k);
+    order_[slot] = ++presses_;
+    return false;
+  }
+  uint8_t tone = symbol == U'ˊ' ? 2 : symbol == U'ˇ' ? 3 : symbol == U'ˋ' ? 4 : symbol == U'˙' ? 5 : 0;
+  if (!tone || empty()) return false;
+  tone_ = tone;
+  return true;
+}
+
+bool Composer::pressSpace() {
+  if (empty()) return false;
+  tone_ = 1;
+  return true;
+}
+
+bool Composer::backspace() {
+  int last = -1;
+  for (int i = 0; i < 3; ++i)
+    if (order_[i] && (last < 0 || order_[i] > order_[last])) last = i;
+  if (last < 0) return false;
+  slot_[last] = 0;
+  order_[last] = 0;
+  return true;
+}
+
+bool Composer::empty() const { return !slot_[0] && !slot_[1] && !slot_[2]; }
+
+std::string Composer::display() const {
+  std::string s;
+  if (slot_[0]) appendCp(s, kInitials[slot_[0] - 1]);
+  if (slot_[1]) appendCp(s, kMedials[slot_[1] - 1]);
+  if (slot_[2]) appendCp(s, kFinals[slot_[2] - 1]);
+  return s;
+}
+
+uint16_t Composer::take() {
+  uint16_t code = packSyllable(slot_[0], slot_[1], slot_[2], tone_ ? tone_ : 1);
+  clear();
+  return code;
+}
+
+void Composer::clear() {
+  slot_[0] = slot_[1] = slot_[2] = 0;
+  order_[0] = order_[1] = order_[2] = 0;
+  presses_ = 0;
+  tone_ = 0;
+}
+
 uint16_t packSyllable(uint8_t initial, uint8_t medial, uint8_t final_, uint8_t tone) {
   return uint16_t((initial << 9) | (medial << 7) | (final_ << 3) | tone);
 }
