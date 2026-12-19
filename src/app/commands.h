@@ -31,6 +31,7 @@ enum class CmdType : uint8_t {
   WifiScan,       //
   WifiConnect,    // s1 = ssid, s2 = password
   WifiForget,     //
+  DevTls,         // dev shell: TLS diagnostics
 };
 
 enum class LibraryTab : uint8_t { Playlists, Liked, Recent };

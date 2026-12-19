@@ -5,6 +5,7 @@
 #include <freertos/queue.h>
 
 #include <atomic>
+#include <ctime>
 
 #include "app/images.h"
 #include "retry_policy.h"
@@ -119,14 +120,32 @@ void poll() {
   }
 }
 
-std::string on_auth_code(const std::string& code, const std::string& verifier) {
-  sp::TokenApply r = auth_exchange(https, code, verifier);
+std::string pending_code, pending_verifier;  // set by the portal, exchanged in the task loop
+
+void on_auth_code(const std::string& code, const std::string& verifier) {
+  pending_code = code;
+  pending_verifier = verifier;
+}
+
+void exchange_pending_code() {
+  // The web server and mDNS hold enough heap that the TLS certificate check can fail to
+  // allocate (reported as "certificate verification failed"): stop them for the exchange.
+  delay(300);  // let the "正在完成登入" page finish sending
+  portal_stop();
+  https.close();
+  Serial.printf("[auth] exchanging code, heap free=%u largest=%u\n", (unsigned)ESP.getFreeHeap(),
+                (unsigned)ESP.getMaxAllocHeap());
+  sp::TokenApply r = auth_exchange(https, pending_code, pending_verifier);
+  pending_code.clear();
+  pending_verifier.clear();
   if (r == sp::TokenApply::Ok) {
     login_done = true;
-    return "";
+    return;
   }
-  return r == sp::TokenApply::NeedsRelogin ? "Spotify 拒絕了這次登入，請重新按「登入 Spotify」。"
-                                            : "連不上 Spotify，請稍後再試。";
+  portal_start(on_auth_code);
+  portal_set_status(r == sp::TokenApply::NeedsRelogin ? "Spotify 拒絕了這次登入，請重新按「登入 Spotify」。"
+                                                      : "連不上 Spotify，請重新按「登入 Spotify」再試一次。",
+                    true);
 }
 
 void start_login(bool relogin) {
@@ -210,6 +229,20 @@ void run(const Command& c) {
       return;
     }
     case CmdType::WifiForget: wifi_forget(); return;
+#ifdef DEV_SHELL
+    case CmdType::DevTls: {
+      time_t t = time(nullptr);
+      Serial.printf("[tls] time=%lld (%s) heap free=%u largest=%u\n", (long long)t, ctime(&t),
+                    (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+      for (const char* host : {"accounts.spotify.com", "api.spotify.com", "i.scdn.co"}) {
+        https.close();
+        bool ok = https.begin(host);
+        Serial.printf("[tls] %s -> %s\n", host, ok ? "OK" : "FAILED");
+      }
+      https.close();
+      return;
+    }
+#endif
     default: break;
   }
   if (!logged_in || !online) return;
@@ -321,6 +354,7 @@ void task(void*) {
       schedule_poll(0);
     }
     portal_loop();
+    if (!pending_code.empty()) exchange_pending_code();
 
     Command c;
     if (xQueueReceive(cmd_q, &c, pdMS_TO_TICKS(portal_active() ? 5 : 20)) == pdTRUE) {

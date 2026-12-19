@@ -143,7 +143,9 @@ bool Https::begin(const char* host) {
   client_.setCACert(kSpotifyRootCAs);
   client_.setTimeout(kTimeoutMs / 1000);
   if (!client_.connect(host, 443)) {
-    Serial.printf("[https] connect %s failed\n", host);
+    char err[128] = {};
+    client_.lastError(err, sizeof(err));
+    Serial.printf("[https] connect %s failed: %s\n", host, err);
     host_[0] = 0;
     return false;
   }

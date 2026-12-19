@@ -92,6 +92,7 @@ void shell(const std::string& line) {
   else if (line == "devices") c.type = CmdType::LoadDevices;
   else if (line == "lib") c.type = CmdType::LoadLibrary;
   else if (line == "login") c.type = CmdType::StartLogin;
+  else if (line == "tls") c.type = CmdType::DevTls;
   else if (line.rfind("search ", 0) == 0) {
     c.type = CmdType::Search;
     strlcpy(c.s2, arg(7).c_str(), sizeof(c.s2));
@@ -104,7 +105,7 @@ void shell(const std::string& line) {
                   (unsigned)ESP.getMaxAllocHeap());
     return;
   } else {
-    Serial.println("commands: next prev pp like devices lib login heap search <q> playlist <id>");
+    Serial.println("commands: next prev pp like devices lib login tls heap search <q> playlist <id>");
     return;
   }
   c.b = backend_next_request_id();

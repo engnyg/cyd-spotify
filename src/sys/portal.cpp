@@ -16,6 +16,8 @@ namespace {
 std::unique_ptr<WebServer> server;
 AuthCodeHandler handler;
 std::string verifier, state;  // RAM only: a reboot invalidates a login in progress
+std::string status_msg;
+bool status_is_error = false;
 
 const char kStyle[] =
     "<style>body{font-family:system-ui,sans-serif;background:#121212;color:#eee;max-width:640px;margin:auto;"
@@ -49,10 +51,11 @@ std::string random_b64url(size_t bytes) {
   return sp::base64url(buf, bytes);
 }
 
-void send_page(const std::string& message, bool isError) {
+void send_page(const std::string& message, bool isError, int refreshS = 0) {
   std::string cid = storage::getString(storage::kClientId);
   std::string h = "<!doctype html><html><head><meta charset=utf-8><meta name=viewport "
                   "content='width=device-width,initial-scale=1'><title>CYD Spotify 登入</title>";
+  if (refreshS) h += "<meta http-equiv=refresh content='" + std::to_string(refreshS) + ";url=/'>";
   h += kStyle;
   h += "</head><body><h1>CYD Spotify 遙控器：登入</h1>";
   if (!message.empty()) h += std::string("<p class=") + (isError ? "err" : "ok") + ">" + html_escape(message) + "</p>";
@@ -74,7 +77,7 @@ void send_page(const std::string& message, bool isError) {
   server->send(200, "text/html; charset=utf-8", h.c_str());
 }
 
-void handle_root() { send_page("", false); }
+void handle_root() { send_page(status_msg, status_is_error); }
 
 void handle_client_id() {
   std::string cid = server->arg("cid").c_str();
@@ -108,16 +111,13 @@ void handle_callback() {
   }
   sp::CallbackResult r = sp::parseCallback(server->arg("url").c_str(), state);
   switch (r.status) {
-    case sp::CallbackResult::Ok: {
-      std::string err = handler ? handler(r.code, verifier) : "內部錯誤";
-      if (err.empty()) {
-        verifier.clear();
-        send_page("登入成功！CYD 會自動切換到播放畫面，可以關掉這一頁。", false);
-      } else {
-        send_page(err, true);
-      }
+    case sp::CallbackResult::Ok:
+      if (handler) handler(r.code, verifier);
+      verifier.clear();  // an authorization code works only once
+      status_msg = "正在完成登入…完成後 CYD 會自動切到播放畫面。";
+      status_is_error = false;
+      send_page(status_msg, false, 4);
       return;
-    }
     case sp::CallbackResult::StateMismatch:
       send_page("這是另一次登入的網址，請重新按「登入 Spotify」。", true);
       return;
@@ -160,6 +160,11 @@ void portal_loop() {
 }
 
 bool portal_active() { return server != nullptr; }
+
+void portal_set_status(const std::string& message, bool isError) {
+  status_msg = message;
+  status_is_error = isError;
+}
 
 std::string portal_url() { return "http://cyd.local"; }
 
