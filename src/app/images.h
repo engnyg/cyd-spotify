@@ -1,4 +1,5 @@
 // Cover art and list thumbnails: JPEG over HTTPS -> TJpgDec (scaled) -> fixed RGB565 buffers.
+// Loads run on the network task; images_mark_updated() runs on the UI task.
 #pragma once
 
 #include <cstdint>
@@ -18,3 +19,6 @@ bool images_load_cover(Https& https, const char* url);
 const lv_image_dsc_t* images_cover();
 bool images_load_thumb(Https& https, const char* url, uint8_t slot);
 const lv_image_dsc_t* images_thumb(uint8_t slot);
+// UI task only (LVGL is not thread-safe): drop LVGL's cache after a load finished.
+// which: 0 = cover, slot + 1 = thumbnail.
+void images_mark_updated(int which);

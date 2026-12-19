@@ -53,6 +53,9 @@ bool auth_load() {
   state.refreshToken = storage::getString(storage::kRefreshTok);
   state.authorizedAt = storage::getU32(storage::kAuthAt);
   needs_relogin = false;
+  Serial.printf("[auth] load: client_id %s, refresh token %u chars, authorized_at %lld\n",
+                sp::isValidClientId(client_id) ? "ok" : "missing", (unsigned)state.refreshToken.size(),
+                (long long)state.authorizedAt);
   return sp::isValidClientId(client_id) && !state.refreshToken.empty();
 }
 

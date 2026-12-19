@@ -1,37 +1,20 @@
-// Prototype firmware (Tasks 11-13): fonts + flash budget, WiFi, Spotify login and a serial dev shell.
-// Replaced by the real app in Task 15.
+// CYD Spotify remote: UI task (Arduino loop, core 1) + network task (backend, core 0).
+// Task 14 state: backend + status screen; the real screens arrive in Tasks 15-19.
 #include <Arduino.h>
 #include <lvgl.h>
 
+#include <cstring>
+
+#include "app/backend.h"
 #include "app/images.h"
-#include "app_config.h"
 #include "fonts.h"
 #include "hw/display.h"
 #include "hw/touch_calib.h"
-#include "icons.h"
-#include "spotify/api.h"
-#include "spotify/auth.h"
-#include "sys/https.h"
-#include "sys/portal.h"
 #include "sys/storage.h"
-#include "sys/wifi_mgr.h"
-#include "zhuyin_dict.h"
-
-// Keep every font and the dictionary linked, so the flash report shows the full budget.
-static const void* volatile kKeepLinked[] = {&font_cjk_16,   &font_latin_12, &font_latin_14, &font_latin_18,
-                                             &font_latin_18b, &font_icons_22, &font_icons_28, zhuyin_dict_blob};
 
 namespace {
-Https https;
-Api api(https);
 lv_obj_t* status_label = nullptr;
-lv_obj_t* title_label = nullptr;
 lv_obj_t* cover_img = nullptr;
-
-void status(const std::string& text) {
-  Serial.printf("[status] %s\n", text.c_str());
-  lv_label_set_text(status_label, text.c_str());
-}
 
 void build_screen() {
   lv_obj_t* scr = lv_screen_active();
@@ -40,147 +23,125 @@ void build_screen() {
   cover_img = lv_image_create(scr);
   lv_image_set_src(cover_img, images_cover());
   lv_obj_set_pos(cover_img, 10, 10);
-  title_label = lv_label_create(scr);
-  lv_obj_set_style_text_font(title_label, &font_latin_18b, 0);
-  lv_obj_set_width(title_label, 150);
-  lv_obj_set_pos(title_label, 154, 10);
-  lv_label_set_text(title_label, "晴天\n周杰倫");
-  lv_obj_t* icons = lv_label_create(scr);
-  lv_obj_set_style_text_font(icons, &font_icons_28, 0);
-  lv_obj_set_style_text_color(icons, lv_color_hex(0x1ed760), 0);
-  lv_obj_set_pos(icons, 154, 80);
-  lv_label_set_text(icons, ICON_SKIP_PREVIOUS " " ICON_PLAY_ARROW " " ICON_SKIP_NEXT " " ICON_FAVORITE);
-  lv_obj_t* zh = lv_label_create(scr);
-  lv_obj_set_pos(zh, 10, 150);
-  lv_label_set_text(zh, "注音 ㄓㄡ ㄐㄧㄝˊ ㄌㄨㄣˊ ／ 日本語 夜に駆ける / Beyoncé");
   status_label = lv_label_create(scr);
   lv_obj_set_width(status_label, 300);
-  lv_obj_set_pos(status_label, 10, 180);
-  lv_label_set_text(status_label, "booting");
+  lv_obj_set_pos(status_label, 10, 150);
+  lv_label_set_text(status_label, "啟動中…");
 }
 
-std::string on_auth_code(const std::string& code, const std::string& verifier) {
-  sp::TokenApply r = auth_exchange(https, code, verifier);
-  if (r == sp::TokenApply::Ok) {
-    status("登入成功");
-    return "";
+void set_status(const std::string& s) {
+  lv_label_set_text(status_label, s.c_str());
+  Serial.printf("[ui] %s\n", s.c_str());
+}
+
+void handle_event(Event& e) {
+  switch (e.type) {
+    case EvtType::Playback: {
+      auto* pb = static_cast<sp::Playback*>(e.payload);
+      if (pb->hasItem)
+        set_status(pb->title + "\n" + pb->subtitle + "\n" + (pb->isPlaying ? "播放中 · " : "暫停 · ") + pb->device.name);
+      else set_status("沒有正在播放");
+      break;
+    }
+    case EvtType::Cover:
+      images_mark_updated(e.a);
+      if (e.a == 0) lv_obj_invalidate(cover_img);
+      break;
+    case EvtType::Liked: Serial.printf("[ui] liked=%d\n", int(e.a)); break;
+    case EvtType::Error: set_status(*static_cast<std::string*>(e.payload)); break;
+    case EvtType::Online: Serial.println("[ui] online"); break;
+    case EvtType::Offline: set_status(e.a ? "請先設定 WiFi" : "離線，重新連線中…"); break;
+    case EvtType::NeedsLogin: set_status(e.a ? "需要重新登入" : "登入 Spotify"); break;
+    case EvtType::PortalInfo: set_status("請打開 " + *static_cast<std::string*>(e.payload) + " 登入"); break;
+    case EvtType::LoginOk: set_status("登入成功"); break;
+    case EvtType::SearchLoaded: {
+      auto* s = static_cast<SearchEvt*>(e.payload);
+      for (auto& r : s->results.tracks.rows) Serial.printf("[ui] track %s | %s\n", r.title.c_str(), r.subtitle.c_str());
+      break;
+    }
+    case EvtType::PageLoaded: {
+      auto* p = static_cast<PageEvt*>(e.payload);
+      Serial.printf("[ui] page kind=%d rows=%u total=%u next=%d\n", int(p->kind), (unsigned)p->page.rows.size(),
+                    (unsigned)p->page.total, p->page.hasNext);
+      break;
+    }
+    case EvtType::DetailLoaded: {
+      auto* d = static_cast<DetailEvt*>(e.payload);
+      Serial.printf("[ui] detail '%s' total=%u readable=%d rows=%u\n", d->header.title.c_str(), (unsigned)d->header.total,
+                    d->header.itemsReadable, (unsigned)d->firstPage.rows.size());
+      break;
+    }
+    case EvtType::Devices: {
+      auto* d = static_cast<DevicesEvt*>(e.payload);
+      for (auto& x : d->devices) Serial.printf("[ui] device %s active=%d\n", x.name.c_str(), x.isActive);
+      break;
+    }
+    default: break;
   }
-  return r == sp::TokenApply::NeedsRelogin ? "Spotify 拒絕了這次登入，請重新按「登入 Spotify」。"
-                                            : "連不上 Spotify，請稍後再試。";
+  event_free(e);
 }
 
-void show_playback() {
-  sp::Playback pb;
-  ApiResult r = api.getPlayback(pb);
-  Serial.printf("[pb] kind=%d status=%d hasItem=%d playing=%d '%s' / '%s' / '%s' dev='%s' vol=%d %u/%u ms\n",
-                int(r.kind), r.status, pb.hasItem, pb.isPlaying, pb.title.c_str(), pb.subtitle.c_str(),
-                pb.album.c_str(), pb.device.name.c_str(), pb.device.volumePercent, (unsigned)pb.progressMs,
-                (unsigned)pb.durationMs);
-  if (!pb.hasItem) {
-    status(r.ok() ? "沒有正在播放" : sp::errorToast(r.kind, r.delayMs));
-    return;
-  }
-  lv_label_set_text(title_label, (pb.title + "\n" + pb.subtitle).c_str());
-  if (!pb.coverUrl300.empty() && images_load_cover(https, pb.coverUrl300.c_str())) lv_obj_invalidate(cover_img);
-  status(std::string(pb.isPlaying ? "播放中：" : "暫停：") + pb.device.name);
-}
-
-void print_page(const char* label, const sp::Page& p) {
-  Serial.printf("  %s (%u rows, total %u):\n", label, (unsigned)p.rows.size(), (unsigned)p.total);
-  for (size_t i = 0; i < p.rows.size() && i < 3; ++i)
-    Serial.printf("    %s | %s\n", p.rows[i].title.c_str(), p.rows[i].subtitle.c_str());
-}
-
+#ifdef DEV_SHELL
 void shell(const std::string& line) {
-  ApiResult r;
-  if (line == "login") {
-    portal_start(on_auth_code);
-    status("請用手機打開 " + portal_url() + " 或 " + portal_ip_url());
-    return;
-  } else if (line == "pb") {
-    show_playback();
-    return;
-  } else if (line == "next") {
-    r = api.next();
-  } else if (line == "prev") {
-    r = api.previous();
-  } else if (line == "pause") {
-    r = api.pause();
-  } else if (line == "play") {
-    r = api.play();
-  } else if (line == "devices") {
-    std::vector<sp::Device> d;
-    r = api.getDevices(d);
-    for (auto& x : d) Serial.printf("  %s type=%d active=%d\n", x.name.c_str(), int(x.type), x.isActive);
-  } else if (line.rfind("search ", 0) == 0) {
-    sp::SearchResults s;
-    r = api.search(line.substr(7), s);
-    print_page("tracks", s.tracks);
-    print_page("artists", s.artists);
-    print_page("albums", s.albums);
-    print_page("playlists", s.playlists);
-  } else if (line == "playlists") {
-    sp::Page p;
-    r = api.myPlaylists(0, p);
-    print_page("my playlists", p);
+  Command c{};
+  auto arg = [&](size_t from) { return line.size() > from ? line.substr(from) : std::string(); };
+  if (line == "next") c.type = CmdType::Next;
+  else if (line == "prev") c.type = CmdType::Prev;
+  else if (line == "pp") c.type = CmdType::PlayPause;
+  else if (line == "like") c.type = CmdType::ToggleLike;
+  else if (line == "devices") c.type = CmdType::LoadDevices;
+  else if (line == "lib") c.type = CmdType::LoadLibrary;
+  else if (line == "login") c.type = CmdType::StartLogin;
+  else if (line.rfind("search ", 0) == 0) {
+    c.type = CmdType::Search;
+    strlcpy(c.s2, arg(7).c_str(), sizeof(c.s2));
+  } else if (line.rfind("playlist ", 0) == 0) {
+    c.type = CmdType::LoadDetail;
+    c.a = int32_t(sp::ItemType::Playlist);
+    strlcpy(c.s1, arg(9).c_str(), sizeof(c.s1));
   } else if (line == "heap") {
+    Serial.printf("[heap] free=%u min=%u largest=%u\n", (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMinFreeHeap(),
+                  (unsigned)ESP.getMaxAllocHeap());
+    return;
   } else {
-    Serial.println("commands: login pb next prev pause play devices playlists heap search <q>");
+    Serial.println("commands: next prev pp like devices lib login heap search <q> playlist <id>");
     return;
   }
-  Serial.printf("[shell] %s -> kind=%d status=%d heap free=%u min=%u\n", line.c_str(), int(r.kind), r.status,
-                (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMinFreeHeap());
+  c.b = backend_next_request_id();
+  Serial.printf("[shell] %s -> %s\n", line.c_str(), backend_send(c) ? "sent" : "queue full");
 }
+#endif
 }  // namespace
 
 void setup() {
   Serial.begin(115200);
   delay(200);
-  Serial.printf("boot ok, free heap=%u, keep=%p\n", (unsigned)ESP.getFreeHeap(), kKeepLinked[0]);
+  Serial.printf("boot ok, free heap=%u\n", (unsigned)ESP.getFreeHeap());
   storage::begin();
   display_init();
   int rx, ry;
-  bool held = display_touch_raw(rx, ry);
+  bool held = display_touch_raw(rx, ry);  // touching the screen at boot forces recalibration
   if (held || !touch_calib_load()) touch_calib_run();
   images_init();
   build_screen();
-  display_tick();
-
-  wifi_begin();
-  uint32_t start = millis();
-  while (wifi_state() != WifiState::Connected && millis() - start < 20000) {
-    display_tick();
-    delay(50);
-  }
-  if (wifi_state() != WifiState::Connected) {
-    status("WiFi 連線失敗");
-    return;
-  }
-  wifi_start_time_sync();
-  while (!wifi_time_synced() && millis() - start < 35000) {
-    display_tick();
-    delay(100);
-  }
-  if (auth_load()) {
-    status("已登入，輸入 pb 讀取播放狀態");
-    show_playback();
-  } else {
-    shell("login");
-  }
+  backend_start();
 }
 
 void loop() {
   display_tick();
-  portal_loop();
+  Event e;
+  while (backend_poll(e)) handle_event(e);
+#ifdef DEV_SHELL
   static std::string line;
   while (Serial.available()) {
-    char c = char(Serial.read());
-    if (c == '\n' || c == '\r') {
+    char ch = char(Serial.read());
+    if (ch == '\n' || ch == '\r') {
       if (!line.empty()) shell(line);
       line.clear();
     } else {
-      line += c;
+      line += ch;
     }
   }
+#endif
   delay(5);
 }

@@ -142,19 +142,18 @@ bool images_init() {
   return true;
 }
 
-bool images_load_cover(Https& https, const char* url) {
-  bool ok = load(https, url, cover_px, kCoverSize);
-  lv_image_cache_drop(&cover_dsc);
-  return ok;
-}
+bool images_load_cover(Https& https, const char* url) { return load(https, url, cover_px, kCoverSize); }
 
 const lv_image_dsc_t* images_cover() { return &cover_dsc; }
 
 bool images_load_thumb(Https& https, const char* url, uint8_t slot) {
   if (slot >= kThumbSlots) return false;
-  bool ok = load(https, url, thumb_px[slot], kThumbSize);
-  lv_image_cache_drop(&thumb_dsc[slot]);
-  return ok;
+  return load(https, url, thumb_px[slot], kThumbSize);
+}
+
+void images_mark_updated(int which) {
+  if (which == 0) lv_image_cache_drop(&cover_dsc);
+  else if (which > 0 && which <= kThumbSlots) lv_image_cache_drop(&thumb_dsc[which - 1]);
 }
 
 const lv_image_dsc_t* images_thumb(uint8_t slot) { return slot < kThumbSlots ? &thumb_dsc[slot] : nullptr; }
