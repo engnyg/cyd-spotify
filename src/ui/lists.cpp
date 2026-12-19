@@ -2,6 +2,7 @@
 #include <Arduino.h>
 
 #include <cstring>
+#include <iterator>
 #include <vector>
 
 #include "app/images.h"
@@ -9,88 +10,45 @@
 #include "ui.h"
 
 namespace {
-constexpr size_t kMaxRows = 40;  // older rows are dropped to bound LVGL memory
+constexpr size_t kMaxRows = 40;  // older rows are dropped (each row is ~0.4 KB of strings)
 
-// A scrolling list backed by rows, with "load more" and thumbnails.
+// Rows of a paged API list shown in a recycling VList, with "load more".
 struct PagedList {
-  lv_obj_t* list = nullptr;
-  std::vector<sp::ListRow> rows;  // rows currently in the list (front may have been dropped)
-  size_t dropped = 0;             // rows removed from the front
-  uint32_t loaded = 0;            // total rows received (API offset for the next page)
+  VList view;
+  std::vector<sp::ListRow> rows;  // rows held (the front may have been dropped)
+  uint32_t loaded = 0;            // rows received in total (API offset of the next page)
   bool hasNext = false;
   bool loading = false;
   uint16_t req = 0;
-  lv_obj_t* placeholder = nullptr;
 
   void reset() {
-    if (list) lv_obj_clean(list);
     rows.clear();
-    dropped = 0;
     loaded = 0;
     hasNext = false;
     loading = false;
-    placeholder = nullptr;
-    ui_thumbs_reset();
+    view.bind(&rows);
   }
-  void message(const char* text) {
-    if (!placeholder) {
-      placeholder = ui_label(list, "", FONT_BODY, theme::kMuted);
-      lv_obj_set_style_pad_all(placeholder, 12, 0);
-      lv_obj_set_width(placeholder, 320);
-      lv_label_set_long_mode(placeholder, LV_LABEL_LONG_MODE_WRAP);
-    }
-    lv_label_set_text(placeholder, text);
-  }
-  void clearMessage() {
-    if (placeholder) lv_obj_delete(placeholder);
-    placeholder = nullptr;
-  }
-  sp::ListRow* row(size_t absIndex) {
-    return absIndex >= dropped && absIndex - dropped < rows.size() ? &rows[absIndex - dropped] : nullptr;
-  }
+  void message(const char* text, lv_event_cb_t onTap = nullptr) { view.message(text, onTap); }
+  sp::ListRow* row(size_t index) { return index < rows.size() ? &rows[index] : nullptr; }
 };
 
-lv_obj_t* add_row(PagedList& pl, const sp::ListRow& r, lv_event_cb_t onClick, lv_event_cb_t onLong, bool chevron,
-                  bool showDuration) {
-  bool thumbs = !r.thumbUrl.empty();
-  lv_obj_t* row = ui_list_row(pl.list, r, thumbs ? images_thumb(0) : nullptr, chevron ? ICON_CHEVRON_RIGHT : nullptr);
-  if (thumbs) {
-    lv_obj_set_style_image_opa(lv_obj_get_child(row, 0), LV_OPA_TRANSP, 0);
-    ui_row_thumb(row, r.thumbUrl);
-  }
-  if (showDuration && r.durationMs) ui_label(row, ui_time(r.durationMs).c_str(), FONT_SMALL, theme::kMuted);
-  void* idx = reinterpret_cast<void*>(intptr_t(pl.dropped + pl.rows.size()));
-  if (onClick) lv_obj_add_event_cb(row, onClick, LV_EVENT_SHORT_CLICKED, idx);
-  if (onLong) lv_obj_add_event_cb(row, onLong, LV_EVENT_LONG_PRESSED, idx);
-  pl.rows.push_back(r);
-  return row;
-}
-
-void append_page(PagedList& pl, const sp::Page& page, lv_event_cb_t onClick, lv_event_cb_t onLong, bool chevronFor,
-                 bool showDuration) {
-  pl.clearMessage();
-  for (const sp::ListRow& r : page.rows) {
-    bool chevron = chevronFor && (r.type == sp::ItemType::Playlist || r.type == sp::ItemType::Album ||
-                                  r.type == sp::ItemType::Artist);
-    add_row(pl, r, onClick, onLong, chevron, showDuration);
-  }
+// Moves the page's rows in (the event is freed right after: no second copy on the heap).
+void append_page(PagedList& pl, sp::Page& page) {
+  pl.rows.insert(pl.rows.end(), std::make_move_iterator(page.rows.begin()), std::make_move_iterator(page.rows.end()));
   pl.loaded += uint32_t(page.rows.size());
   pl.hasNext = page.hasNext;
   pl.loading = false;
-  while (pl.rows.size() > kMaxRows) {
-    lv_obj_delete(lv_obj_get_child(pl.list, 0));
-    pl.rows.erase(pl.rows.begin());
-    ++pl.dropped;
+  size_t removed = 0;
+  if (pl.rows.size() > kMaxRows) {
+    removed = pl.rows.size() - kMaxRows;
+    pl.rows.erase(pl.rows.begin(), pl.rows.begin() + long(removed));
   }
-  lv_obj_update_layout(pl.list);
-  ui_thumbs_refresh_visible(pl.list);
+  pl.view.refresh(removed);
 }
 
-bool near_bottom(lv_obj_t* list) { return lv_obj_get_scroll_bottom(list) < 80; }
-
-void play_uris_from(const PagedList& pl, size_t absIndex) {
+void play_uris_from(const PagedList& pl, size_t index) {
   auto* uris = new std::vector<std::string>();
-  for (size_t i = absIndex - pl.dropped; i < pl.rows.size() && uris->size() < 50; ++i)
+  for (size_t i = index; i < pl.rows.size() && uris->size() < 50; ++i)
     if (pl.rows[i].type == sp::ItemType::Track || pl.rows[i].type == sp::ItemType::Episode)
       uris->push_back(pl.rows[i].uri);
   Command c{};
@@ -140,22 +98,20 @@ void lib_on_tab(lv_event_t* e) {
   lib_load();
 }
 
-void lib_on_click(lv_event_t* e) {
-  size_t idx = size_t(intptr_t(lv_event_get_user_data(e)));
+void lib_on_click(size_t idx) {
   sp::ListRow* r = lib.row(idx);
   if (!r) return;
   if (r->type == sp::ItemType::Playlist) open_detail(*r);
   else play_uris_from(lib, idx);
 }
 
-void lib_on_long(lv_event_t* e) {
-  sp::ListRow* r = lib.row(size_t(intptr_t(lv_event_get_user_data(e))));
+void lib_on_long(size_t idx) {
+  sp::ListRow* r = lib.row(idx);
   if (r && r->type == sp::ItemType::Track) queue_row(*r);
 }
 
 void lib_on_scroll(lv_event_t*) {
-  ui_thumbs_refresh_visible(lib.list);
-  if (lib.hasNext && !lib.loading && near_bottom(lib.list)) {
+  if (lib.hasNext && !lib.loading && lib.view.nearBottom()) {
     lib.loading = true;
     Command c{};
     c.type = CmdType::LoadMore;
@@ -193,10 +149,23 @@ void det_play(bool shuffle) {
 }
 
 void det_on_play(lv_event_t*) { det_play(false); }
+
+void det_load() {
+  det.reset();
+  det.message("載入中…");
+  det.loading = true;
+  Command c{};
+  c.type = CmdType::LoadDetail;
+  c.a = int32_t(det_arg.type);
+  strlcpy(c.s1, det_arg.id, sizeof(c.s1));
+  det.req = ui_send(c);
+}
+
+void det_on_retry(lv_event_t*) { det_load(); }
 void det_on_shuffle(lv_event_t*) { det_play(true); }
 
-void det_on_click(lv_event_t* e) {
-  sp::ListRow* r = det.row(size_t(intptr_t(lv_event_get_user_data(e))));
+void det_on_click(size_t idx) {
+  sp::ListRow* r = det.row(idx);
   if (!r) return;
   if (r->type == sp::ItemType::Album || r->type == sp::ItemType::Playlist) {
     open_detail(*r);
@@ -210,14 +179,13 @@ void det_on_click(lv_event_t* e) {
   router_home();
 }
 
-void det_on_long(lv_event_t* e) {
-  sp::ListRow* r = det.row(size_t(intptr_t(lv_event_get_user_data(e))));
+void det_on_long(size_t idx) {
+  sp::ListRow* r = det.row(idx);
   if (r && (r->type == sp::ItemType::Track || r->type == sp::ItemType::Episode)) queue_row(*r);
 }
 
 void det_on_scroll(lv_event_t*) {
-  ui_thumbs_refresh_visible(det.list);
-  if (det.hasNext && !det.loading && near_bottom(det.list)) {
+  if (det.hasNext && !det.loading && det.view.nearBottom()) {
     det.loading = true;
     Command c{};
     c.type = CmdType::LoadMore;
@@ -239,21 +207,34 @@ lv_obj_t* library_create(const RouteArg*) {
   lib_chips = ui_chips(scr, tabs, 3, lib_tab, lib_on_tab);
   lv_obj_set_pos(lib_chips, 0, 34);
   lib = PagedList{};
-  lib.list = ui_list(scr, 62, 178);
-  lv_obj_add_event_cb(lib.list, lib_on_scroll, LV_EVENT_SCROLL_END, nullptr);
+  VList::Options opt;
+  opt.chevronForCollections = true;
+  lib.view.create(scr, 62, 178, lib_on_click, lib_on_long, opt);
+  lv_obj_add_event_cb(lib.view.box(), lib_on_scroll, LV_EVENT_SCROLL_END, nullptr);
   lib_load();
   return scr;
 }
+
+void lib_on_retry(lv_event_t*) { lib_load(); }
 
 void library_on_event(Event& e) {
   if (e.type != EvtType::PageLoaded) return;
   auto* p = static_cast<PageEvt*>(e.payload);
   if (p->requestId != lib.req) return;
-  append_page(lib, p->page, lib_on_click, lib_on_long, true, false);
+  if (p->failed) {
+    lib.loading = false;  // a later scroll retries "load more"
+    if (lib.rows.empty()) lib.message("載入失敗，點這裡重試", lib_on_retry);
+    else ui_toast("載入失敗");
+    return;
+  }
+  append_page(lib, p->page);
   if (lib.rows.empty()) lib.message(lib_tab == 0 ? "沒有歌單" : "沒有歌曲");
 }
 
-void library_on_destroy() { lib = PagedList{}; }
+void library_on_destroy() {
+  lib.view.detach();
+  lib = PagedList{};
+}
 
 // ---------------- ④ ----------------
 lv_obj_t* detail_create(const RouteArg* arg) {
@@ -300,15 +281,13 @@ lv_obj_t* detail_create(const RouteArg* arg) {
   if (det_arg.type != sp::ItemType::Artist) ui_pill(det_pills, ICON_SHUFFLE, nullptr, false, det_on_shuffle);
 
   det = PagedList{};
-  det.list = ui_list(scr, 86, 154);
-  lv_obj_add_event_cb(det.list, det_on_scroll, LV_EVENT_SCROLL_END, nullptr);
-  det.message("載入中…");
-  det.loading = true;
-  Command c{};
-  c.type = CmdType::LoadDetail;
-  c.a = int32_t(det_arg.type);
-  strlcpy(c.s1, det_arg.id, sizeof(c.s1));
-  det.req = ui_send(c);
+  VList::Options opt;
+  opt.chevronForCollections = det_arg.type == sp::ItemType::Artist;
+  opt.showDuration = det_arg.type != sp::ItemType::Artist;
+  opt.thumbSlots = kHeaderThumbSlot;  // the header keeps the last slot
+  det.view.create(scr, 86, 154, det_on_click, det_on_long, opt);
+  lv_obj_add_event_cb(det.view.box(), det_on_scroll, LV_EVENT_SCROLL_END, nullptr);
+  det_load();
   return scr;
 }
 
@@ -316,26 +295,38 @@ void detail_on_event(Event& e) {
   if (e.type == EvtType::DetailLoaded) {
     auto* d = static_cast<DetailEvt*>(e.payload);
     if (d->requestId != det.req) return;
+    if (d->failed) {
+      det.loading = false;
+      det.message("載入失敗，點這裡重試", det_on_retry);
+      return;
+    }
     det_header = d->header;
     lv_label_set_text(det_title, det_header.title.c_str());
     std::string sub = det_header.subtitle;
     if (det_header.total) sub += (sub.empty() ? "" : " · ") + std::to_string(det_header.total) + " 首";
     lv_label_set_text(det_sub, sub.c_str());
-    if (!det_header.coverUrl.empty()) ui_thumb_request(det_thumb, det_header.coverUrl);
+    if (!det_header.coverUrl.empty()) ui_thumb_request(det_thumb, det_header.coverUrl, kHeaderThumbSlot);
     if (!det_header.itemsReadable) {
       det.message("這個歌單只能整個播放");
       det.loading = false;
       return;
     }
-    append_page(det, d->firstPage, det_on_click, det_on_long, det_arg.type == sp::ItemType::Artist,
-                det_arg.type != sp::ItemType::Artist);
+    append_page(det, d->firstPage);
     if (det.rows.empty()) det.message("沒有內容");
   } else if (e.type == EvtType::PageLoaded) {
     auto* p = static_cast<PageEvt*>(e.payload);
     if (p->requestId != det.req) return;
-    append_page(det, p->page, det_on_click, det_on_long, det_arg.type == sp::ItemType::Artist,
-                det_arg.type != sp::ItemType::Artist);
+    if (p->failed) {
+      det.loading = false;
+      ui_toast("載入失敗");
+      return;
+    }
+    append_page(det, p->page);
   }
 }
 
-void detail_on_destroy() { det = PagedList{}; }
+void detail_on_destroy() {
+  det.view.detach();
+  ui_thumb_clear(kHeaderThumbSlot);
+  det = PagedList{};
+}

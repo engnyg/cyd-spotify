@@ -157,7 +157,7 @@ void devices_on_event(Event& e) {
   lv_obj_clean(dev_list);
   dev_ids.clear();
   if (d->devices.empty()) {
-    lv_obj_t* l = ui_label(dev_list, "找不到裝置", FONT_BODY, theme::kMuted);
+    lv_obj_t* l = ui_label(dev_list, d->failed ? "載入失敗，按右上角重新整理" : "找不到裝置", FONT_BODY, theme::kMuted);
     lv_obj_set_style_pad_all(l, 12, 0);
   }
   for (const sp::Device& dev : d->devices) {
@@ -270,13 +270,15 @@ lv_obj_t* login_create(const RouteArg* arg) {
   lv_obj_set_pos(login_url, 12, 170);
   lv_obj_t* alt = ui_label(scr, "也可以試試 http://cyd.local", FONT_SMALL, theme::kMuted);
   lv_obj_set_pos(alt, 12, 196);
+  lv_obj_t* menu = ui_icon_button(scr, ICON_MENU, FONT_ICON, 28, on_menu);  // way out (e.g. change WiFi)
+  lv_obj_set_pos(menu, 320 - 8 - 28, 6);
   login_qr = lv_qrcode_create(scr);
   lv_qrcode_set_size(login_qr, 116);
   lv_qrcode_set_dark_color(login_qr, lv_color_black());
   lv_qrcode_set_light_color(login_qr, lv_color_white());
   lv_obj_set_style_border_color(login_qr, lv_color_white(), 0);
   lv_obj_set_style_border_width(login_qr, 4, 0);
-  lv_obj_set_pos(login_qr, 190, 40);
+  lv_obj_set_pos(login_qr, 188, 44);
   login_update();
   return scr;
 }

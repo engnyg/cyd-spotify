@@ -1,5 +1,6 @@
 // Theme, shared state, widgets, thumbnails and power management.
 #include <Arduino.h>
+#include <esp_heap_caps.h>
 
 #include <cstring>
 #include <vector>
@@ -12,6 +13,8 @@
 #include "sys/storage.h"
 #include "timing_policy.h"
 #include "ui.h"
+
+#include <esp_heap_caps.h>
 
 const lv_font_t* FONT_BODY = &font_latin_14;
 const lv_font_t* FONT_SMALL = &font_latin_12;
@@ -383,81 +386,57 @@ namespace {
 struct ThumbSlot {
   lv_obj_t* img = nullptr;
   std::string url;
+  uint16_t gen = 0;  // request generation: a late "loaded" event of an older request is ignored
 };
 ThumbSlot slots[kThumbSlots];
-uint8_t next_slot = 0;
 
-// A thumbnail image may be deleted (row dropped, screen left) while its download is in flight:
-// forget it so the late "loaded" event never touches a freed object.
+// A thumbnail image may be deleted (screen left) while its download is in flight: forget it so
+// the late "loaded" event never touches a freed object.
 void on_thumb_deleted(lv_event_t* e) {
   lv_obj_t* img = lv_event_get_target_obj(e);
   for (auto& s : slots)
-    if (s.img == img) s = ThumbSlot{};
+    if (s.img == img) s.img = nullptr, s.url.clear();
 }
 }  // namespace
 
-void ui_thumbs_reset() {
-  for (auto& s : slots) s = ThumbSlot{};
-  next_slot = 0;
+void ui_thumb_clear(uint8_t slot) {
+  if (slot >= kThumbSlots) return;
+  slots[slot].url.clear();
+  if (slots[slot].img) lv_obj_set_style_image_opa(slots[slot].img, LV_OPA_TRANSP, 0);
 }
 
-void ui_thumb_request(lv_obj_t* img, const std::string& url) {
-  if (url.empty() || !img) return;
-  for (uint8_t i = 0; i < kThumbSlots; ++i) {
-    if (slots[i].img == img && slots[i].url == url) return;  // already owns a slot
+void ui_thumb_request(lv_obj_t* img, const std::string& url, uint8_t slot) {
+  if (!img || slot >= kThumbSlots) return;
+  ThumbSlot& s = slots[slot];
+  if (s.img == img && s.url == url) return;  // already showing / loading it
+  if (s.img != img) {
+    lv_obj_add_event_cb(img, on_thumb_deleted, LV_EVENT_DELETE, nullptr);
+    lv_image_set_src(img, images_thumb(slot));
+    s.img = img;
   }
-  uint8_t s = next_slot;
-  next_slot = uint8_t((next_slot + 1) % kThumbSlots);
-  bool tracked = false;
-  for (auto& slot : slots) tracked |= slot.img == img;
-  if (!tracked) lv_obj_add_event_cb(img, on_thumb_deleted, LV_EVENT_DELETE, nullptr);
-  slots[s].img = img;
-  slots[s].url = url;
-  lv_image_set_src(img, images_thumb(s));
+  s.url = url;
+  s.gen = uint16_t(s.gen + 1);
   lv_obj_set_style_image_opa(img, LV_OPA_TRANSP, 0);  // shown once loaded
+  if (url.empty()) return;
   Command c{};
   c.type = CmdType::LoadThumb;
-  c.a = s;
+  c.a = slot;
+  c.c = s.gen;
   strlcpy(c.s1, url.c_str(), sizeof(c.s1));
+  if (url.size() >= sizeof(c.s1)) return;  // would load a truncated URL
   ui_send(c);
 }
 
-void ui_thumbs_on_loaded(int slotPlusOne) {
-  int s = slotPlusOne - 1;
-  if (s < 0 || s >= kThumbSlots) return;
-  images_mark_updated(slotPlusOne);
-  if (slots[s].img) {
-    lv_obj_set_style_image_opa(slots[s].img, LV_OPA_COVER, 0);
-    lv_obj_invalidate(slots[s].img);
+void ui_thumbs_on_loaded(int32_t a) {
+  int slot = (a & 0xff) - 1;
+  uint16_t gen = uint16_t(uint32_t(a) >> 8);
+  if (slot < 0 || slot >= kThumbSlots) return;
+  images_mark_updated(slot + 1);
+  ThumbSlot& s = slots[slot];
+  if (s.img && !s.url.empty() && s.gen == gen) {
+    lv_obj_set_style_image_opa(s.img, LV_OPA_COVER, 0);
+    lv_obj_invalidate(s.img);
   }
-}
-
-void ui_thumbs_refresh_visible(lv_obj_t* list) {
-  lv_area_t la;
-  lv_obj_get_coords(list, &la);
-  uint32_t n = lv_obj_get_child_count(list);
-  for (uint32_t i = 0; i < n; ++i) {
-    lv_obj_t* row = lv_obj_get_child(list, i);
-    lv_area_t ra;
-    lv_obj_get_coords(row, &ra);
-    if (ra.y2 < la.y1 || ra.y1 > la.y2) continue;
-    lv_obj_t* img = lv_obj_get_child(row, 0);
-    auto* url = static_cast<std::string*>(lv_obj_get_user_data(row));
-    if (!img || !url || !lv_obj_check_type(img, &lv_image_class)) continue;
-    bool owned = false;
-    for (auto& s : slots) owned |= (s.img == img && s.url == *url);
-    if (!owned) ui_thumb_request(img, *url);
-  }
-}
-
-void ui_row_thumb(lv_obj_t* row, const std::string& url) {
-  if (url.empty()) return;
-  lv_obj_set_user_data(row, new std::string(url));
-  lv_obj_add_event_cb(
-      row, [](lv_event_t* e) { delete static_cast<std::string*>(lv_obj_get_user_data(lv_event_get_target_obj(e))); },
-      LV_EVENT_DELETE, nullptr);
-  // Requested by ui_thumbs_refresh_visible() once the row is on screen (the command queue is
-  // small; a 50-row page must not flood it).
 }
 
 // ---------------- power ----------------
@@ -503,3 +482,5 @@ void ui_power_tick() {
                                                  : 0;
   display_set_brightness(level);
 }
+
+size_t ui_heap_free() { return heap_caps_get_free_size(MALLOC_CAP_8BIT); }

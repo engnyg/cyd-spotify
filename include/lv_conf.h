@@ -43,6 +43,11 @@
 
 #define LV_USE_QRCODE 1
 
+/* LVGL's default assert handler spins forever (a frozen screen) when an allocation fails:
+ * reboot instead. */
+#define LV_ASSERT_HANDLER_INCLUDE <stdlib.h>
+#define LV_ASSERT_HANDLER abort();
+
 #define LV_USE_LOG 1
 #define LV_LOG_LEVEL LV_LOG_LEVEL_WARN
 #define LV_LOG_PRINTF 1

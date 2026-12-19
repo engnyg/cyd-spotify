@@ -11,13 +11,13 @@
 #include "ui.h"
 
 namespace {
-lv_obj_t* scr;
+lv_obj_t* scr = nullptr;  // null while another screen is shown (the screen is ~14 KB of heap)
 lv_obj_t *cover, *title, *artist, *album, *device_icon, *device_name;
 lv_obj_t *shuffle_btn, *repeat_btn, *heart_btn, *play_btn, *volume_btn, *warn_icon;
 lv_obj_t *progress, *time_pos, *time_dur;
 lv_obj_t *idle_panel, *main_panel;
 lv_obj_t* volume_pop = nullptr;
-lv_timer_t *tick_timer, *volume_timer;
+lv_timer_t *tick_timer = nullptr, *volume_timer = nullptr;
 sp::PlaybackClock clock_;
 bool dragging = false;
 uint32_t last_volume_send = 0;
@@ -164,7 +164,7 @@ lv_obj_t* now_playing_create(const RouteArg*) {
   cover = lv_image_create(scr);
   lv_image_set_src(cover, images_cover());
   lv_obj_set_pos(cover, 10, 10);
-  lv_obj_set_size(cover, 132, 132);
+  lv_obj_set_size(cover, kCoverSize, kCoverSize);
 
   title = label_at(scr, 154, 10, 124, FONT_TITLE, theme::kText);
   lv_label_set_long_mode(title, LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
@@ -242,14 +242,22 @@ lv_obj_t* now_playing_create(const RouteArg*) {
 
   tick_timer = lv_timer_create(tick, 500, nullptr);
   refresh();
+  update_warning();
+  tick(nullptr);
   return scr;
 }
 
 void now_playing_on_event(Event& e) {
+  if (e.type == EvtType::Playback) {
+    const sp::Playback& pb = ui_state().playback;
+    // An optimistic update (a = 1) carries the last poll's position, up to 3 s old: keep the
+    // running clock instead of jumping back.
+    if (e.a == 1) clock_.setPlaying(pb.isPlaying, millis());
+    else clock_.sync(pb.progressMs, pb.durationMs, pb.isPlaying, millis());
+  }
+  if (!scr) return;  // not shown: create() refreshes from ui_state()
   switch (e.type) {
     case EvtType::Playback: {
-      const sp::Playback& pb = ui_state().playback;
-      clock_.sync(pb.progressMs, pb.durationMs, pb.isPlaying, millis());
       refresh();
       update_warning();
       break;
@@ -262,4 +270,13 @@ void now_playing_on_event(Event& e) {
   }
 }
 
-void now_playing_on_destroy() {}
+void now_playing_on_destroy() {
+  // The router deletes the screen object; forget it and its timers.
+  if (tick_timer) lv_timer_delete(tick_timer);
+  if (volume_timer) lv_timer_delete(volume_timer);
+  tick_timer = volume_timer = nullptr;
+  volume_pop = nullptr;
+  scr = cover = nullptr;
+  dragging = false;
+}
+

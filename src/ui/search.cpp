@@ -3,6 +3,7 @@
 #include <Arduino.h>
 
 #include <cstring>
+#include <iterator>
 #include <memory>
 #include <vector>
 
@@ -204,10 +205,12 @@ const sp::ItemType kSearchTypes[] = {sp::ItemType::Track, sp::ItemType::Artist, 
                                      sp::ItemType::Playlist};
 std::string s_query;
 uint16_t s_req = 0;
+bool s_failed = false;
 bool s_loading = false;
 int s_tab = 0;
 sp::SearchResults s_results;
-lv_obj_t *s_list, *s_chips;
+VList s_view;
+lv_obj_t* s_chips;
 
 sp::Page& s_page(int tab) {
   switch (tab) {
@@ -218,34 +221,16 @@ sp::Page& s_page(int tab) {
   }
 }
 
-void s_on_click(lv_event_t* e);
-
-void s_add_rows(const sp::Page& page, size_t from) {
-  for (size_t i = from; i < page.rows.size(); ++i) {
-    const sp::ListRow& r = page.rows[i];
-    bool thumbs = !r.thumbUrl.empty();
-    lv_obj_t* row = ui_list_row(s_list, r, thumbs ? images_thumb(0) : nullptr,
-                                r.type == sp::ItemType::Track ? nullptr : ICON_CHEVRON_RIGHT);
-    if (thumbs) {
-      lv_obj_set_style_image_opa(lv_obj_get_child(row, 0), LV_OPA_TRANSP, 0);
-      ui_row_thumb(row, r.thumbUrl);
-    }
-    lv_obj_add_event_cb(row, s_on_click, LV_EVENT_CLICKED, reinterpret_cast<void*>(intptr_t(i)));
-  }
-  lv_obj_update_layout(s_list);
-  ui_thumbs_refresh_visible(s_list);
-}
+void s_on_retry(lv_event_t*);
 
 void s_render() {
-  lv_obj_clean(s_list);
-  ui_thumbs_reset();
   const sp::Page& p = s_page(s_tab);
   if (p.rows.empty()) {
-    lv_obj_t* l = ui_label(s_list, s_loading ? "搜尋中…" : "沒有結果", FONT_BODY, theme::kMuted);
-    lv_obj_set_style_pad_all(l, 12, 0);
+    s_view.message(s_loading ? "搜尋中…" : s_failed ? "搜尋失敗，點這裡重試" : "沒有結果",
+                   s_failed ? s_on_retry : nullptr);
     return;
   }
-  s_add_rows(p, 0);
+  s_view.bind(&p.rows);
 }
 
 void s_on_tab(lv_event_t* e) {
@@ -254,8 +239,7 @@ void s_on_tab(lv_event_t* e) {
   s_render();
 }
 
-void s_on_click(lv_event_t* e) {
-  size_t i = size_t(intptr_t(lv_event_get_user_data(e)));
+void s_on_click(size_t i) {
   const sp::Page& p = s_page(s_tab);
   if (i >= p.rows.size()) return;
   const sp::ListRow& r = p.rows[i];
@@ -275,9 +259,8 @@ void s_on_click(lv_event_t* e) {
 }
 
 void s_on_scroll(lv_event_t*) {
-  ui_thumbs_refresh_visible(s_list);
   sp::Page& p = s_page(s_tab);
-  if (!p.hasNext || s_loading || lv_obj_get_scroll_bottom(s_list) > 80 || p.rows.size() >= 60) return;
+  if (!p.hasNext || s_loading || !s_view.nearBottom() || p.rows.size() >= 40) return;
   s_loading = true;
   Command c{};
   c.type = CmdType::SearchMore;
@@ -285,6 +268,20 @@ void s_on_scroll(lv_event_t*) {
   c.c = int32_t(p.rows.size());
   strlcpy(c.s2, s_query.c_str(), sizeof(c.s2));
   s_req = ui_send(c);
+}
+
+void s_send_search() {
+  s_loading = true;
+  s_failed = false;
+  Command c{};
+  c.type = CmdType::Search;
+  strlcpy(c.s2, s_query.c_str(), sizeof(c.s2));
+  s_req = ui_send(c);
+}
+
+void s_on_retry(lv_event_t*) {
+  s_send_search();
+  s_render();
 }
 
 void s_on_field(lv_event_t*) { router_back(); }  // the keyboard is under us in the stack
@@ -403,14 +400,12 @@ lv_obj_t* search_create(const RouteArg* arg) {
 
   s_chips = ui_chips(scr, kSearchTabs, 4, 0, s_on_tab);
   lv_obj_set_pos(s_chips, 0, 34);
-  s_list = ui_list(scr, 62, 178);
-  lv_obj_add_event_cb(s_list, s_on_scroll, LV_EVENT_SCROLL_END, nullptr);
-  s_loading = true;
+  VList::Options opt;
+  opt.chevronForCollections = true;
+  s_view.create(scr, 62, 178, s_on_click, nullptr, opt);
+  lv_obj_add_event_cb(s_view.box(), s_on_scroll, LV_EVENT_SCROLL_END, nullptr);
+  s_send_search();
   s_render();
-  Command c{};
-  c.type = CmdType::Search;
-  strlcpy(c.s2, s_query.c_str(), sizeof(c.s2));
-  s_req = ui_send(c);
   return scr;
 }
 
@@ -418,19 +413,36 @@ void search_on_event(Event& e) {
   if (e.type == EvtType::SearchLoaded) {
     auto* s = static_cast<SearchEvt*>(e.payload);
     if (s->requestId != s_req) return;
-    s_results = s->results;
     s_loading = false;
+    s_failed = s->failed;
+    if (!s->failed) s_results = std::move(s->results);
     s_render();
   } else if (e.type == EvtType::PageLoaded) {
     auto* p = static_cast<PageEvt*>(e.payload);
     if (p->requestId != s_req) return;
     s_loading = false;
-    sp::Page& page = s_page(s_tab);
+    if (p->failed) {
+      ui_toast("載入失敗");
+      return;
+    }
+    // Append to the tab the request was made for, even if the user switched tabs meanwhile.
+    int tab = p->kind == sp::PageKind::SearchArtists ? 1
+              : p->kind == sp::PageKind::SearchAlbums ? 2
+              : p->kind == sp::PageKind::SearchPlaylists ? 3
+                                                         : 0;
+    sp::Page& page = s_page(tab);
     size_t from = page.rows.size();
-    page.rows.insert(page.rows.end(), p->page.rows.begin(), p->page.rows.end());
+    page.rows.insert(page.rows.end(), std::make_move_iterator(p->page.rows.begin()),
+                     std::make_move_iterator(p->page.rows.end()));
     page.hasNext = p->page.hasNext;
-    s_add_rows(page, from);
+    if (tab == s_tab) {
+      if (from == 0) s_render();
+      else s_view.refresh();
+    }
   }
 }
 
-void search_on_destroy() { s_results = sp::SearchResults{}; }
+void search_on_destroy() {
+  s_view.detach();
+  s_results = sp::SearchResults{};
+}

@@ -1,5 +1,9 @@
 #include "backend.h"
 
+#include <esp_heap_caps.h>
+
+#include <new>
+
 #include <Arduino.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
@@ -33,11 +37,12 @@ void event_free(Event& e) {
 }
 
 namespace {
-constexpr uint32_t kTaskStack = 12 * 1024;
+constexpr uint32_t kTaskStack = 10 * 1024;  // measured peak ~6.2 KB (TLS handshake)
 constexpr uint32_t kAfterCommandPollMs = 500;
 
 QueueHandle_t cmd_q = nullptr;
 QueueHandle_t evt_q = nullptr;
+TaskHandle_t net_task = nullptr;
 std::atomic<uint16_t> request_ids{1};
 
 Https https;
@@ -53,6 +58,7 @@ uint32_t last_activity = 0;
 uint32_t next_poll_at = 0;
 uint32_t paused_until = 0;  // rate-limit / quota back-off
 std::string last_cover_url;
+bool offline_announced = false;
 
 void emit(EvtType type, int32_t a = 0, void* payload = nullptr) {
   Event e{type, a, payload};
@@ -66,16 +72,20 @@ void emit_toast(const std::string& text) {
   if (!text.empty()) emit(EvtType::Error, 0, new std::string(text));
 }
 
-void emit_playback() { emit(EvtType::Playback, 0, new sp::Playback(last)); }
+void emit_playback(int32_t optimistic = 0) { emit(EvtType::Playback, optimistic, new sp::Playback(last)); }
 
 uint32_t now_ms() { return millis(); }
+
+void start_login(bool relogin);
 
 // Shared error handling: toast, back-off, re-login. Returns r.ok().
 bool handle(const ApiResult& r) {
   if (r.ok()) return true;
   if (r.kind == sp::ErrorKind::NeedsRelogin) {
-    logged_in = false;
-    emit(EvtType::NeedsLogin, 1);
+    if (!portal_active()) {
+      auth_logout();  // the stored refresh token is dead: forget it so a reboot also asks to log in
+      start_login(true);
+    }
     return false;
   }
   if (r.kind == sp::ErrorKind::RateLimited || r.kind == sp::ErrorKind::QuotaExceeded) {
@@ -91,7 +101,15 @@ bool handle(const ApiResult& r) {
 
 void schedule_poll(uint32_t inMs) {
   uint32_t t = now_ms() + inMs;
-  if (t < next_poll_at || next_poll_at == 0) next_poll_at = t;
+  if (next_poll_at == 0 || int32_t(t - next_poll_at) < 0) next_poll_at = t;  // wrap-safe "earlier"
+}
+
+// Loads the cover, or a placeholder when there is none / the decode fails. Failed URLs are
+// remembered so a progressive JPEG is not downloaded again on every poll.
+void load_cover(const std::string& url) {
+  last_cover_url = url;
+  if (url.empty() || !images_load_cover(url.c_str())) images_cover_placeholder();
+  emit(EvtType::Cover, 0);
 }
 
 void poll() {
@@ -105,12 +123,7 @@ void poll() {
   last = pb;
   emit_playback();
   if (!pb.hasItem) return;
-  if (itemChanged || pb.coverUrl300 != last_cover_url) {
-    if (!pb.coverUrl300.empty() && images_load_cover(pb.coverUrl300.c_str())) {
-      last_cover_url = pb.coverUrl300;
-      emit(EvtType::Cover, 0);
-    }
-  }
+  if (itemChanged || pb.coverUrl300 != last_cover_url) load_cover(pb.coverUrl300);
   if (itemChanged && pb.type == sp::ItemType::Track) {
     bool l = false;
     if (api.isLiked(pb.itemUri, l).ok()) {
@@ -133,8 +146,8 @@ void exchange_pending_code() {
   delay(300);  // let the "正在完成登入" page finish sending
   portal_stop();
   https.close();
-  Serial.printf("[auth] exchanging code, heap free=%u largest=%u\n", (unsigned)ESP.getFreeHeap(),
-                (unsigned)ESP.getMaxAllocHeap());
+  Serial.printf("[auth] exchanging code, heap free=%u largest=%u\n", (unsigned)heap_caps_get_free_size(MALLOC_CAP_8BIT),
+                (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT));
   sp::TokenApply r = auth_exchange(https, pending_code, pending_verifier);
   pending_code.clear();
   pending_verifier.clear();
@@ -156,7 +169,7 @@ void start_login(bool relogin) {
 }
 
 void after_control() {
-  emit_playback();  // optimistic state
+  emit_playback(1);  // optimistic state (the UI keeps its own progress clock)
   schedule_poll(kAfterCommandPollMs);
 }
 
@@ -173,10 +186,7 @@ void load_page(const Command& c) {
     case sp::PageKind::ArtistAlbums: r = api.artistAlbums(id, c.c, ev->page); break;
     default: break;
   }
-  if (!handle(r) && r.kind != sp::ErrorKind::NotFound && r.kind != sp::ErrorKind::Forbidden) {
-    delete ev;
-    return;
-  }
+  if (!handle(r) && r.kind != sp::ErrorKind::NotFound && r.kind != sp::ErrorKind::Forbidden) ev->failed = true;
   emit(EvtType::PageLoaded, 0, ev);
 }
 
@@ -200,11 +210,52 @@ void load_detail(const Command& c) {
     r = api.artist(id, ev->header);
     if (r.ok()) handle(api.artistAlbums(id, 0, ev->firstPage));
   }
-  if (!handle(r)) {
-    delete ev;
-    return;
-  }
+  if (!handle(r)) ev->failed = true;
   emit(EvtType::DetailLoaded, 0, ev);
+}
+
+// A request ran the heap dry (the ESP32 has no PSRAM): drop the TLS connection, which holds
+// most of the heap, and carry on; the next request reconnects.
+void out_of_memory() {
+  https.close();
+  Serial.printf("[backend] out of memory, heap now %u\n", (unsigned)heap_caps_get_free_size(MALLOC_CAP_8BIT));
+  try {
+    emit_toast("記憶體不足，請再試一次");
+  } catch (const std::bad_alloc&) {
+  }
+}
+
+// Answers a load command that cannot run (offline / logged out / out of memory) with a failed result.
+void fail_load(const Command& c) {
+  switch (c.type) {
+    case CmdType::LoadLibrary:
+    case CmdType::LoadMore:
+    case CmdType::SearchMore: {
+      auto* ev = new PageEvt{uint16_t(c.b), sp::PageKind(c.a), {}};
+      ev->failed = true;
+      emit(EvtType::PageLoaded, 0, ev);
+      break;
+    }
+    case CmdType::LoadDetail: {
+      auto* ev = new DetailEvt{uint16_t(c.b), {}, {}};
+      ev->failed = true;
+      emit(EvtType::DetailLoaded, 0, ev);
+      break;
+    }
+    case CmdType::Search: {
+      auto* ev = new SearchEvt{uint16_t(c.b), c.s2, {}};
+      ev->failed = true;
+      emit(EvtType::SearchLoaded, 0, ev);
+      break;
+    }
+    case CmdType::LoadDevices: {
+      auto* ev = new DevicesEvt{uint16_t(c.b), {}};
+      ev->failed = true;
+      emit(EvtType::Devices, 0, ev);
+      break;
+    }
+    default: break;
+  }
 }
 
 void run(const Command& c) {
@@ -233,7 +284,7 @@ void run(const Command& c) {
     case CmdType::DevTls: {
       time_t t = time(nullptr);
       Serial.printf("[tls] time=%lld (%s) heap free=%u largest=%u\n", (long long)t, ctime(&t),
-                    (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+                    (unsigned)heap_caps_get_free_size(MALLOC_CAP_8BIT), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT));
       for (const char* host : {"accounts.spotify.com", "api.spotify.com", "i.scdn.co"}) {
         https.close();
         bool ok = https.begin(host);
@@ -245,7 +296,10 @@ void run(const Command& c) {
 #endif
     default: break;
   }
-  if (!logged_in || !online) return;
+  if (!logged_in || !online) {
+    fail_load(c);  // screens waiting for this would otherwise show 載入中… forever
+    return;
+  }
 #ifdef DEV_SHELL
   if (c.type != CmdType::LoadThumb) Serial.printf("[cmd] %d a=%ld s1=%s\n", int(c.type), (long)c.a, c.s1);
 #endif
@@ -302,8 +356,8 @@ void run(const Command& c) {
     case CmdType::LoadDetail: load_detail(c); break;
     case CmdType::Search: {
       auto* ev = new SearchEvt{uint16_t(c.b), c.s2, {}};
-      if (handle(api.search(c.s2, ev->results))) emit(EvtType::SearchLoaded, 0, ev);
-      else delete ev;
+      ev->failed = !handle(api.search(c.s2, ev->results));
+      emit(EvtType::SearchLoaded, 0, ev);
       break;
     }
     case CmdType::SearchMore: {
@@ -313,19 +367,20 @@ void run(const Command& c) {
                           : type == sp::ItemType::Playlist ? sp::PageKind::SearchPlaylists
                                                            : sp::PageKind::SearchTracks;
       auto* ev = new PageEvt{uint16_t(c.b), kind, {}};
-      if (handle(api.searchMore(c.s2, type, uint32_t(c.c), ev->page))) emit(EvtType::PageLoaded, 0, ev);
-      else delete ev;
+      ev->failed = !handle(api.searchMore(c.s2, type, uint32_t(c.c), ev->page));
+      emit(EvtType::PageLoaded, 0, ev);
       break;
     }
     case CmdType::LoadDevices: {
       auto* ev = new DevicesEvt{uint16_t(c.b), {}};
-      if (handle(api.getDevices(ev->devices))) emit(EvtType::Devices, 0, ev);
-      else delete ev;
+      ev->failed = !handle(api.getDevices(ev->devices));
+      emit(EvtType::Devices, 0, ev);
       break;
     }
     case CmdType::Transfer: handle(api.transfer(c.s1)); after_control(); break;
     case CmdType::LoadThumb:
-      if (images_load_thumb(c.s1, uint8_t(c.a))) emit(EvtType::Cover, c.a + 1);
+      // a = (slot + 1) | generation << 8: the UI ignores a load it has since replaced.
+      if (images_load_thumb(c.s1, uint8_t(c.a))) emit(EvtType::Cover, (c.a + 1) | ((c.c & 0xffff) << 8));
       break;
     default: break;
   }
@@ -334,14 +389,25 @@ void run(const Command& c) {
 void task(void*) {
   wifi_begin();
   wifi_start_time_sync();
-  if (wifi_state() == WifiState::NoConfig) emit(EvtType::Offline, 1);  // a=1: no WiFi configured
+  if (wifi_state() == WifiState::NoConfig) {
+    offline_announced = true;
+    emit(EvtType::Offline, 1);  // a=1: no WiFi configured
+  }
   bool auth_checked = false;
   while (true) {
     bool nowOnline = wifi_state() == WifiState::Connected;
     if (nowOnline != online) {
       online = nowOnline;
+      offline_announced = !online;
       emit(online ? EvtType::Online : EvtType::Offline);
       if (!online) https.close();
+    }
+    // The saved WiFi does not connect at boot (wrong password, AP gone): say so once.
+    WifiState ws = wifi_state();
+    if (!online && !offline_announced && ws != WifiState::NoConfig &&
+        (ws == WifiState::Failed || sp::timeReached(now_ms(), 15000))) {
+      offline_announced = true;
+      emit(EvtType::Offline, 0);
     }
     if (online && !auth_checked && wifi_time_synced()) {
       auth_checked = true;
@@ -361,10 +427,24 @@ void task(void*) {
 
     Command c;
     if (xQueueReceive(cmd_q, &c, pdMS_TO_TICKS(portal_active() ? 5 : 20)) == pdTRUE) {
-      run(c);
+      try {
+        run(c);
+      } catch (const std::bad_alloc&) {
+        out_of_memory();
+        try {
+          fail_load(c);  // the screen waiting for it shows a retry
+        } catch (const std::bad_alloc&) {
+        }
+      }
       delete c.uris;
     }
-    if (logged_in && online && now_ms() >= next_poll_at && now_ms() >= paused_until) poll();
+    if (logged_in && online && sp::timeReached(now_ms(), next_poll_at) && sp::timeReached(now_ms(), paused_until)) {
+      try {
+        poll();
+      } catch (const std::bad_alloc&) {
+        out_of_memory();
+      }
+    }
   }
 }
 }  // namespace
@@ -373,7 +453,7 @@ void backend_start() {
   cmd_q = xQueueCreate(10, sizeof(Command));
   evt_q = xQueueCreate(12, sizeof(Event));
   last_activity = millis();
-  xTaskCreatePinnedToCore(task, "net", kTaskStack, nullptr, 1, nullptr, 0);
+  xTaskCreatePinnedToCore(task, "net", kTaskStack, nullptr, 1, &net_task, 0);
 }
 
 bool backend_send(const Command& cmd) {
@@ -386,3 +466,9 @@ bool backend_send(const Command& cmd) {
 bool backend_poll(Event& out) { return evt_q && xQueueReceive(evt_q, &out, 0) == pdTRUE; }
 
 uint16_t backend_next_request_id() { return request_ids.fetch_add(1); }
+
+#ifdef DEV_SHELL
+void backend_dev_stack_report() {
+  if (net_task) Serial.printf("[stack] net free=%u words\n", (unsigned)uxTaskGetStackHighWaterMark(net_task));
+}
+#endif

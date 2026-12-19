@@ -11,7 +11,7 @@
 #include "sys/wifi_mgr.h"
 
 enum class EvtType : uint8_t {
-  Playback,      // payload sp::Playback*
+  Playback,      // payload sp::Playback*; a = 1 for an optimistic update after a control
   Cover,         // a = 0 main cover, a = slot + 1 for a thumbnail
   Liked,         // a = 1 liked, 0 not
   PageLoaded,    // payload PageEvt*
@@ -32,23 +32,27 @@ struct PageEvt {
   uint16_t requestId;
   sp::PageKind kind;
   sp::Page page;
+  bool failed = false;  // request failed: show a retry instead of waiting forever
 };
 
 struct DetailEvt {
   uint16_t requestId;
   sp::DetailHeader header;
   sp::Page firstPage;
+  bool failed = false;
 };
 
 struct SearchEvt {
   uint16_t requestId;
   std::string query;
   sp::SearchResults results;
+  bool failed = false;
 };
 
 struct DevicesEvt {
   uint16_t requestId;
   std::vector<sp::Device> devices;
+  bool failed = false;
 };
 
 struct Event {

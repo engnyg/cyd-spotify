@@ -48,6 +48,7 @@ void leave_current() {
 
 void enter(const Entry& e) {
   if (e.id == ScreenId::NowPlaying) {
+    if (!now_playing_scr) now_playing_scr = now_playing_create(nullptr);
     lv_screen_load(now_playing_scr);
     return;
   }
@@ -70,6 +71,12 @@ void router_show(ScreenId id, const RouteArg* arg) {
     router_home();
     return;
   }
+  // Leaving Now Playing frees its widgets (~14 KB of heap): list screens need it.
+  if (router_current() == ScreenId::NowPlaying && now_playing_scr) {
+    now_playing_on_destroy();
+    lv_obj_delete_async(now_playing_scr);
+    now_playing_scr = nullptr;
+  }
   leave_current();
   Entry e{id, arg ? *arg : RouteArg{}};
   // Showing the same kind of screen again replaces it instead of growing the stack.
@@ -89,6 +96,7 @@ void router_back() {
 }
 
 void router_home() {
+  if (router_current() == ScreenId::NowPlaying) return;
   leave_current();
   stack.resize(1);
   enter(stack.back());

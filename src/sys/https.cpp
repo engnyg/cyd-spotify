@@ -2,6 +2,8 @@
 
 #include <cstring>
 
+#include <esp_heap_caps.h>
+
 #include "root_cas.h"
 
 namespace {
@@ -156,8 +158,8 @@ bool Https::begin(const char* host) {
     requests_on_conn_ = 0;
     return true;
   }
-  Serial.printf("[https] connecting %s, heap free=%u largest=%u\n", host, (unsigned)ESP.getFreeHeap(),
-                (unsigned)ESP.getMaxAllocHeap());
+  Serial.printf("[https] connecting %s, heap free=%u largest=%u\n", host, (unsigned)heap_caps_get_free_size(MALLOC_CAP_8BIT),
+                (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_8BIT));
   secure_.setTimeout(kTimeoutMs / 1000);
   const char* roots = rootsFor(host);
   secure_.setCACert(roots);

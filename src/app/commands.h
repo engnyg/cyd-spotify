@@ -41,7 +41,7 @@ struct Command {
   int32_t a = 0;
   int32_t b = 0;
   int32_t c = 0;
-  char s1[96] = {};
+  char s1[248] = {};  // long enough for mosaic image URLs (~190 chars)
   char s2[160] = {};
   std::vector<std::string>* uris = nullptr;
 };

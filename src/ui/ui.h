@@ -4,11 +4,14 @@
 
 #include <lvgl.h>
 
+#include <cstddef>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 #include "app/commands.h"
 #include "app/events.h"
+#include "app/images.h"
 #include "models.h"
 
 // ---------------- theme ----------------
@@ -91,15 +94,59 @@ void ui_confirm(const char* text, const char* okText, lv_event_cb_t onOk);
 const char* ui_device_icon(sp::DeviceType t);
 std::string ui_time(uint32_t ms);
 
-// Thumbnail slots shared by list screens (spec 6.4 ③): assigns a slot to a row's image and
-// requests the download. Call ui_thumbs_reset() when a list screen is created.
-void ui_thumbs_reset();
-void ui_thumb_request(lv_obj_t* img, const std::string& url);
-void ui_thumbs_on_loaded(int slotPlusOne);
-// Re-requests thumbnails for rows visible in a scrolled list.
-void ui_thumbs_refresh_visible(lv_obj_t* list);
-// Attaches the thumbnail URL to a row (freed with the row); see ui_thumbs_refresh_visible().
-void ui_row_thumb(lv_obj_t* row, const std::string& url);
+// Thumbnails: each image owns a fixed slot (pooled list row k uses slot k; the Detail header
+// uses kHeaderThumbSlot). The image stays transparent until its own download has finished.
+inline constexpr uint8_t kHeaderThumbSlot = kThumbSlots - 1;
+void ui_thumb_request(lv_obj_t* img, const std::string& url, uint8_t slot);
+void ui_thumb_clear(uint8_t slot);  // forget the slot's image (it is being re-bound or deleted)
+// Cover event a != 0: (slot + 1) | generation << 8.
+void ui_thumbs_on_loaded(int32_t a);
+
+// A scrolling list that keeps widgets only for the rows on screen: a row widget costs ~2.5 KB of
+// heap, too much for a 40-row list on a board without PSRAM. Pooled row widgets are re-bound to
+// rows while scrolling. Rows are owned by the screen and passed by pointer.
+class VList {
+ public:
+  using RowHandler = void (*)(size_t index);  // index into the bound rows
+  struct Options {
+    bool chevronForCollections = false;  // chevron on playlist / album / artist rows
+    bool showDuration = false;           // track length on the right
+    uint8_t thumbSlots = kThumbSlots;    // pooled rows that may show a thumbnail
+  };
+  void create(lv_obj_t* parent, int y, int h, RowHandler onClick, RowHandler onLong, Options opt);
+  void detach();  // the screen is being deleted
+  // Shows rows (scrolls to the top when the vector changes). Call refresh() after changing them.
+  void bind(const std::vector<sp::ListRow>* rows);
+  // Rows were appended, or removedFront rows dropped from the front (the view stays in place).
+  void refresh(size_t removedFront = 0);
+  // A message instead of the rows ("載入中…"); onTap makes it tappable (retry).
+  void message(const char* text, lv_event_cb_t onTap = nullptr);
+  bool nearBottom() const;
+  lv_obj_t* box() const { return box_; }
+
+ private:
+  static constexpr int kRowH = 38;
+  static constexpr int kMaxPool = 8;
+  static void onScroll(lv_event_t* e);
+  static void onScrollEnd(lv_event_t* e);
+  static void onRowClick(lv_event_t* e);
+  static void onRowLong(lv_event_t* e);
+  void layout(bool loadThumbs);
+  void bindRow(int k, size_t index, bool requestThumb);
+  void requestThumbs();
+  lv_obj_t* makeRow(int k);
+
+  lv_obj_t* box_ = nullptr;
+  lv_obj_t* spacer_ = nullptr;
+  lv_obj_t* msg_ = nullptr;
+  lv_obj_t* pool_[kMaxPool] = {};
+  size_t bound_[kMaxPool] = {};  // row index each pooled widget shows (SIZE_MAX: none)
+  int poolSize_ = 0;
+  const std::vector<sp::ListRow>* rows_ = nullptr;
+  RowHandler onClick_ = nullptr;
+  RowHandler onLong_ = nullptr;
+  Options opt_;
+};
 
 // Sends a command to the network task with a fresh request id; returns that id.
 uint16_t ui_send(Command c);
@@ -120,6 +167,12 @@ UI_SCREEN(settings)
 UI_SCREEN(wifi_setup)
 UI_SCREEN(login)
 #undef UI_SCREEN
+
+// Free byte-addressable heap (what malloc and LVGL use; ESP.getFreeHeap() also counts IRAM that
+// only takes 32-bit accesses).
+size_t ui_heap_free();
+// Below this, list screens stop adding rows / loading pages instead of running the heap dry.
+inline constexpr size_t kUiHeapReserve = 16 * 1024;
 
 // Power management (spec 6.4 shared behaviour): call every loop.
 void ui_power_tick();

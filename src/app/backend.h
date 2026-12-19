@@ -12,3 +12,7 @@ bool backend_send(const Command& cmd);
 // UI side: next pending event, if any.
 bool backend_poll(Event& out);
 uint16_t backend_next_request_id();
+
+#ifdef DEV_SHELL
+void backend_dev_stack_report();
+#endif

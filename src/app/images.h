@@ -8,9 +8,13 @@
 
 inline constexpr int kCoverSize = 132;
 inline constexpr int kThumbSize = 30;
-inline constexpr uint8_t kThumbSlots = 6;
+inline constexpr uint8_t kThumbSlots = 7;  // 6 pooled list rows + the Detail header
 
+// Allocates the pixel buffers (in IRAM when it has room, see images.cpp) and registers the
+// LVGL decoder that reads them. Call after lv_init().
 bool images_init();
+// Fills the cover with a neutral placeholder (no cover / decode failed).
+void images_cover_placeholder();
 // url: https://i.scdn.co/image/... (fetched over plain HTTP: public images, no TLS memory/time).
 // Decoded at the largest 1/2^n scale that still covers the target size, then centre-cropped.
 // False on network/decode errors (progressive JPEGs too).
