@@ -71,12 +71,12 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 |---|---|
 | Arduino 核心 + WiFi + TLS + HTTP + WebServer + mDNS + DNS | ~1.2 MB |
 | LVGL 9 + 程式本身 | ~0.4 MB |
-| 中日韓字型 16 px、2 bpp、壓縮（約 2 萬字） | ~1.0 MB |
+| 中日文字型 16 px、2 bpp、壓縮（約 2.2 萬字） | ~1.0 MB |
 | 英文字型（多種大小）+ 圖示字型 | ~0.1 MB |
 | 注音字表 + 詞庫 | ≤0.5 MB |
 | **合計** | **~3.2 MB** |
 
-結論：放不下 OTA 需要的兩個 app 分割區。改用單一大 app 分割區（約 3.8 MB）加 NVS。如果超出預算，**依序**刪減：先把詞庫縮到 3 萬詞，再刪掉常用 3,500 字以外的簡體字，最後才刪韓文。
+結論：放不下 OTA 需要的兩個 app 分割區。改用單一大 app 分割區（約 3.8 MB）加 NVS。如果超出預算，**依序**刪減：先把詞庫縮到 3 萬詞，再縮小漢字範圍（只留 Big5 和 GB2312 收錄的字）。
 
 ### 3.4 RAM 預算（沒有 PSRAM，這是最大的風險）
 
@@ -172,7 +172,7 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 | 最近播放 | `GET /me/player/recently-played?limit=50` |
 | 專輯 | `GET /albums/{id}`、`GET /albums/{id}/tracks` |
 | 歌手 | `GET /artists/{id}`、`GET /artists/{id}/albums?include_groups=album,single` |
-| 搜尋 | `GET /search?q=&type=track,artist,album,playlist&limit=10&offset=&market=from_token` |
+| 搜尋 | `GET /search?q=&type=track,artist,album,playlist&limit=10&offset=`（不帶 `market`：`from_token` 需要 `user-read-private` 權限，實測回 403） |
 | 播放某個 context | `PUT /me/player/play`，body 帶 `{context_uri, offset:{uri}}` 或 `{uris:[…]}` |
 | 加入待播 | `POST /me/player/queue?uri=` |
 | 裝置清單 | `GET /me/player/devices` |
@@ -296,9 +296,9 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 
 ### 6.6 字型與分割區
 
-- **中日韓字型**：Noto Sans CJK（SIL OFL），用 `lv_font_conv` 轉成 16 px、2 bpp、壓縮格式。
-  - 收錄範圍：Big5 常用與次常用字、GB2312、日文假名、JIS 第一水準漢字、KS X 1001 的 2,350 個韓文字。
-  - 所有文字樣式都用它當後備字型。中日韓文字一律是 16 px，包括歌名。
+- **中日文字型**：Noto Sans CJK（SIL OFL），用 `lv_font_conv` 轉成 16 px、2 bpp、壓縮格式。
+  - 收錄範圍：整個 CJK 統一漢字區（U+4E00–U+9FFF，涵蓋繁體、簡體和日文漢字）、日文假名、注音和常用符號。**不收韓文**（使用者 2026-12-19 決定）。
+  - 所有文字樣式都用它當後備字型。中日文字一律是 16 px，包括歌名。
 - **英文字型**：Noto Sans，12、14、18 px 和 18 px 粗體。
 - **圖示字型**：從 Material Symbols 挑約 30 個圖示，22 px 和 28 px 兩種大小。
 - **缺字**：顯示成 □。

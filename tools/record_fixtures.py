@@ -154,7 +154,7 @@ def main():
     st, rp = api("GET", "/me/player/recently-played", {"limit": 50})
     rec("GET /me/player/recently-played", "200", st, sc(rp), "recently_played")
 
-    st, sr = api("GET", "/search", {"q": "周杰倫", "type": "track,artist,album,playlist", "limit": 10, "market": "from_token"})
+    st, sr = api("GET", "/search", {"q": "周杰倫", "type": "track,artist,album,playlist", "limit": 10})
     rec("GET /search (limit 10)", "200", st, sc(sr), "search")
     st11, _ = api("GET", "/search", {"q": "周杰倫", "type": "track", "limit": 11})
     rec("GET /search (limit 11)", "400", st11)
@@ -173,7 +173,7 @@ def main():
         rec("GET /artists/{id}", "200", st, sc(ar), "artist")
         st, aa = api("GET", f"/artists/{art_id}/albums", {"include_groups": "album,single", "limit": 50})
         rec("GET /artists/{id}/albums", "200", st, sc(aa), "artist_albums")
-        st, _ = api("GET", f"/artists/{art_id}/top-tracks", {"market": "from_token"})
+        st, _ = api("GET", f"/artists/{art_id}/top-tracks")
         rec("GET /artists/{id}/top-tracks (removed)", "403|404|410", st)
         st, lc = api("GET", "/me/library/contains", {"uris": track["uri"]})
         rec("GET /me/library/contains", "200", st, lc, "library_contains")
