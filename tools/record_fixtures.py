@@ -2,7 +2,7 @@
 
   python tools/record_fixtures.py            # record test/fixtures/*.json + fixtures.h
   python tools/record_fixtures.py --verify   # also print a status table vs spec 3.2
-  python tools/record_fixtures.py --control  # also exercise playback control (asks first)
+  python tools/record_fixtures.py --control  # also exercise playback control (asks first; --yes skips the prompt)
   python tools/record_fixtures.py --selftest # check the scrubber only (no network)
 
 Needs a login from tools/spotify_login.py. Personal data (user ids, display names, private
@@ -171,7 +171,7 @@ def main():
         rec("GET /albums/{id}/tracks", "200", st, sc(at), "album_tracks")
         st, ar = api("GET", f"/artists/{art_id}")
         rec("GET /artists/{id}", "200", st, sc(ar), "artist")
-        st, aa = api("GET", f"/artists/{art_id}/albums", {"include_groups": "album,single", "limit": 50})
+        st, aa = api("GET", f"/artists/{art_id}/albums", {"include_groups": "album,single", "limit": 10})
         rec("GET /artists/{id}/albums", "200", st, sc(aa), "artist_albums")
         st, _ = api("GET", f"/artists/{art_id}/top-tracks")
         rec("GET /artists/{id}/top-tracks (removed)", "403|404|410", st)
@@ -198,7 +198,8 @@ def main():
         if not dev:
             print("沒有正在播放的裝置，略過控制測試")
         else:
-            input(f"將會短暫控制「{dev['name']}」的播放（暫停、播放、下一首、上一首、音量、隨機、重複、加入待播）。按 Enter 開始…")
+            if "--yes" not in sys.argv:
+                input(f"將會短暫控制「{dev['name']}」的播放（暫停、播放、下一首、上一首、音量、隨機、重複、加入待播）。按 Enter 開始…")
             orig = pb or {}
             for label, (m, path, params) in [
                 ("pause", ("PUT", "/me/player/pause", None)),

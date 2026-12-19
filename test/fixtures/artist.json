@@ -1,0 +1,27 @@
+{
+ "external_urls": {
+  "spotify": "https://open.spotify.com/artist/4Ga1P7PMIsmqEZqhYZQgDo"
+ },
+ "href": "https://api.spotify.com/v1/artists/4Ga1P7PMIsmqEZqhYZQgDo",
+ "id": "4Ga1P7PMIsmqEZqhYZQgDo",
+ "images": [
+  {
+   "url": "https://i.scdn.co/image/ab6761610000e5eb5433d9d8519ad0635d8bd869",
+   "height": 640,
+   "width": 640
+  },
+  {
+   "url": "https://i.scdn.co/image/ab676161000051745433d9d8519ad0635d8bd869",
+   "height": 320,
+   "width": 320
+  },
+  {
+   "url": "https://i.scdn.co/image/ab6761610000f1785433d9d8519ad0635d8bd869",
+   "height": 160,
+   "width": 160
+  }
+ ],
+ "name": "Lil Tecca",
+ "type": "artist",
+ "uri": "spotify:artist:4Ga1P7PMIsmqEZqhYZQgDo"
+}

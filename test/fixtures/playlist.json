@@ -1,0 +1,4244 @@
+{
+ "collaborative": false,
+ "description": "",
+ "external_urls": {
+  "spotify": "https://open.spotify.com/playlist/6pr27QHBmu01ZWzYyUq7Ls"
+ },
+ "followers": {
+  "href": null,
+  "total": 0
+ },
+ "href": "https://api.spotify.com/v1/playlists/6pr27QHBmu01ZWzYyUq7Ls",
+ "id": "6pr27QHBmu01ZWzYyUq7Ls",
+ "images": [
+  {
+   "height": 640,
+   "url": "https://mosaic.scdn.co/640/ab67616d00001e021bed192de13d5ac9e82250ccab67616d00001e0234600e0d86be12920c373859ab67616d00001e02598f07f8f668fa83999cae87ab67616d00001e02e5deed39f06395c8c5936656",
+   "width": 640
+  },
+  {
+   "height": 300,
+   "url": "https://mosaic.scdn.co/300/ab67616d00001e021bed192de13d5ac9e82250ccab67616d00001e0234600e0d86be12920c373859ab67616d00001e02598f07f8f668fa83999cae87ab67616d00001e02e5deed39f06395c8c5936656",
+   "width": 300
+  },
+  {
+   "height": 60,
+   "url": "https://mosaic.scdn.co/60/ab67616d00001e021bed192de13d5ac9e82250ccab67616d00001e0234600e0d86be12920c373859ab67616d00001e02598f07f8f668fa83999cae87ab67616d00001e02e5deed39f06395c8c5936656",
+   "width": 60
+  }
+ ],
+ "name": "我的歌單 1",
+ "owner": {
+  "display_name": "使用者",
+  "external_urls": {
+   "spotify": "https://open.spotify.com/user/user123"
+  },
+  "href": "https://api.spotify.com/v1/users/user123",
+  "id": "user123",
+  "type": "user",
+  "uri": "spotify:user:user123"
+ },
+ "primary_color": null,
+ "public": true,
+ "snapshot_id": "AAAAAitYyQisdKqor5+HeNDuvsHLQSNL",
+ "items": {
+  "href": "https://api.spotify.com/v1/playlists/6pr27QHBmu01ZWzYyUq7Ls/items?offset=0&limit=100",
+  "items": [
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "single",
+      "href": "https://api.spotify.com/v1/albums/48kKlY5ZEgtUmyoUnA1BpU",
+      "id": "48kKlY5ZEgtUmyoUnA1BpU",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273c58e8c7222bea9bcc7782c1d",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02c58e8c7222bea9bcc7782c1d",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851c58e8c7222bea9bcc7782c1d",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "10th Anniversary Bad Apple!!",
+      "release_date": "2018-08-10",
+      "release_date_precision": "day",
+      "uri": "spotify:album:48kKlY5ZEgtUmyoUnA1BpU",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/3wsXGKiJ4bCByD0jHHbL4Y"
+        },
+        "href": "https://api.spotify.com/v1/artists/3wsXGKiJ4bCByD0jHHbL4Y",
+        "id": "3wsXGKiJ4bCByD0jHHbL4Y",
+        "name": "Alstroemeria Records",
+        "type": "artist",
+        "uri": "spotify:artist:3wsXGKiJ4bCByD0jHHbL4Y"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/48kKlY5ZEgtUmyoUnA1BpU"
+      },
+      "total_tracks": 23
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5V5nbAJxIcyws8m48gnQ6U"
+       },
+       "href": "https://api.spotify.com/v1/artists/5V5nbAJxIcyws8m48gnQ6U",
+       "id": "5V5nbAJxIcyws8m48gnQ6U",
+       "name": "nomico",
+       "type": "artist",
+       "uri": "spotify:artist:5V5nbAJxIcyws8m48gnQ6U"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 317391,
+     "external_ids": {
+      "isrc": "JPW561805000"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/57JRZbE80MLsYbmb24cPee"
+     },
+     "href": "https://api.spotify.com/v1/tracks/57JRZbE80MLsYbmb24cPee",
+     "id": "57JRZbE80MLsYbmb24cPee",
+     "name": "Bad Apple!!",
+     "uri": "spotify:track:57JRZbE80MLsYbmb24cPee",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/7dgp1gEcEQhF0iRR8Ody9S",
+      "id": "7dgp1gEcEQhF0iRR8Ody9S",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273354cf8c94d822d00dd4a3f50",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02354cf8c94d822d00dd4a3f50",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851354cf8c94d822d00dd4a3f50",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "Sacred Factor",
+      "release_date": "2009-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:7dgp1gEcEQhF0iRR8Ody9S",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+        },
+        "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+        "id": "7EOnGG4jIYo7o8jt5Mnhox",
+        "name": "EastNewSound",
+        "type": "artist",
+        "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/7dgp1gEcEQhF0iRR8Ody9S"
+      },
+      "total_tracks": 13
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+       },
+       "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+       "id": "7EOnGG4jIYo7o8jt5Mnhox",
+       "name": "EastNewSound",
+       "type": "artist",
+       "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 10,
+     "duration_ms": 364800,
+     "external_ids": {
+      "isrc": "JPW562101257"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/54BCBHVE768LRKC8W9b8tb"
+     },
+     "href": "https://api.spotify.com/v1/tracks/54BCBHVE768LRKC8W9b8tb",
+     "id": "54BCBHVE768LRKC8W9b8tb",
+     "name": "緋色月下、狂咲ノ絶 - 1st Anniversary Remix",
+     "uri": "spotify:track:54BCBHVE768LRKC8W9b8tb",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/69P6DohCtTGXC24AbBVOAE",
+      "id": "69P6DohCtTGXC24AbBVOAE",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273fe910682585a207091d63cde",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02fe910682585a207091d63cde",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851fe910682585a207091d63cde",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方氷雪歌集",
+      "release_date": "2008-11-02",
+      "release_date_precision": "day",
+      "uri": "spotify:album:69P6DohCtTGXC24AbBVOAE",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+        },
+        "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+        "id": "7lw3txgTpihF2On2QVtldq",
+        "name": "IOSYS",
+        "type": "artist",
+        "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/69P6DohCtTGXC24AbBVOAE"
+      },
+      "total_tracks": 9
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+       },
+       "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+       "id": "7lw3txgTpihF2On2QVtldq",
+       "name": "IOSYS",
+       "type": "artist",
+       "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 278635,
+     "external_ids": {
+      "isrc": "JPI960800126"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/6MwAs47LdYmlstiDmHzksi"
+     },
+     "href": "https://api.spotify.com/v1/tracks/6MwAs47LdYmlstiDmHzksi",
+     "id": "6MwAs47LdYmlstiDmHzksi",
+     "name": "チルノのパーフェクトさんすう教室",
+     "uri": "spotify:track:6MwAs47LdYmlstiDmHzksi",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/7gOic70RNe14Q6jTTF9J0k",
+      "id": "7gOic70RNe14Q6jTTF9J0k",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273f9b9a68fb6e6886ee19c213e",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02f9b9a68fb6e6886ee19c213e",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851f9b9a68fb6e6886ee19c213e",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方乙女囃子",
+      "release_date": "2006-08-13",
+      "release_date_precision": "day",
+      "uri": "spotify:album:7gOic70RNe14Q6jTTF9J0k",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+        },
+        "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+        "id": "7lw3txgTpihF2On2QVtldq",
+        "name": "IOSYS",
+        "type": "artist",
+        "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/7gOic70RNe14Q6jTTF9J0k"
+      },
+      "total_tracks": 12
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+       },
+       "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+       "id": "7lw3txgTpihF2On2QVtldq",
+       "name": "IOSYS",
+       "type": "artist",
+       "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 2,
+     "duration_ms": 241998,
+     "external_ids": {
+      "isrc": "JPI960600248"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/3ofKGe3tyjISVukIYOMQqP"
+     },
+     "href": "https://api.spotify.com/v1/tracks/3ofKGe3tyjISVukIYOMQqP",
+     "id": "3ofKGe3tyjISVukIYOMQqP",
+     "name": "魔理沙は大変なものを盗んでいきました",
+     "uri": "spotify:track:3ofKGe3tyjISVukIYOMQqP",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/2tUnvZwwwLvM3nJqRnMhgu",
+      "id": "2tUnvZwwwLvM3nJqRnMhgu",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273d03f674ae7fc04f98e4dd0b4",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02d03f674ae7fc04f98e4dd0b4",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851d03f674ae7fc04f98e4dd0b4",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "なつかぜメモリア",
+      "release_date": "2012-08-11",
+      "release_date_precision": "day",
+      "uri": "spotify:album:2tUnvZwwwLvM3nJqRnMhgu",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/0eFVVg97VFAlMg1tNoYfDJ"
+        },
+        "href": "https://api.spotify.com/v1/artists/0eFVVg97VFAlMg1tNoYfDJ",
+        "id": "0eFVVg97VFAlMg1tNoYfDJ",
+        "name": "Foxtail-Grass Studio",
+        "type": "artist",
+        "uri": "spotify:artist:0eFVVg97VFAlMg1tNoYfDJ"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/2tUnvZwwwLvM3nJqRnMhgu"
+      },
+      "total_tracks": 7
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0eFVVg97VFAlMg1tNoYfDJ"
+       },
+       "href": "https://api.spotify.com/v1/artists/0eFVVg97VFAlMg1tNoYfDJ",
+       "id": "0eFVVg97VFAlMg1tNoYfDJ",
+       "name": "Foxtail-Grass Studio",
+       "type": "artist",
+       "uri": "spotify:artist:0eFVVg97VFAlMg1tNoYfDJ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 7,
+     "duration_ms": 129293,
+     "external_ids": {
+      "isrc": "JPW561904989"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2ImB0XMEtHDFZBbHIcSMS3"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2ImB0XMEtHDFZBbHIcSMS3",
+     "id": "2ImB0XMEtHDFZBbHIcSMS3",
+     "name": "歳月-雲流れ-",
+     "uri": "spotify:track:2ImB0XMEtHDFZBbHIcSMS3",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/5A0fPxyzJOyCagJQjgsMIV",
+      "id": "5A0fPxyzJOyCagJQjgsMIV",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27392b04864536f88eed506235b",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0292b04864536f88eed506235b",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485192b04864536f88eed506235b",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "YES！ (Y’S EVERY SONG)",
+      "release_date": "2013-08-12",
+      "release_date_precision": "day",
+      "uri": "spotify:album:5A0fPxyzJOyCagJQjgsMIV",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/62hL4AF7h3iPv5Y8k0PTMV"
+        },
+        "href": "https://api.spotify.com/v1/artists/62hL4AF7h3iPv5Y8k0PTMV",
+        "id": "62hL4AF7h3iPv5Y8k0PTMV",
+        "name": "C-CLAYS",
+        "type": "artist",
+        "uri": "spotify:artist:62hL4AF7h3iPv5Y8k0PTMV"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/5A0fPxyzJOyCagJQjgsMIV"
+      },
+      "total_tracks": 10
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/62hL4AF7h3iPv5Y8k0PTMV"
+       },
+       "href": "https://api.spotify.com/v1/artists/62hL4AF7h3iPv5Y8k0PTMV",
+       "id": "62hL4AF7h3iPv5Y8k0PTMV",
+       "name": "C-CLAYS",
+       "type": "artist",
+       "uri": "spotify:artist:62hL4AF7h3iPv5Y8k0PTMV"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 2,
+     "duration_ms": 220653,
+     "external_ids": {
+      "isrc": "JPW561903323"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/1Wr84acF6QenXEx40hafna"
+     },
+     "href": "https://api.spotify.com/v1/tracks/1Wr84acF6QenXEx40hafna",
+     "id": "1Wr84acF6QenXEx40hafna",
+     "name": "fairy stage",
+     "uri": "spotify:track:1Wr84acF6QenXEx40hafna",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/5ms9jipXahjBv12ihMQbno",
+      "id": "5ms9jipXahjBv12ihMQbno",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273f37c34fcd86903dd3675cf92",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02f37c34fcd86903dd3675cf92",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851f37c34fcd86903dd3675cf92",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "奉 (配信ver)",
+      "release_date": "2014-12-29",
+      "release_date_precision": "day",
+      "uri": "spotify:album:5ms9jipXahjBv12ihMQbno",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+        },
+        "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+        "id": "1eavaF4JYVytwilMtljNhO",
+        "name": "凋叶棕",
+        "type": "artist",
+        "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/5ms9jipXahjBv12ihMQbno"
+      },
+      "total_tracks": 12
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+       },
+       "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+       "id": "1eavaF4JYVytwilMtljNhO",
+       "name": "凋叶棕",
+       "type": "artist",
+       "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 189045,
+     "external_ids": {
+      "isrc": "JPW562002944"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/3gGTZlJFElT13TV6IDyUl5"
+     },
+     "href": "https://api.spotify.com/v1/tracks/3gGTZlJFElT13TV6IDyUl5",
+     "id": "3gGTZlJFElT13TV6IDyUl5",
+     "name": "Insert Coin(s)",
+     "uri": "spotify:track:3gGTZlJFElT13TV6IDyUl5",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/4soxrWgrFRicOkooiyqYIa",
+      "id": "4soxrWgrFRicOkooiyqYIa",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273d23c8129753dc8e1a1661829",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02d23c8129753dc8e1a1661829",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851d23c8129753dc8e1a1661829",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "マジコカタストロフィ",
+      "release_date": "2012-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:4soxrWgrFRicOkooiyqYIa",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/0h8tSYXnFjmrLdUSGOKNSX"
+        },
+        "href": "https://api.spotify.com/v1/artists/0h8tSYXnFjmrLdUSGOKNSX",
+        "id": "0h8tSYXnFjmrLdUSGOKNSX",
+        "name": "ShibayanRecords",
+        "type": "artist",
+        "uri": "spotify:artist:0h8tSYXnFjmrLdUSGOKNSX"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/4soxrWgrFRicOkooiyqYIa"
+      },
+      "total_tracks": 7
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0h8tSYXnFjmrLdUSGOKNSX"
+       },
+       "href": "https://api.spotify.com/v1/artists/0h8tSYXnFjmrLdUSGOKNSX",
+       "id": "0h8tSYXnFjmrLdUSGOKNSX",
+       "name": "ShibayanRecords",
+       "type": "artist",
+       "uri": "spotify:artist:0h8tSYXnFjmrLdUSGOKNSX"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 2,
+     "duration_ms": 560953,
+     "external_ids": {
+      "isrc": "JPW562000408"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/7v25NVhjRtabtyZd1VOgKF"
+     },
+     "href": "https://api.spotify.com/v1/tracks/7v25NVhjRtabtyZd1VOgKF",
+     "id": "7v25NVhjRtabtyZd1VOgKF",
+     "name": "Fall in the Dark",
+     "uri": "spotify:track:7v25NVhjRtabtyZd1VOgKF",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "single",
+      "href": "https://api.spotify.com/v1/albums/5fgrF1P89aToaOtz508xXW",
+      "id": "5fgrF1P89aToaOtz508xXW",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27397fe898f05f8cbf9d728f45b",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0297fe898f05f8cbf9d728f45b",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485197fe898f05f8cbf9d728f45b",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "花月夜",
+      "release_date": "2014-05-11",
+      "release_date_precision": "day",
+      "uri": "spotify:album:5fgrF1P89aToaOtz508xXW",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/3nFZFc0DNsp0FPy1E3u78l"
+        },
+        "href": "https://api.spotify.com/v1/artists/3nFZFc0DNsp0FPy1E3u78l",
+        "id": "3nFZFc0DNsp0FPy1E3u78l",
+        "name": "Yonder Voice",
+        "type": "artist",
+        "uri": "spotify:artist:3nFZFc0DNsp0FPy1E3u78l"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/5fgrF1P89aToaOtz508xXW"
+      },
+      "total_tracks": 6
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3nFZFc0DNsp0FPy1E3u78l"
+       },
+       "href": "https://api.spotify.com/v1/artists/3nFZFc0DNsp0FPy1E3u78l",
+       "id": "3nFZFc0DNsp0FPy1E3u78l",
+       "name": "Yonder Voice",
+       "type": "artist",
+       "uri": "spotify:artist:3nFZFc0DNsp0FPy1E3u78l"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 259153,
+     "external_ids": {
+      "isrc": "JPW561901222"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/4ucQ24dASfgFqosETGYM7m"
+     },
+     "href": "https://api.spotify.com/v1/tracks/4ucQ24dASfgFqosETGYM7m",
+     "id": "4ucQ24dASfgFqosETGYM7m",
+     "name": "花月夜",
+     "uri": "spotify:track:4ucQ24dASfgFqosETGYM7m",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/51e3Z2yZY1O0jq8dWfApqC",
+      "id": "51e3Z2yZY1O0jq8dWfApqC",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27399e46d544c0d3aeaab238f0e",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0299e46d544c0d3aeaab238f0e",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485199e46d544c0d3aeaab238f0e",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "For Your Pieces",
+      "release_date": "2008-08-16",
+      "release_date_precision": "day",
+      "uri": "spotify:album:51e3Z2yZY1O0jq8dWfApqC",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/3wsXGKiJ4bCByD0jHHbL4Y"
+        },
+        "href": "https://api.spotify.com/v1/artists/3wsXGKiJ4bCByD0jHHbL4Y",
+        "id": "3wsXGKiJ4bCByD0jHHbL4Y",
+        "name": "Alstroemeria Records",
+        "type": "artist",
+        "uri": "spotify:artist:3wsXGKiJ4bCByD0jHHbL4Y"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/51e3Z2yZY1O0jq8dWfApqC"
+      },
+      "total_tracks": 10
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3wsXGKiJ4bCByD0jHHbL4Y"
+       },
+       "href": "https://api.spotify.com/v1/artists/3wsXGKiJ4bCByD0jHHbL4Y",
+       "id": "3wsXGKiJ4bCByD0jHHbL4Y",
+       "name": "Alstroemeria Records",
+       "type": "artist",
+       "uri": "spotify:artist:3wsXGKiJ4bCByD0jHHbL4Y"
+      },
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5fcslXQuqE5xemmycSUBAQ"
+       },
+       "href": "https://api.spotify.com/v1/artists/5fcslXQuqE5xemmycSUBAQ",
+       "id": "5fcslXQuqE5xemmycSUBAQ",
+       "name": "Aki Misawa",
+       "type": "artist",
+       "uri": "spotify:artist:5fcslXQuqE5xemmycSUBAQ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 5,
+     "duration_ms": 327066,
+     "external_ids": {
+      "isrc": "JPW562103079"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2QJT1r2bgtZMSZAQRZSg3n"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2QJT1r2bgtZMSZAQRZSg3n",
+     "id": "2QJT1r2bgtZMSZAQRZSg3n",
+     "name": "For Your Pieces",
+     "uri": "spotify:track:2QJT1r2bgtZMSZAQRZSg3n",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/4zzd8O3Bf16k7sR5Z7LgEW",
+      "id": "4zzd8O3Bf16k7sR5Z7LgEW",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2736894d71450a25e92a0edbe32",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e026894d71450a25e92a0edbe32",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048516894d71450a25e92a0edbe32",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方エレクトリック電波少女",
+      "release_date": "2011-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:4zzd8O3Bf16k7sR5Z7LgEW",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+        },
+        "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+        "id": "7lw3txgTpihF2On2QVtldq",
+        "name": "IOSYS",
+        "type": "artist",
+        "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/4zzd8O3Bf16k7sR5Z7LgEW"
+      },
+      "total_tracks": 12
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+       },
+       "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+       "id": "7lw3txgTpihF2On2QVtldq",
+       "name": "IOSYS",
+       "type": "artist",
+       "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 6,
+     "duration_ms": 210000,
+     "external_ids": {
+      "isrc": "JPI961100236"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/0P5hT2mLvMkBMy2kXi4URR"
+     },
+     "href": "https://api.spotify.com/v1/tracks/0P5hT2mLvMkBMy2kXi4URR",
+     "id": "0P5hT2mLvMkBMy2kXi4URR",
+     "name": "パチュリーズ・ベストヒットGSK",
+     "uri": "spotify:track:0P5hT2mLvMkBMy2kXi4URR",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/1lYxnPOXj4jEju2pNpOv8e",
+      "id": "1lYxnPOXj4jEju2pNpOv8e",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273558d6883b45eb2bf76ea47f7",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02558d6883b45eb2bf76ea47f7",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851558d6883b45eb2bf76ea47f7",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "蒼月の懺悔詩 (Universal Nemesis)",
+      "release_date": "2015-05-10",
+      "release_date_precision": "day",
+      "uri": "spotify:album:1lYxnPOXj4jEju2pNpOv8e",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/3nFZFc0DNsp0FPy1E3u78l"
+        },
+        "href": "https://api.spotify.com/v1/artists/3nFZFc0DNsp0FPy1E3u78l",
+        "id": "3nFZFc0DNsp0FPy1E3u78l",
+        "name": "Yonder Voice",
+        "type": "artist",
+        "uri": "spotify:artist:3nFZFc0DNsp0FPy1E3u78l"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/1lYxnPOXj4jEju2pNpOv8e"
+      },
+      "total_tracks": 7
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3nFZFc0DNsp0FPy1E3u78l"
+       },
+       "href": "https://api.spotify.com/v1/artists/3nFZFc0DNsp0FPy1E3u78l",
+       "id": "3nFZFc0DNsp0FPy1E3u78l",
+       "name": "Yonder Voice",
+       "type": "artist",
+       "uri": "spotify:artist:3nFZFc0DNsp0FPy1E3u78l"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 303636,
+     "external_ids": {
+      "isrc": "JPW561901233"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2Rx5aDJRPdopaa4QFKz3G7"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2Rx5aDJRPdopaa4QFKz3G7",
+     "id": "2Rx5aDJRPdopaa4QFKz3G7",
+     "name": "蒼月の懺悔詩～Universal Nemesis",
+     "uri": "spotify:track:2Rx5aDJRPdopaa4QFKz3G7",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/4Jgv1qys9C77I9FkOkoja7",
+      "id": "4Jgv1qys9C77I9FkOkoja7",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27301dc5e968c6d1c9c5f6273c5",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0201dc5e968c6d1c9c5f6273c5",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485101dc5e968c6d1c9c5f6273c5",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "ありきたりな脳髄よ、今宵の月と踊れ",
+      "release_date": "2014-12-29",
+      "release_date_precision": "day",
+      "uri": "spotify:album:4Jgv1qys9C77I9FkOkoja7",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7ejGih4hGEmw5dgVy4jgdZ"
+        },
+        "href": "https://api.spotify.com/v1/artists/7ejGih4hGEmw5dgVy4jgdZ",
+        "id": "7ejGih4hGEmw5dgVy4jgdZ",
+        "name": "Butaotome",
+        "type": "artist",
+        "uri": "spotify:artist:7ejGih4hGEmw5dgVy4jgdZ"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/4Jgv1qys9C77I9FkOkoja7"
+      },
+      "total_tracks": 8
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7ejGih4hGEmw5dgVy4jgdZ"
+       },
+       "href": "https://api.spotify.com/v1/artists/7ejGih4hGEmw5dgVy4jgdZ",
+       "id": "7ejGih4hGEmw5dgVy4jgdZ",
+       "name": "Butaotome",
+       "type": "artist",
+       "uri": "spotify:artist:7ejGih4hGEmw5dgVy4jgdZ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 8,
+     "duration_ms": 277000,
+     "external_ids": {
+      "isrc": "JPW561800162"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/70yalw2OKp5Sse0RXBkERG"
+     },
+     "href": "https://api.spotify.com/v1/tracks/70yalw2OKp5Sse0RXBkERG",
+     "id": "70yalw2OKp5Sse0RXBkERG",
+     "name": "非科学的表裏一体",
+     "uri": "spotify:track:70yalw2OKp5Sse0RXBkERG",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/0voTDu9YUs97hc5Mpt2BjL",
+      "id": "0voTDu9YUs97hc5Mpt2BjL",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2733d02174e647be233451f9772",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e023d02174e647be233451f9772",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048513d02174e647be233451f9772",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "記憶 MAIKAZE music works (新装版)",
+      "release_date": "2015-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:0voTDu9YUs97hc5Mpt2BjL",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/5iV5I7VHpbPxJYFN67mVmC"
+        },
+        "href": "https://api.spotify.com/v1/artists/5iV5I7VHpbPxJYFN67mVmC",
+        "id": "5iV5I7VHpbPxJYFN67mVmC",
+        "name": "舞風-Maikaze/時音-Tokine",
+        "type": "artist",
+        "uri": "spotify:artist:5iV5I7VHpbPxJYFN67mVmC"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/0voTDu9YUs97hc5Mpt2BjL"
+      },
+      "total_tracks": 31
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5iV5I7VHpbPxJYFN67mVmC"
+       },
+       "href": "https://api.spotify.com/v1/artists/5iV5I7VHpbPxJYFN67mVmC",
+       "id": "5iV5I7VHpbPxJYFN67mVmC",
+       "name": "舞風-Maikaze/時音-Tokine",
+       "type": "artist",
+       "uri": "spotify:artist:5iV5I7VHpbPxJYFN67mVmC"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 16,
+     "duration_ms": 294053,
+     "external_ids": {
+      "isrc": "JPZ921815348"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2BLHhlOX6KBbD2MOEt9U6v"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2BLHhlOX6KBbD2MOEt9U6v",
+     "id": "2BLHhlOX6KBbD2MOEt9U6v",
+     "name": "散りゆく時 -FINAL- [Vocal:沙紗飛鳥]",
+     "uri": "spotify:track:2BLHhlOX6KBbD2MOEt9U6v",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/7BxUjKfqDq5ZMTdm3xcpK6",
+      "id": "7BxUjKfqDq5ZMTdm3xcpK6",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273e7ae4d1dde45be7710bed105",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02e7ae4d1dde45be7710bed105",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851e7ae4d1dde45be7710bed105",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "シンクロ2",
+      "release_date": "2018-05-06",
+      "release_date_precision": "day",
+      "uri": "spotify:album:7BxUjKfqDq5ZMTdm3xcpK6",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/5ofxS8vbpzqmcgfs8LouBQ"
+        },
+        "href": "https://api.spotify.com/v1/artists/5ofxS8vbpzqmcgfs8LouBQ",
+        "id": "5ofxS8vbpzqmcgfs8LouBQ",
+        "name": "森羅万象",
+        "type": "artist",
+        "uri": "spotify:artist:5ofxS8vbpzqmcgfs8LouBQ"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/7BxUjKfqDq5ZMTdm3xcpK6"
+      },
+      "total_tracks": 8
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5ofxS8vbpzqmcgfs8LouBQ"
+       },
+       "href": "https://api.spotify.com/v1/artists/5ofxS8vbpzqmcgfs8LouBQ",
+       "id": "5ofxS8vbpzqmcgfs8LouBQ",
+       "name": "森羅万象",
+       "type": "artist",
+       "uri": "spotify:artist:5ofxS8vbpzqmcgfs8LouBQ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 7,
+     "duration_ms": 279283,
+     "external_ids": {
+      "isrc": "JPW561807023"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2yVN6qTA6D1P2MzyVBYfIy"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2yVN6qTA6D1P2MzyVBYfIy",
+     "id": "2yVN6qTA6D1P2MzyVBYfIy",
+     "name": "無意識レクイエム",
+     "uri": "spotify:track:2yVN6qTA6D1P2MzyVBYfIy",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/0aS7GNZOZJIPsxHi6FaUA9",
+      "id": "0aS7GNZOZJIPsxHi6FaUA9",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2738a4f6d18fdc4b66f3c8b9677",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e028a4f6d18fdc4b66f3c8b9677",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048518a4f6d18fdc4b66f3c8b9677",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "彩 (配信ver)",
+      "release_date": "2012-05-27",
+      "release_date_precision": "day",
+      "uri": "spotify:album:0aS7GNZOZJIPsxHi6FaUA9",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+        },
+        "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+        "id": "1eavaF4JYVytwilMtljNhO",
+        "name": "凋叶棕",
+        "type": "artist",
+        "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/0aS7GNZOZJIPsxHi6FaUA9"
+      },
+      "total_tracks": 7
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+       },
+       "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+       "id": "1eavaF4JYVytwilMtljNhO",
+       "name": "凋叶棕",
+       "type": "artist",
+       "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 6,
+     "duration_ms": 376493,
+     "external_ids": {
+      "isrc": "JPW562002864"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/6UIvkZEJJPB0XivWGgvP2Z"
+     },
+     "href": "https://api.spotify.com/v1/tracks/6UIvkZEJJPB0XivWGgvP2Z",
+     "id": "6UIvkZEJJPB0XivWGgvP2Z",
+     "name": "靴の音を、響かせて、その手を",
+     "uri": "spotify:track:6UIvkZEJJPB0XivWGgvP2Z",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "single",
+      "href": "https://api.spotify.com/v1/albums/4sRqCMUZX2RYdtc2UEvDb9",
+      "id": "4sRqCMUZX2RYdtc2UEvDb9",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273cfaf1310387aecd7818439ce",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02cfaf1310387aecd7818439ce",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851cfaf1310387aecd7818439ce",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "彷徨いの冥",
+      "release_date": "2015-05-10",
+      "release_date_precision": "day",
+      "uri": "spotify:album:4sRqCMUZX2RYdtc2UEvDb9",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/4c5aAgX0mGXErqYQRxKWWc"
+        },
+        "href": "https://api.spotify.com/v1/artists/4c5aAgX0mGXErqYQRxKWWc",
+        "id": "4c5aAgX0mGXErqYQRxKWWc",
+        "name": "少女フラクタル",
+        "type": "artist",
+        "uri": "spotify:artist:4c5aAgX0mGXErqYQRxKWWc"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/4sRqCMUZX2RYdtc2UEvDb9"
+      },
+      "total_tracks": 6
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4c5aAgX0mGXErqYQRxKWWc"
+       },
+       "href": "https://api.spotify.com/v1/artists/4c5aAgX0mGXErqYQRxKWWc",
+       "id": "4c5aAgX0mGXErqYQRxKWWc",
+       "name": "少女フラクタル",
+       "type": "artist",
+       "uri": "spotify:artist:4c5aAgX0mGXErqYQRxKWWc"
+      },
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2dtpuaoH0x0tavFxk4zdnQ"
+       },
+       "href": "https://api.spotify.com/v1/artists/2dtpuaoH0x0tavFxk4zdnQ",
+       "id": "2dtpuaoH0x0tavFxk4zdnQ",
+       "name": "柚木梨沙",
+       "type": "artist",
+       "uri": "spotify:artist:2dtpuaoH0x0tavFxk4zdnQ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 251493,
+     "external_ids": {
+      "isrc": "JPW561810006"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/40sxl9HRjjF8KvXcf908zE"
+     },
+     "href": "https://api.spotify.com/v1/tracks/40sxl9HRjjF8KvXcf908zE",
+     "id": "40sxl9HRjjF8KvXcf908zE",
+     "name": "彷徨いの冥",
+     "uri": "spotify:track:40sxl9HRjjF8KvXcf908zE",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [
+      "HK",
+      "JP",
+      "MO",
+      "TW"
+     ],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [
+       "HK",
+       "JP",
+       "MO",
+       "TW"
+      ],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/5WStsinR0ZOQRoCI6rQPZA",
+      "id": "5WStsinR0ZOQRoCI6rQPZA",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273c37dcac99df04be050879c60",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02c37dcac99df04be050879c60",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851c37dcac99df04be050879c60",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "ウタの歌 ONE PIECE FILM RED",
+      "release_date": "2022-08-09",
+      "release_date_precision": "day",
+      "uri": "spotify:album:5WStsinR0ZOQRoCI6rQPZA",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/6mEQK9m2krja6X1cfsAjfl"
+        },
+        "href": "https://api.spotify.com/v1/artists/6mEQK9m2krja6X1cfsAjfl",
+        "id": "6mEQK9m2krja6X1cfsAjfl",
+        "name": "Ado",
+        "type": "artist",
+        "uri": "spotify:artist:6mEQK9m2krja6X1cfsAjfl"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/5WStsinR0ZOQRoCI6rQPZA"
+      },
+      "total_tracks": 8
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/6mEQK9m2krja6X1cfsAjfl"
+       },
+       "href": "https://api.spotify.com/v1/artists/6mEQK9m2krja6X1cfsAjfl",
+       "id": "6mEQK9m2krja6X1cfsAjfl",
+       "name": "Ado",
+       "type": "artist",
+       "uri": "spotify:artist:6mEQK9m2krja6X1cfsAjfl"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 7,
+     "duration_ms": 272466,
+     "external_ids": {
+      "isrc": "JPPO02202657"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2JPT05xVbGuIkAc0LNRo3s"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2JPT05xVbGuIkAc0LNRo3s",
+     "id": "2JPT05xVbGuIkAc0LNRo3s",
+     "name": "風のゆくえ",
+     "uri": "spotify:track:2JPT05xVbGuIkAc0LNRo3s",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/7nCyBX06VLqkkIUC4DTtfM",
+      "id": "7nCyBX06VLqkkIUC4DTtfM",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273a4c39e4221c40545a0ec5b61",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02a4c39e4221c40545a0ec5b61",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851a4c39e4221c40545a0ec5b61",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "of memories",
+      "release_date": "2010-08-14",
+      "release_date_precision": "day",
+      "uri": "spotify:album:7nCyBX06VLqkkIUC4DTtfM",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/3wsXGKiJ4bCByD0jHHbL4Y"
+        },
+        "href": "https://api.spotify.com/v1/artists/3wsXGKiJ4bCByD0jHHbL4Y",
+        "id": "3wsXGKiJ4bCByD0jHHbL4Y",
+        "name": "Alstroemeria Records",
+        "type": "artist",
+        "uri": "spotify:artist:3wsXGKiJ4bCByD0jHHbL4Y"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/7nCyBX06VLqkkIUC4DTtfM"
+      },
+      "total_tracks": 12
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3wsXGKiJ4bCByD0jHHbL4Y"
+       },
+       "href": "https://api.spotify.com/v1/artists/3wsXGKiJ4bCByD0jHHbL4Y",
+       "id": "3wsXGKiJ4bCByD0jHHbL4Y",
+       "name": "Alstroemeria Records",
+       "type": "artist",
+       "uri": "spotify:artist:3wsXGKiJ4bCByD0jHHbL4Y"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 172440,
+     "external_ids": {
+      "isrc": "JPW562004440"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/1xDSLu4L4HmFIYdM6SA0cU"
+     },
+     "href": "https://api.spotify.com/v1/tracks/1xDSLu4L4HmFIYdM6SA0cU",
+     "id": "1xDSLu4L4HmFIYdM6SA0cU",
+     "name": "Forbidden Cube",
+     "uri": "spotify:track:1xDSLu4L4HmFIYdM6SA0cU",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/2m1xW9DlUUyKZ76QJG0BzL",
+      "id": "2m1xW9DlUUyKZ76QJG0BzL",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27303ed057f20b1ebdd23bc3b45",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0203ed057f20b1ebdd23bc3b45",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485103ed057f20b1ebdd23bc3b45",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "緋萃のシンフォニック・スイート",
+      "release_date": "2016-12-29",
+      "release_date_precision": "day",
+      "uri": "spotify:album:2m1xW9DlUUyKZ76QJG0BzL",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/24Q1Su2dVUZ7vVGletpAbI"
+        },
+        "href": "https://api.spotify.com/v1/artists/24Q1Su2dVUZ7vVGletpAbI",
+        "id": "24Q1Su2dVUZ7vVGletpAbI",
+        "name": "Melodic Taste",
+        "type": "artist",
+        "uri": "spotify:artist:24Q1Su2dVUZ7vVGletpAbI"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/2m1xW9DlUUyKZ76QJG0BzL"
+      },
+      "total_tracks": 9
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/24Q1Su2dVUZ7vVGletpAbI"
+       },
+       "href": "https://api.spotify.com/v1/artists/24Q1Su2dVUZ7vVGletpAbI",
+       "id": "24Q1Su2dVUZ7vVGletpAbI",
+       "name": "Melodic Taste",
+       "type": "artist",
+       "uri": "spotify:artist:24Q1Su2dVUZ7vVGletpAbI"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 216988,
+     "external_ids": {
+      "isrc": "JPW561906914"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/4szEVXydGWL16raZt879mm"
+     },
+     "href": "https://api.spotify.com/v1/tracks/4szEVXydGWL16raZt879mm",
+     "id": "4szEVXydGWL16raZt879mm",
+     "name": "東方萃夢想",
+     "uri": "spotify:track:4szEVXydGWL16raZt879mm",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/4b9w0xqc8q54gOcQOgypQJ",
+      "id": "4b9w0xqc8q54gOcQOgypQJ",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273dda3ea944b7514f421edff4d",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02dda3ea944b7514f421edff4d",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851dda3ea944b7514f421edff4d",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方小柔童",
+      "release_date": "2017-05-07",
+      "release_date_precision": "day",
+      "uri": "spotify:album:4b9w0xqc8q54gOcQOgypQJ",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/5iV5I7VHpbPxJYFN67mVmC"
+        },
+        "href": "https://api.spotify.com/v1/artists/5iV5I7VHpbPxJYFN67mVmC",
+        "id": "5iV5I7VHpbPxJYFN67mVmC",
+        "name": "舞風-Maikaze/時音-Tokine",
+        "type": "artist",
+        "uri": "spotify:artist:5iV5I7VHpbPxJYFN67mVmC"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/4b9w0xqc8q54gOcQOgypQJ"
+      },
+      "total_tracks": 8
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5iV5I7VHpbPxJYFN67mVmC"
+       },
+       "href": "https://api.spotify.com/v1/artists/5iV5I7VHpbPxJYFN67mVmC",
+       "id": "5iV5I7VHpbPxJYFN67mVmC",
+       "name": "舞風-Maikaze/時音-Tokine",
+       "type": "artist",
+       "uri": "spotify:artist:5iV5I7VHpbPxJYFN67mVmC"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 3,
+     "duration_ms": 288500,
+     "external_ids": {
+      "isrc": "JPZ921815375"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/4wC83NwojQs6YXO2PdVZ9V"
+     },
+     "href": "https://api.spotify.com/v1/tracks/4wC83NwojQs6YXO2PdVZ9V",
+     "id": "4wC83NwojQs6YXO2PdVZ9V",
+     "name": "夜桜街道 [Vocal: 沙紗飛鳥]",
+     "uri": "spotify:track:4wC83NwojQs6YXO2PdVZ9V",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "single",
+      "href": "https://api.spotify.com/v1/albums/6FCNMQfZVOwVHjLgVY1M8T",
+      "id": "6FCNMQfZVOwVHjLgVY1M8T",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273eb3e4d686d5561778f703f93",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02eb3e4d686d5561778f703f93",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851eb3e4d686d5561778f703f93",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "月に叢雲華に風",
+      "release_date": "2011-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:6FCNMQfZVOwVHjLgVY1M8T",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/2SAR9drBQcqYVx0hdZPVmo"
+        },
+        "href": "https://api.spotify.com/v1/artists/2SAR9drBQcqYVx0hdZPVmo",
+        "id": "2SAR9drBQcqYVx0hdZPVmo",
+        "name": "幽閉サテライト",
+        "type": "artist",
+        "uri": "spotify:artist:2SAR9drBQcqYVx0hdZPVmo"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/6FCNMQfZVOwVHjLgVY1M8T"
+      },
+      "total_tracks": 6
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2SAR9drBQcqYVx0hdZPVmo"
+       },
+       "href": "https://api.spotify.com/v1/artists/2SAR9drBQcqYVx0hdZPVmo",
+       "id": "2SAR9drBQcqYVx0hdZPVmo",
+       "name": "幽閉サテライト",
+       "type": "artist",
+       "uri": "spotify:artist:2SAR9drBQcqYVx0hdZPVmo"
+      },
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/36dlGu7uBYb2dcxaZPFkzS"
+       },
+       "href": "https://api.spotify.com/v1/artists/36dlGu7uBYb2dcxaZPFkzS",
+       "id": "36dlGu7uBYb2dcxaZPFkzS",
+       "name": "senya",
+       "type": "artist",
+       "uri": "spotify:artist:36dlGu7uBYb2dcxaZPFkzS"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 276666,
+     "external_ids": {
+      "isrc": "JPW561811028"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/40dOv7XsKEENP2zOM6byfU"
+     },
+     "href": "https://api.spotify.com/v1/tracks/40dOv7XsKEENP2zOM6byfU",
+     "id": "40dOv7XsKEENP2zOM6byfU",
+     "name": "月に叢雲華に風",
+     "uri": "spotify:track:40dOv7XsKEENP2zOM6byfU",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/3wJZ1gfjxQB3Ouo6LM2MqQ",
+      "id": "3wJZ1gfjxQB3Ouo6LM2MqQ",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2733ddacd56c4a38b9d928f9b2d",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e023ddacd56c4a38b9d928f9b2d",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048513ddacd56c4a38b9d928f9b2d",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "廻 (配信ver)",
+      "release_date": "2010-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:3wJZ1gfjxQB3Ouo6LM2MqQ",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+        },
+        "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+        "id": "1eavaF4JYVytwilMtljNhO",
+        "name": "凋叶棕",
+        "type": "artist",
+        "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/3wJZ1gfjxQB3Ouo6LM2MqQ"
+      },
+      "total_tracks": 11
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+       },
+       "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+       "id": "1eavaF4JYVytwilMtljNhO",
+       "name": "凋叶棕",
+       "type": "artist",
+       "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 10,
+     "duration_ms": 239998,
+     "external_ids": {
+      "isrc": "JPW562002826"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/0RfuMZhOC9CALrM4NaCEVE"
+     },
+     "href": "https://api.spotify.com/v1/tracks/0RfuMZhOC9CALrM4NaCEVE",
+     "id": "0RfuMZhOC9CALrM4NaCEVE",
+     "name": "意にそぐわぬリターニー",
+     "uri": "spotify:track:0RfuMZhOC9CALrM4NaCEVE",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "single",
+      "href": "https://api.spotify.com/v1/albums/1hYzN6F3x0KpzoFmJAvJu2",
+      "id": "1hYzN6F3x0KpzoFmJAvJu2",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273c07d8070635d9e060c8abfa4",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02c07d8070635d9e060c8abfa4",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851c07d8070635d9e060c8abfa4",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "華鳥風月 (幻想万華鏡 花の異変の章OP主題歌「華鳥風月」収録)",
+      "release_date": "2012-05-27",
+      "release_date_precision": "day",
+      "uri": "spotify:album:1hYzN6F3x0KpzoFmJAvJu2",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/2SAR9drBQcqYVx0hdZPVmo"
+        },
+        "href": "https://api.spotify.com/v1/artists/2SAR9drBQcqYVx0hdZPVmo",
+        "id": "2SAR9drBQcqYVx0hdZPVmo",
+        "name": "幽閉サテライト",
+        "type": "artist",
+        "uri": "spotify:artist:2SAR9drBQcqYVx0hdZPVmo"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/1hYzN6F3x0KpzoFmJAvJu2"
+      },
+      "total_tracks": 4
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2SAR9drBQcqYVx0hdZPVmo"
+       },
+       "href": "https://api.spotify.com/v1/artists/2SAR9drBQcqYVx0hdZPVmo",
+       "id": "2SAR9drBQcqYVx0hdZPVmo",
+       "name": "幽閉サテライト",
+       "type": "artist",
+       "uri": "spotify:artist:2SAR9drBQcqYVx0hdZPVmo"
+      },
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/36dlGu7uBYb2dcxaZPFkzS"
+       },
+       "href": "https://api.spotify.com/v1/artists/36dlGu7uBYb2dcxaZPFkzS",
+       "id": "36dlGu7uBYb2dcxaZPFkzS",
+       "name": "senya",
+       "type": "artist",
+       "uri": "spotify:artist:36dlGu7uBYb2dcxaZPFkzS"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 346666,
+     "external_ids": {
+      "isrc": "JPW561903795"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/5yaPdoKRnoxqoMrvDrIiMm"
+     },
+     "href": "https://api.spotify.com/v1/tracks/5yaPdoKRnoxqoMrvDrIiMm",
+     "id": "5yaPdoKRnoxqoMrvDrIiMm",
+     "name": "華鳥風月 - 幻想万華鏡 花の異変の章 OP主題歌",
+     "uri": "spotify:track:5yaPdoKRnoxqoMrvDrIiMm",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/3YxPIertvdfRITBXGuheBM",
+      "id": "3YxPIertvdfRITBXGuheBM",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273a1b90c555060fe6c17b60abf",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02a1b90c555060fe6c17b60abf",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851a1b90c555060fe6c17b60abf",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "騙 (配信ver)",
+      "release_date": "2012-08-11",
+      "release_date_precision": "day",
+      "uri": "spotify:album:3YxPIertvdfRITBXGuheBM",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+        },
+        "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+        "id": "1eavaF4JYVytwilMtljNhO",
+        "name": "凋叶棕",
+        "type": "artist",
+        "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/3YxPIertvdfRITBXGuheBM"
+      },
+      "total_tracks": 14
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+       },
+       "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+       "id": "1eavaF4JYVytwilMtljNhO",
+       "name": "凋叶棕",
+       "type": "artist",
+       "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 6,
+     "duration_ms": 378750,
+     "external_ids": {
+      "isrc": "JPW562002871"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/44LexzHeX9iwAjwFH7nOwy"
+     },
+     "href": "https://api.spotify.com/v1/tracks/44LexzHeX9iwAjwFH7nOwy",
+     "id": "44LexzHeX9iwAjwFH7nOwy",
+     "name": "rebellion -たいせつなもののために-",
+     "uri": "spotify:track:44LexzHeX9iwAjwFH7nOwy",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/1XgoF1ZhpTOE6j53H64u3P",
+      "id": "1XgoF1ZhpTOE6j53H64u3P",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273436916538cba185030c24185",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02436916538cba185030c24185",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851436916538cba185030c24185",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方妖々夢　～ Perfect Cherry Blossm. サウンドトラック",
+      "release_date": "2003-08-17",
+      "release_date_precision": "day",
+      "uri": "spotify:album:1XgoF1ZhpTOE6j53H64u3P",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/53UfU5Etv91LUU69GzTQ1X"
+        },
+        "href": "https://api.spotify.com/v1/artists/53UfU5Etv91LUU69GzTQ1X",
+        "id": "53UfU5Etv91LUU69GzTQ1X",
+        "name": "上海アリス幻樂団",
+        "type": "artist",
+        "uri": "spotify:artist:53UfU5Etv91LUU69GzTQ1X"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/1XgoF1ZhpTOE6j53H64u3P"
+      },
+      "total_tracks": 20
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/53UfU5Etv91LUU69GzTQ1X"
+       },
+       "href": "https://api.spotify.com/v1/artists/53UfU5Etv91LUU69GzTQ1X",
+       "id": "53UfU5Etv91LUU69GzTQ1X",
+       "name": "上海アリス幻樂団",
+       "type": "artist",
+       "uri": "spotify:artist:53UfU5Etv91LUU69GzTQ1X"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 13,
+     "duration_ms": 290805,
+     "external_ids": {
+      "isrc": "JPW562102038"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/6xLZogNignLKGFI0n6MPRF"
+     },
+     "href": "https://api.spotify.com/v1/tracks/6xLZogNignLKGFI0n6MPRF",
+     "id": "6xLZogNignLKGFI0n6MPRF",
+     "name": "幽雅に咲かせ、墨染の桜 - Border of Life",
+     "uri": "spotify:track:6xLZogNignLKGFI0n6MPRF",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/1KrtU8j1RWTvpqToNue1KI",
+      "id": "1KrtU8j1RWTvpqToNue1KI",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2736c88b033cc0146316c0a6039",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e026c88b033cc0146316c0a6039",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048516c88b033cc0146316c0a6039",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "オーケストラ稀翁玉",
+      "release_date": "2020-03-22",
+      "release_date_precision": "day",
+      "uri": "spotify:album:1KrtU8j1RWTvpqToNue1KI",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/2LJ2MdCBsdTwiKXi4h12Df"
+        },
+        "href": "https://api.spotify.com/v1/artists/2LJ2MdCBsdTwiKXi4h12Df",
+        "id": "2LJ2MdCBsdTwiKXi4h12Df",
+        "name": "外柿山",
+        "type": "artist",
+        "uri": "spotify:artist:2LJ2MdCBsdTwiKXi4h12Df"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/1KrtU8j1RWTvpqToNue1KI"
+      },
+      "total_tracks": 10
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/2LJ2MdCBsdTwiKXi4h12Df"
+       },
+       "href": "https://api.spotify.com/v1/artists/2LJ2MdCBsdTwiKXi4h12Df",
+       "id": "2LJ2MdCBsdTwiKXi4h12Df",
+       "name": "外柿山",
+       "type": "artist",
+       "uri": "spotify:artist:2LJ2MdCBsdTwiKXi4h12Df"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 112002,
+     "external_ids": {
+      "isrc": "JPW562001007"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/5wN5lzGwJYeDWbOdv896Mk"
+     },
+     "href": "https://api.spotify.com/v1/tracks/5wN5lzGwJYeDWbOdv896Mk",
+     "id": "5wN5lzGwJYeDWbOdv896Mk",
+     "name": "稀翁玉　～ Fairy Dance",
+     "uri": "spotify:track:5wN5lzGwJYeDWbOdv896Mk",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/1A8UnhX0sHY6RX6FEdY6BF",
+      "id": "1A8UnhX0sHY6RX6FEdY6BF",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2733daf812fc0fd2559c03c7c2a",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e023daf812fc0fd2559c03c7c2a",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048513daf812fc0fd2559c03c7c2a",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方永夜抄　～ Imperishable Night. サウンドトラック",
+      "release_date": "2004-08-15",
+      "release_date_precision": "day",
+      "uri": "spotify:album:1A8UnhX0sHY6RX6FEdY6BF",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/53UfU5Etv91LUU69GzTQ1X"
+        },
+        "href": "https://api.spotify.com/v1/artists/53UfU5Etv91LUU69GzTQ1X",
+        "id": "53UfU5Etv91LUU69GzTQ1X",
+        "name": "上海アリス幻樂団",
+        "type": "artist",
+        "uri": "spotify:artist:53UfU5Etv91LUU69GzTQ1X"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/1A8UnhX0sHY6RX6FEdY6BF"
+      },
+      "total_tracks": 21
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/53UfU5Etv91LUU69GzTQ1X"
+       },
+       "href": "https://api.spotify.com/v1/artists/53UfU5Etv91LUU69GzTQ1X",
+       "id": "53UfU5Etv91LUU69GzTQ1X",
+       "name": "上海アリス幻樂団",
+       "type": "artist",
+       "uri": "spotify:artist:53UfU5Etv91LUU69GzTQ1X"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 14,
+     "duration_ms": 369306,
+     "external_ids": {
+      "isrc": "JPW562102059"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/3Jm2CA4iyaiowucnuX5UuT"
+     },
+     "href": "https://api.spotify.com/v1/tracks/3Jm2CA4iyaiowucnuX5UuT",
+     "id": "3Jm2CA4iyaiowucnuX5UuT",
+     "name": "千年幻想郷　～ History of the Moon",
+     "uri": "spotify:track:3Jm2CA4iyaiowucnuX5UuT",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/0ygAJRulFFYdFAIAMloinK",
+      "id": "0ygAJRulFFYdFAIAMloinK",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273bfa286c2078ba5b82f23af2b",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02bfa286c2078ba5b82f23af2b",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851bfa286c2078ba5b82f23af2b",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "Mindless Act",
+      "release_date": "2013-05-26",
+      "release_date_precision": "day",
+      "uri": "spotify:album:0ygAJRulFFYdFAIAMloinK",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+        },
+        "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+        "id": "7EOnGG4jIYo7o8jt5Mnhox",
+        "name": "EastNewSound",
+        "type": "artist",
+        "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/0ygAJRulFFYdFAIAMloinK"
+      },
+      "total_tracks": 11
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+       },
+       "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+       "id": "7EOnGG4jIYo7o8jt5Mnhox",
+       "name": "EastNewSound",
+       "type": "artist",
+       "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 9,
+     "duration_ms": 284130,
+     "external_ids": {
+      "isrc": "JPW562101352"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2YwLOr9PSTSUnaH5zzqAha"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2YwLOr9PSTSUnaH5zzqAha",
+     "id": "2YwLOr9PSTSUnaH5zzqAha",
+     "name": "Urahara ff",
+     "uri": "spotify:track:2YwLOr9PSTSUnaH5zzqAha",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/2aQcdR9UyvzViAKBhJXloj",
+      "id": "2aQcdR9UyvzViAKBhJXloj",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273593828daa91faa4223ce2703",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02593828daa91faa4223ce2703",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851593828daa91faa4223ce2703",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "Scattered Destiny",
+      "release_date": "2009-03-08",
+      "release_date_precision": "day",
+      "uri": "spotify:album:2aQcdR9UyvzViAKBhJXloj",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+        },
+        "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+        "id": "7EOnGG4jIYo7o8jt5Mnhox",
+        "name": "EastNewSound",
+        "type": "artist",
+        "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/2aQcdR9UyvzViAKBhJXloj"
+      },
+      "total_tracks": 12
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+       },
+       "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+       "id": "7EOnGG4jIYo7o8jt5Mnhox",
+       "name": "EastNewSound",
+       "type": "artist",
+       "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 10,
+     "duration_ms": 378648,
+     "external_ids": {
+      "isrc": "JPW562101233"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/3Qfidao11b3LeNyLRF61H5"
+     },
+     "href": "https://api.spotify.com/v1/tracks/3Qfidao11b3LeNyLRF61H5",
+     "id": "3Qfidao11b3LeNyLRF61H5",
+     "name": "死奏憐音、玲瓏ノ終",
+     "uri": "spotify:track:3Qfidao11b3LeNyLRF61H5",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/7x5SSsObRQaTRLdqjlyTpV",
+      "id": "7x5SSsObRQaTRLdqjlyTpV",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273eae964e9361eaebab881430b",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02eae964e9361eaebab881430b",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851eae964e9361eaebab881430b",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "伝",
+      "release_date": "2016-12-29",
+      "release_date_precision": "day",
+      "uri": "spotify:album:7x5SSsObRQaTRLdqjlyTpV",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+        },
+        "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+        "id": "1eavaF4JYVytwilMtljNhO",
+        "name": "凋叶棕",
+        "type": "artist",
+        "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/7x5SSsObRQaTRLdqjlyTpV"
+      },
+      "total_tracks": 11
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+       },
+       "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+       "id": "1eavaF4JYVytwilMtljNhO",
+       "name": "凋叶棕",
+       "type": "artist",
+       "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 3,
+     "duration_ms": 223838,
+     "external_ids": {
+      "isrc": "JPW562003028"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/1EDLKluMaPn0HcQegAHlrn"
+     },
+     "href": "https://api.spotify.com/v1/tracks/1EDLKluMaPn0HcQegAHlrn",
+     "id": "1EDLKluMaPn0HcQegAHlrn",
+     "name": "狂言「九十九星降」",
+     "uri": "spotify:track:1EDLKluMaPn0HcQegAHlrn",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/57QpGweeeeJvbqqVKkpNe5",
+      "id": "57QpGweeeeJvbqqVKkpNe5",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2734b8a973490dd44a79571e00c",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e024b8a973490dd44a79571e00c",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048514b8a973490dd44a79571e00c",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "霧雨レクイエム",
+      "release_date": "2010-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:57QpGweeeeJvbqqVKkpNe5",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/4H3y8J1arm6BDOcwf3UBu5"
+        },
+        "href": "https://api.spotify.com/v1/artists/4H3y8J1arm6BDOcwf3UBu5",
+        "id": "4H3y8J1arm6BDOcwf3UBu5",
+        "name": "younoumi",
+        "type": "artist",
+        "uri": "spotify:artist:4H3y8J1arm6BDOcwf3UBu5"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/57QpGweeeeJvbqqVKkpNe5"
+      },
+      "total_tracks": 8
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/4H3y8J1arm6BDOcwf3UBu5"
+       },
+       "href": "https://api.spotify.com/v1/artists/4H3y8J1arm6BDOcwf3UBu5",
+       "id": "4H3y8J1arm6BDOcwf3UBu5",
+       "name": "younoumi",
+       "type": "artist",
+       "uri": "spotify:artist:4H3y8J1arm6BDOcwf3UBu5"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 4,
+     "duration_ms": 319890,
+     "external_ids": {
+      "isrc": "JPI961000192"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/3lteVq1A8733UPfIPFozJP"
+     },
+     "href": "https://api.spotify.com/v1/tracks/3lteVq1A8733UPfIPFozJP",
+     "id": "3lteVq1A8733UPfIPFozJP",
+     "name": "博麗霊夢は友に別れを告げる",
+     "uri": "spotify:track:3lteVq1A8733UPfIPFozJP",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/7KGCeN5DlxvtSIkwFDNbQH",
+      "id": "7KGCeN5DlxvtSIkwFDNbQH",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27303157b5371bd3b8ecea449a9",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0203157b5371bd3b8ecea449a9",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485103157b5371bd3b8ecea449a9",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方銀晶天獄",
+      "release_date": "2010-03-14",
+      "release_date_precision": "day",
+      "uri": "spotify:album:7KGCeN5DlxvtSIkwFDNbQH",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+        },
+        "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+        "id": "7lw3txgTpihF2On2QVtldq",
+        "name": "IOSYS",
+        "type": "artist",
+        "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/7KGCeN5DlxvtSIkwFDNbQH"
+      },
+      "total_tracks": 12
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7lw3txgTpihF2On2QVtldq"
+       },
+       "href": "https://api.spotify.com/v1/artists/7lw3txgTpihF2On2QVtldq",
+       "id": "7lw3txgTpihF2On2QVtldq",
+       "name": "IOSYS",
+       "type": "artist",
+       "uri": "spotify:artist:7lw3txgTpihF2On2QVtldq"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 8,
+     "duration_ms": 256252,
+     "external_ids": {
+      "isrc": "JPI961000029"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/0s2Z2hgWkhh4DRFtodw8vo"
+     },
+     "href": "https://api.spotify.com/v1/tracks/0s2Z2hgWkhh4DRFtodw8vo",
+     "id": "0s2Z2hgWkhh4DRFtodw8vo",
+     "name": "紫雨UNITED - まさかのアリス突撃編",
+     "uri": "spotify:track:0s2Z2hgWkhh4DRFtodw8vo",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/5yQZEY9adJI6fE9KOq367p",
+      "id": "5yQZEY9adJI6fE9KOq367p",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273ed72b1e0633b91b72ac71cd0",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02ed72b1e0633b91b72ac71cd0",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851ed72b1e0633b91b72ac71cd0",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "Cattleya 幻想写景 -妖-",
+      "release_date": "2011-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:5yQZEY9adJI6fE9KOq367p",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/0eFVVg97VFAlMg1tNoYfDJ"
+        },
+        "href": "https://api.spotify.com/v1/artists/0eFVVg97VFAlMg1tNoYfDJ",
+        "id": "0eFVVg97VFAlMg1tNoYfDJ",
+        "name": "Foxtail-Grass Studio",
+        "type": "artist",
+        "uri": "spotify:artist:0eFVVg97VFAlMg1tNoYfDJ"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/5yQZEY9adJI6fE9KOq367p"
+      },
+      "total_tracks": 9
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/0eFVVg97VFAlMg1tNoYfDJ"
+       },
+       "href": "https://api.spotify.com/v1/artists/0eFVVg97VFAlMg1tNoYfDJ",
+       "id": "0eFVVg97VFAlMg1tNoYfDJ",
+       "name": "Foxtail-Grass Studio",
+       "type": "artist",
+       "uri": "spotify:artist:0eFVVg97VFAlMg1tNoYfDJ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 7,
+     "duration_ms": 273560,
+     "external_ids": {
+      "isrc": "JPW561904962"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/6WFfxukgZo0QeFzDyshWwS"
+     },
+     "href": "https://api.spotify.com/v1/tracks/6WFfxukgZo0QeFzDyshWwS",
+     "id": "6WFfxukgZo0QeFzDyshWwS",
+     "name": "Cattleya",
+     "uri": "spotify:track:6WFfxukgZo0QeFzDyshWwS",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/0jxiipQzJFK79TMLZCRIZ6",
+      "id": "0jxiipQzJFK79TMLZCRIZ6",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27396350dab8a493ca50abc8d34",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0296350dab8a493ca50abc8d34",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485196350dab8a493ca50abc8d34",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方紅魔郷　～ the Embodiment of Scarlet Devil. サウンドトラック",
+      "release_date": "2002-08-11",
+      "release_date_precision": "day",
+      "uri": "spotify:album:0jxiipQzJFK79TMLZCRIZ6",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/53UfU5Etv91LUU69GzTQ1X"
+        },
+        "href": "https://api.spotify.com/v1/artists/53UfU5Etv91LUU69GzTQ1X",
+        "id": "53UfU5Etv91LUU69GzTQ1X",
+        "name": "上海アリス幻樂団",
+        "type": "artist",
+        "uri": "spotify:artist:53UfU5Etv91LUU69GzTQ1X"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/0jxiipQzJFK79TMLZCRIZ6"
+      },
+      "total_tracks": 17
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/53UfU5Etv91LUU69GzTQ1X"
+       },
+       "href": "https://api.spotify.com/v1/artists/53UfU5Etv91LUU69GzTQ1X",
+       "id": "53UfU5Etv91LUU69GzTQ1X",
+       "name": "上海アリス幻樂団",
+       "type": "artist",
+       "uri": "spotify:artist:53UfU5Etv91LUU69GzTQ1X"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 3,
+     "duration_ms": 129009,
+     "external_ids": {
+      "isrc": "JPW562102011"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/5l27uTmSawz0MycRttS5k3"
+     },
+     "href": "https://api.spotify.com/v1/tracks/5l27uTmSawz0MycRttS5k3",
+     "id": "5l27uTmSawz0MycRttS5k3",
+     "name": "妖魔夜行",
+     "uri": "spotify:track:5l27uTmSawz0MycRttS5k3",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/4hxKVHwZwkvBafQdvJFIXO",
+      "id": "4hxKVHwZwkvBafQdvJFIXO",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2738979c1d7b7462be0ef06e020",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e028979c1d7b7462be0ef06e020",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048518979c1d7b7462be0ef06e020",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "Tragical Garnet",
+      "release_date": "2016-08-13",
+      "release_date_precision": "day",
+      "uri": "spotify:album:4hxKVHwZwkvBafQdvJFIXO",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+        },
+        "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+        "id": "7EOnGG4jIYo7o8jt5Mnhox",
+        "name": "EastNewSound",
+        "type": "artist",
+        "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/4hxKVHwZwkvBafQdvJFIXO"
+      },
+      "total_tracks": 12
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/7EOnGG4jIYo7o8jt5Mnhox"
+       },
+       "href": "https://api.spotify.com/v1/artists/7EOnGG4jIYo7o8jt5Mnhox",
+       "id": "7EOnGG4jIYo7o8jt5Mnhox",
+       "name": "EastNewSound",
+       "type": "artist",
+       "uri": "spotify:artist:7EOnGG4jIYo7o8jt5Mnhox"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 10,
+     "duration_ms": 348500,
+     "external_ids": {
+      "isrc": "JPW562101170"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/088nuYS7yKt8DGTZLLaVIw"
+     },
+     "href": "https://api.spotify.com/v1/tracks/088nuYS7yKt8DGTZLLaVIw",
+     "id": "088nuYS7yKt8DGTZLLaVIw",
+     "name": "滲色血界、月狂ノ獄",
+     "uri": "spotify:track:088nuYS7yKt8DGTZLLaVIw",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/3XmsHV9gq72ENvqFvYf79V",
+      "id": "3XmsHV9gq72ENvqFvYf79V",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b27377dc10acd08f28f2d32e66b4",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e0277dc10acd08f28f2d32e66b4",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000485177dc10acd08f28f2d32e66b4",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "オールナイト・オブ・ナイツ",
+      "release_date": "2018-05-06",
+      "release_date_precision": "day",
+      "uri": "spotify:album:3XmsHV9gq72ENvqFvYf79V",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/6iCaBLgyK2nJqzSkCGrV4L"
+        },
+        "href": "https://api.spotify.com/v1/artists/6iCaBLgyK2nJqzSkCGrV4L",
+        "id": "6iCaBLgyK2nJqzSkCGrV4L",
+        "name": "COOL&CREATE",
+        "type": "artist",
+        "uri": "spotify:artist:6iCaBLgyK2nJqzSkCGrV4L"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/3XmsHV9gq72ENvqFvYf79V"
+      },
+      "total_tracks": 15
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1hcETYz9rvsdPogJ5LYG2H"
+       },
+       "href": "https://api.spotify.com/v1/artists/1hcETYz9rvsdPogJ5LYG2H",
+       "id": "1hcETYz9rvsdPogJ5LYG2H",
+       "name": "beatMARIO",
+       "type": "artist",
+       "uri": "spotify:artist:1hcETYz9rvsdPogJ5LYG2H"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 190498,
+     "external_ids": {
+      "isrc": "JPW561801119"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/23COHsoGsY4zDb5xrSocJo"
+     },
+     "href": "https://api.spotify.com/v1/tracks/23COHsoGsY4zDb5xrSocJo",
+     "id": "23COHsoGsY4zDb5xrSocJo",
+     "name": "ナイト・オブ・ナイツ",
+     "uri": "spotify:track:23COHsoGsY4zDb5xrSocJo",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/2IZ7lJW1dPOGXzdAIbWwTs",
+      "id": "2IZ7lJW1dPOGXzdAIbWwTs",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273f674facf2229d448f3683d6e",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02f674facf2229d448f3683d6e",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851f674facf2229d448f3683d6e",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方インストライク",
+      "release_date": "2012-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:2IZ7lJW1dPOGXzdAIbWwTs",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/6iCaBLgyK2nJqzSkCGrV4L"
+        },
+        "href": "https://api.spotify.com/v1/artists/6iCaBLgyK2nJqzSkCGrV4L",
+        "id": "6iCaBLgyK2nJqzSkCGrV4L",
+        "name": "COOL&CREATE",
+        "type": "artist",
+        "uri": "spotify:artist:6iCaBLgyK2nJqzSkCGrV4L"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/2IZ7lJW1dPOGXzdAIbWwTs"
+      },
+      "total_tracks": 17
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5GXwUtIBzM8Q9bj510r7EI"
+       },
+       "href": "https://api.spotify.com/v1/artists/5GXwUtIBzM8Q9bj510r7EI",
+       "id": "5GXwUtIBzM8Q9bj510r7EI",
+       "name": "ビートまりお",
+       "type": "artist",
+       "uri": "spotify:artist:5GXwUtIBzM8Q9bj510r7EI"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 5,
+     "duration_ms": 205680,
+     "external_ids": {
+      "isrc": "JPW561801041"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/1LtfbFMuaZRjgbsA7cNBtU"
+     },
+     "href": "https://api.spotify.com/v1/tracks/1LtfbFMuaZRjgbsA7cNBtU",
+     "id": "1LtfbFMuaZRjgbsA7cNBtU",
+     "name": "最終鬼畜妹フランドール・Ｓ",
+     "uri": "spotify:track:1LtfbFMuaZRjgbsA7cNBtU",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/6OjerRgsMtATSrm9KtwRWn",
+      "id": "6OjerRgsMtATSrm9KtwRWn",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273873e71c4bbf89bea42f24e7e",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02873e71c4bbf89bea42f24e7e",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851873e71c4bbf89bea42f24e7e",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方歌ってみた　配信Ver",
+      "release_date": "2019-08-12",
+      "release_date_precision": "day",
+      "uri": "spotify:album:6OjerRgsMtATSrm9KtwRWn",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/5ofxS8vbpzqmcgfs8LouBQ"
+        },
+        "href": "https://api.spotify.com/v1/artists/5ofxS8vbpzqmcgfs8LouBQ",
+        "id": "5ofxS8vbpzqmcgfs8LouBQ",
+        "name": "森羅万象",
+        "type": "artist",
+        "uri": "spotify:artist:5ofxS8vbpzqmcgfs8LouBQ"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/6OjerRgsMtATSrm9KtwRWn"
+      },
+      "total_tracks": 9
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5ofxS8vbpzqmcgfs8LouBQ"
+       },
+       "href": "https://api.spotify.com/v1/artists/5ofxS8vbpzqmcgfs8LouBQ",
+       "id": "5ofxS8vbpzqmcgfs8LouBQ",
+       "name": "森羅万象",
+       "type": "artist",
+       "uri": "spotify:artist:5ofxS8vbpzqmcgfs8LouBQ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 2,
+     "duration_ms": 279173,
+     "external_ids": {
+      "isrc": "JPW561907046"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2WAoDHzmDdQYxGcihUmsDP"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2WAoDHzmDdQYxGcihUmsDP",
+     "id": "2WAoDHzmDdQYxGcihUmsDP",
+     "name": "Help me, ERINNNNNN!!森羅万象Ver",
+     "uri": "spotify:track:2WAoDHzmDdQYxGcihUmsDP",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/4qP2aA93fcmzSzU0U8BmSF",
+      "id": "4qP2aA93fcmzSzU0U8BmSF",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2737601ffae564cd7676bde250b",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e027601ffae564cd7676bde250b",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048517601ffae564cd7676bde250b",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "Paranoia THE BEST-7th anniversary-",
+      "release_date": "2019-08-12",
+      "release_date_precision": "day",
+      "uri": "spotify:album:4qP2aA93fcmzSzU0U8BmSF",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/14Bka8o4EJSjp7x7bpFHyP"
+        },
+        "href": "https://api.spotify.com/v1/artists/14Bka8o4EJSjp7x7bpFHyP",
+        "id": "14Bka8o4EJSjp7x7bpFHyP",
+        "name": "digital wing",
+        "type": "artist",
+        "uri": "spotify:artist:14Bka8o4EJSjp7x7bpFHyP"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/4qP2aA93fcmzSzU0U8BmSF"
+      },
+      "total_tracks": 13
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/14Bka8o4EJSjp7x7bpFHyP"
+       },
+       "href": "https://api.spotify.com/v1/artists/14Bka8o4EJSjp7x7bpFHyP",
+       "id": "14Bka8o4EJSjp7x7bpFHyP",
+       "name": "digital wing",
+       "type": "artist",
+       "uri": "spotify:artist:14Bka8o4EJSjp7x7bpFHyP"
+      },
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5rPvFyKSGl6qH3czNk3rov"
+       },
+       "href": "https://api.spotify.com/v1/artists/5rPvFyKSGl6qH3czNk3rov",
+       "id": "5rPvFyKSGl6qH3czNk3rov",
+       "name": "花たん",
+       "type": "artist",
+       "uri": "spotify:artist:5rPvFyKSGl6qH3czNk3rov"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 1,
+     "duration_ms": 251690,
+     "external_ids": {
+      "isrc": "JPW561907106"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/7bBDOcMYATFsL4CkHbvVpP"
+     },
+     "href": "https://api.spotify.com/v1/tracks/7bBDOcMYATFsL4CkHbvVpP",
+     "id": "7bBDOcMYATFsL4CkHbvVpP",
+     "name": "Paranoia - Original MIX",
+     "uri": "spotify:track:7bBDOcMYATFsL4CkHbvVpP",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/5YhP3pRxaqcEEApP6jOzA4",
+      "id": "5YhP3pRxaqcEEApP6jOzA4",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b2731537d157e4614a176c5341f6",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e021537d157e4614a176c5341f6",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d000048511537d157e4614a176c5341f6",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "星月トラジコメディー",
+      "release_date": "2017-08-11",
+      "release_date_precision": "day",
+      "uri": "spotify:album:5YhP3pRxaqcEEApP6jOzA4",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/3nFZFc0DNsp0FPy1E3u78l"
+        },
+        "href": "https://api.spotify.com/v1/artists/3nFZFc0DNsp0FPy1E3u78l",
+        "id": "3nFZFc0DNsp0FPy1E3u78l",
+        "name": "Yonder Voice",
+        "type": "artist",
+        "uri": "spotify:artist:3nFZFc0DNsp0FPy1E3u78l"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/5YhP3pRxaqcEEApP6jOzA4"
+      },
+      "total_tracks": 8
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/3nFZFc0DNsp0FPy1E3u78l"
+       },
+       "href": "https://api.spotify.com/v1/artists/3nFZFc0DNsp0FPy1E3u78l",
+       "id": "3nFZFc0DNsp0FPy1E3u78l",
+       "name": "Yonder Voice",
+       "type": "artist",
+       "uri": "spotify:artist:3nFZFc0DNsp0FPy1E3u78l"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 8,
+     "duration_ms": 218181,
+     "external_ids": {
+      "isrc": "JPW561901288"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/5LabnTtj9418tPCqLqbaji"
+     },
+     "href": "https://api.spotify.com/v1/tracks/5LabnTtj9418tPCqLqbaji",
+     "id": "5LabnTtj9418tPCqLqbaji",
+     "name": "星空の花束",
+     "uri": "spotify:track:5LabnTtj9418tPCqLqbaji",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/6OjerRgsMtATSrm9KtwRWn",
+      "id": "6OjerRgsMtATSrm9KtwRWn",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273873e71c4bbf89bea42f24e7e",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02873e71c4bbf89bea42f24e7e",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851873e71c4bbf89bea42f24e7e",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "東方歌ってみた　配信Ver",
+      "release_date": "2019-08-12",
+      "release_date_precision": "day",
+      "uri": "spotify:album:6OjerRgsMtATSrm9KtwRWn",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/5ofxS8vbpzqmcgfs8LouBQ"
+        },
+        "href": "https://api.spotify.com/v1/artists/5ofxS8vbpzqmcgfs8LouBQ",
+        "id": "5ofxS8vbpzqmcgfs8LouBQ",
+        "name": "森羅万象",
+        "type": "artist",
+        "uri": "spotify:artist:5ofxS8vbpzqmcgfs8LouBQ"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/6OjerRgsMtATSrm9KtwRWn"
+      },
+      "total_tracks": 9
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/5ofxS8vbpzqmcgfs8LouBQ"
+       },
+       "href": "https://api.spotify.com/v1/artists/5ofxS8vbpzqmcgfs8LouBQ",
+       "id": "5ofxS8vbpzqmcgfs8LouBQ",
+       "name": "森羅万象",
+       "type": "artist",
+       "uri": "spotify:artist:5ofxS8vbpzqmcgfs8LouBQ"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 8,
+     "duration_ms": 222266,
+     "external_ids": {
+      "isrc": "JPW561907052"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/2DHCLCTgWLWhgXtHK5D33b"
+     },
+     "href": "https://api.spotify.com/v1/tracks/2DHCLCTgWLWhgXtHK5D33b",
+     "id": "2DHCLCTgWLWhgXtHK5D33b",
+     "name": "Paranoia(SBver1 Remix)",
+     "uri": "spotify:track:2DHCLCTgWLWhgXtHK5D33b",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   },
+   {
+    "added_at": "2026-02-22T01:47:56Z",
+    "added_by": {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/user/user123"
+     },
+     "href": "https://api.spotify.com/v1/users/user123",
+     "id": "user123",
+     "type": "user",
+     "uri": "spotify:user:user123"
+    },
+    "is_local": false,
+    "primary_color": null,
+    "item": {
+     "available_markets": [],
+     "is_playable": true,
+     "explicit": false,
+     "type": "track",
+     "episode": false,
+     "track": true,
+     "album": {
+      "available_markets": [],
+      "is_playable": true,
+      "type": "album",
+      "album_type": "album",
+      "href": "https://api.spotify.com/v1/albums/5BxLnraFa9SBgSvCkUTu2k",
+      "id": "5BxLnraFa9SBgSvCkUTu2k",
+      "images": [
+       {
+        "url": "https://i.scdn.co/image/ab67616d0000b273e217c4565f83cc228238cd1e",
+        "width": 640,
+        "height": 640
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00001e02e217c4565f83cc228238cd1e",
+        "width": 300,
+        "height": 300
+       },
+       {
+        "url": "https://i.scdn.co/image/ab67616d00004851e217c4565f83cc228238cd1e",
+        "width": 64,
+        "height": 64
+       }
+      ],
+      "name": "宴",
+      "release_date": "2009-12-30",
+      "release_date_precision": "day",
+      "uri": "spotify:album:5BxLnraFa9SBgSvCkUTu2k",
+      "artists": [
+       {
+        "external_urls": {
+         "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+        },
+        "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+        "id": "1eavaF4JYVytwilMtljNhO",
+        "name": "凋叶棕",
+        "type": "artist",
+        "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+       }
+      ],
+      "external_urls": {
+       "spotify": "https://open.spotify.com/album/5BxLnraFa9SBgSvCkUTu2k"
+      },
+      "total_tracks": 11
+     },
+     "artists": [
+      {
+       "external_urls": {
+        "spotify": "https://open.spotify.com/artist/1eavaF4JYVytwilMtljNhO"
+       },
+       "href": "https://api.spotify.com/v1/artists/1eavaF4JYVytwilMtljNhO",
+       "id": "1eavaF4JYVytwilMtljNhO",
+       "name": "凋叶棕",
+       "type": "artist",
+       "uri": "spotify:artist:1eavaF4JYVytwilMtljNhO"
+      }
+     ],
+     "disc_number": 1,
+     "track_number": 2,
+     "duration_ms": 374040,
+     "external_ids": {
+      "isrc": "JPW562002788"
+     },
+     "external_urls": {
+      "spotify": "https://open.spotify.com/track/5ztm51HtrekrUutiNixaoe"
+     },
+     "href": "https://api.spotify.com/v1/tracks/5ztm51HtrekrUutiNixaoe",
+     "id": "5ztm51HtrekrUutiNixaoe",
+     "name": "どうして…",
+     "uri": "spotify:track:5ztm51HtrekrUutiNixaoe",
+     "is_local": false
+    },
+    "video_thumbnail": {
+     "url": null
+    }
+   }
+  ],
+  "limit": 100,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total": 43
+ },
+ "type": "playlist",
+ "uri": "spotify:playlist:6pr27QHBmu01ZWzYyUq7Ls"
+}

@@ -171,7 +171,7 @@ CYD **不會**發出聲音，也**不會**連藍牙音響。這是使用者在�
 | 喜歡的歌 | `GET /me/tracks?limit=50&offset=` |
 | 最近播放 | `GET /me/player/recently-played?limit=50` |
 | 專輯 | `GET /albums/{id}`、`GET /albums/{id}/tracks` |
-| 歌手 | `GET /artists/{id}`、`GET /artists/{id}/albums?include_groups=album,single` |
+| 歌手 | `GET /artists/{id}`、`GET /artists/{id}/albums?include_groups=album,single&limit=10&offset=`（`limit` 上限 10，實測） |
 | 搜尋 | `GET /search?q=&type=track,artist,album,playlist&limit=10&offset=`（不帶 `market`：`from_token` 需要 `user-read-private` 權限，實測回 403） |
 | 播放某個 context | `PUT /me/player/play`，body 帶 `{context_uri, offset:{uri}}` 或 `{uris:[…]}` |
 | 加入待播 | `POST /me/player/queue?uri=` |
