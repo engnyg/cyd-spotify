@@ -916,9 +916,11 @@ JRESULT jd_mcu_output(
         unsigned int n = rx * ry;
 
         do {
-            w = (*s++ & 0xF8) << 8;     /* RRRRR----------- */
-            w |= (*s++ & 0xFC) << 3;    /* -----GGGGGG----- */
-            w |= *s++ >> 3;             /* -----------BBBBB */
+            /* LVGL's copy builds the RGB888 MCU in B,G,R byte order (see above). */
+            uint8_t b = *s++, g = *s++, r = *s++;
+            w = (r & 0xF8) << 8;        /* RRRRR----------- */
+            w |= (g & 0xFC) << 3;       /* -----GGGGGG----- */
+            w |= b >> 3;                /* -----------BBBBB */
             *d++ = w;
         } while(--n);
     }

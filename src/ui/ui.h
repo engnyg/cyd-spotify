@@ -80,6 +80,9 @@ lv_obj_t* ui_list(lv_obj_t* parent, int y, int h);
 lv_obj_t* ui_list_row(lv_obj_t* list, const sp::ListRow& row, const lv_image_dsc_t* thumb, const char* rightIcon,
                       int height = 38);
 lv_obj_t* ui_label(lv_obj_t* parent, const char* text, const lv_font_t* font, uint32_t color);
+// Makes a label exactly one line tall, so LV_LABEL_LONG_MODE_DOTS truncates instead of wrapping
+// (with a content-sized height LVGL wraps long text onto extra lines that overlap the next row).
+void ui_single_line(lv_obj_t* label);
 void ui_drawer_open();
 // Chip tabs ("歌單 / 喜歡的歌 / 最近播放"). Returns the container; cb gets the index as user data.
 lv_obj_t* ui_chips(lv_obj_t* parent, const char* const* labels, int count, int selected, lv_event_cb_t cb);

@@ -286,7 +286,11 @@ lv_obj_t* detail_create(const RouteArg* arg) {
   det_title = ui_label(col, det_arg.text, FONT_BODY, theme::kText);
   lv_label_set_long_mode(det_title, LV_LABEL_LONG_MODE_DOTS);
   lv_obj_set_width(det_title, lv_pct(100));
+  ui_single_line(det_title);
   det_sub = ui_label(col, "", FONT_SMALL, theme::kMuted);
+  lv_label_set_long_mode(det_sub, LV_LABEL_LONG_MODE_DOTS);
+  lv_obj_set_width(det_sub, lv_pct(100));
+  ui_single_line(det_sub);
   det_pills = lv_obj_create(head);
   lv_obj_remove_style_all(det_pills);
   lv_obj_set_size(det_pills, LV_SIZE_CONTENT, LV_SIZE_CONTENT);

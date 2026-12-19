@@ -399,6 +399,7 @@ lv_obj_t* search_create(const RouteArg* arg) {
   lv_obj_t* q = ui_label(field, s_query.c_str(), FONT_BODY, theme::kText);
   lv_label_set_long_mode(q, LV_LABEL_LONG_MODE_DOTS);
   lv_obj_set_width(q, 200);
+  ui_single_line(q);
 
   s_chips = ui_chips(scr, kSearchTabs, 4, 0, s_on_tab);
   lv_obj_set_pos(s_chips, 0, 34);

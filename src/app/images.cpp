@@ -83,7 +83,8 @@ class JpegSink : public ResponseSink {
       return;
     }
     uint8_t scale = 0;
-    while (scale < 3 && (jd.width >> (scale + 1)) >= unsigned(size_) && (jd.height >> (scale + 1)) >= unsigned(size_))
+    // LVGL's TJpgDec has no 1/8 (DC-only) path, so scale at most 1/4.
+    while (scale < 2 && (jd.width >> (scale + 1)) >= unsigned(size_) && (jd.height >> (scale + 1)) >= unsigned(size_))
       ++scale;
     ctx.offX = int((jd.width >> scale) - size_) / 2;
     ctx.offY = int((jd.height >> scale) - size_) / 2;

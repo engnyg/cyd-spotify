@@ -45,6 +45,13 @@ lv_obj_t* ui_label(lv_obj_t* parent, const char* text, const lv_font_t* font, ui
   return l;
 }
 
+void ui_single_line(lv_obj_t* label) {
+  const lv_font_t* f = lv_obj_get_style_text_font(label, LV_PART_MAIN);
+  int32_t h = lv_font_get_line_height(f);
+  int32_t cjk = lv_font_get_line_height(FONT_CJK);  // fallback glyphs may be taller
+  lv_obj_set_height(label, h > cjk ? h : cjk);
+}
+
 lv_obj_t* ui_icon_button(lv_obj_t* parent, const char* icon, const lv_font_t* font, int size, lv_event_cb_t cb,
                          void* user) {
   lv_obj_t* b = lv_button_create(parent);
@@ -98,6 +105,7 @@ lv_obj_t* ui_top_bar(lv_obj_t* parent, const char* leftIcon, const char* title, 
     lv_obj_t* t = ui_label(bar, title, FONT_TITLE, theme::kText);
     lv_label_set_long_mode(t, LV_LABEL_LONG_MODE_DOTS);
     lv_obj_set_width(t, 320 - 2 * 40);
+    ui_single_line(t);
     lv_obj_align(t, LV_ALIGN_LEFT_MID, 38, 0);
   }
   if (rightIcon) {
@@ -149,10 +157,12 @@ lv_obj_t* ui_list_row(lv_obj_t* list, const sp::ListRow& row, const lv_image_dsc
   lv_obj_t* t = ui_label(col, row.title.c_str(), FONT_BODY, theme::kText);
   lv_label_set_long_mode(t, LV_LABEL_LONG_MODE_DOTS);
   lv_obj_set_width(t, lv_pct(100));
+  ui_single_line(t);
   if (!row.subtitle.empty()) {
     lv_obj_t* s = ui_label(col, row.subtitle.c_str(), FONT_SMALL, theme::kMuted);
     lv_label_set_long_mode(s, LV_LABEL_LONG_MODE_DOTS);
     lv_obj_set_width(s, lv_pct(100));
+    ui_single_line(s);
   }
   if (rightIcon) ui_label(r, rightIcon, FONT_ICON, theme::kMuted);
   return r;

@@ -150,6 +150,7 @@ lv_obj_t* label_at(lv_obj_t* parent, int x, int y, int w, const lv_font_t* font,
   lv_obj_set_pos(l, x, y);
   lv_obj_set_width(l, w);
   lv_label_set_long_mode(l, LV_LABEL_LONG_MODE_DOTS);
+  ui_single_line(l);
   return l;
 }
 }  // namespace
@@ -192,6 +193,7 @@ lv_obj_t* now_playing_create(const RouteArg*) {
   device_name = ui_label(dev, "", FONT_SMALL, theme::kMuted);
   lv_label_set_long_mode(device_name, LV_LABEL_LONG_MODE_DOTS);
   lv_obj_set_width(device_name, 130);
+  ui_single_line(device_name);
 
   shuffle_btn = ui_icon_button(scr, ICON_SHUFFLE, FONT_ICON, 30, on_shuffle);
   lv_obj_set_pos(shuffle_btn, 150, 112);
