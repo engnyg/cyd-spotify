@@ -9,6 +9,8 @@ ScreenPower screenPowerFor(uint32_t idleMs, bool isPlaying) {
   return ScreenPower::On;
 }
 
+bool timeReached(uint32_t now, uint32_t deadline) { return int32_t(now - deadline) >= 0; }
+
 uint32_t pollIntervalMs(ScreenPower power, bool isPlaying) {
   switch (power) {
     case ScreenPower::Off:

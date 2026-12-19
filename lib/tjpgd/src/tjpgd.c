@@ -888,6 +888,41 @@ JRESULT jd_mcu_output(
                 }
             }
         }
+
+#if JD_USE_SCALE
+        /* Descale the MCU rectangular (restored from upstream TJpgDec R0.03: LVGL's copy dropped
+           it, which scrambled every 1/2 and 1/4 decode). Byte order does not matter here. */
+        if(jd->scale) {
+            unsigned int x, y, r, g, b, s, w, a;
+            uint8_t * op;
+
+            s = jd->scale * 2;  /* Number of shifts for averaging */
+            w = 1 << jd->scale; /* Width of square */
+            a = (mx - w) * (JD_FORMAT != 2 ? 3 : 1);    /* Bytes to skip for next line in the square */
+            op = (uint8_t *)jd->workbuf;
+            for(iy = 0; iy < my; iy += w) {
+                for(ix = 0; ix < mx; ix += w) {
+                    pix = (uint8_t *)jd->workbuf + (iy * mx + ix) * (JD_FORMAT != 2 ? 3 : 1);
+                    r = g = b = 0;
+                    for(y = 0; y < w; y++) {    /* Accumulate RGB value in the square */
+                        for(x = 0; x < w; x++) {
+                            r += *pix++;
+                            if(JD_FORMAT != 2) {
+                                g += *pix++;
+                                b += *pix++;
+                            }
+                        }
+                        pix += a;
+                    }
+                    *op++ = (uint8_t)(r >> s);
+                    if(JD_FORMAT != 2) {
+                        *op++ = (uint8_t)(g >> s);
+                        *op++ = (uint8_t)(b >> s);
+                    }
+                }
+            }
+        }
+#endif
     }
 
     /* Squeeze up pixel table if a part of MCU is to be truncated */

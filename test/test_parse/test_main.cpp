@@ -257,6 +257,18 @@ static void test_truncate_utf8() {
   TEST_ASSERT_EQUAL_STRING("晴天", short_s.c_str());
 }
 
+static void test_long_mosaic_url_kept() {
+  // Spotify mosaic playlist images have ~190-character URLs.
+  const char* url =
+      "https://mosaic.scdn.co/60/ab67616d00001e021bed192de13d5ac9e82250ccab67616d00001e0234600e0d86be12920c373859"
+      "ab67616d00001e02598f07f8f668fa83999cae87ab67616d00001e02e5deed39f06395c8c5936656";
+  std::string json = std::string(R"({"total":1,"next":null,"items":[{"type":"playlist","id":"p","uri":"spotify:playlist:p",)") +
+                     R"("name":"Mix","owner":{"id":"u"},"items":{"total":3},"images":[{"url":")" + url +
+                     R"(","width":60}]}]})";
+  Page p = parsePage(json.c_str(), PageKind::MyPlaylists);
+  TEST_ASSERT_EQUAL_STRING(url, p.rows[0].thumbUrl.c_str());
+}
+
 static void test_long_title_capped() {
   std::string longName;
   for (int i = 0; i < 170; ++i) longName += "晴";  // 510 bytes
@@ -287,5 +299,6 @@ int main() {
   RUN_TEST(test_contains);
   RUN_TEST(test_truncate_utf8);
   RUN_TEST(test_long_title_capped);
+  RUN_TEST(test_long_mosaic_url_kept);
   return UNITY_END();
 }

@@ -32,13 +32,11 @@ RetryDecision decide(const HttpOutcome& o) {
       d.delayMs = waitMs;
       return d;
     }
+    // Never wait inside the network task (it froze every control for up to 90 s): fail now and
+    // let the caller pause polling for delayMs.
     if (waitMs > kRetryAfterCapMs) waitMs = kRetryAfterCapMs;
     d.delayMs = waitMs;
-    if (o.attempt >= kMaxRateLimitAttempts) {
-      d.kind = ErrorKind::RateLimited;
-      return d;
-    }
-    d.action = RetryDecision::Retry;
+    d.kind = ErrorKind::RateLimited;
     return d;
   }
   if (o.status >= 500) {

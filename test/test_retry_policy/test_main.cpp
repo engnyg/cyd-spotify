@@ -33,8 +33,11 @@ static void test_401_refresh_once() {
 }
 
 static void test_429_retry_after() {
+  // No waiting inside the network task (it froze the UI for up to 90 s): fail at once and let
+  // the backend pause polling for delayMs.
   RetryDecision d = decide(out(429, 5));
-  TEST_ASSERT_EQUAL(RetryDecision::Retry, d.action);
+  TEST_ASSERT_EQUAL(RetryDecision::Fail, d.action);
+  TEST_ASSERT_EQUAL(ErrorKind::RateLimited, d.kind);
   TEST_ASSERT_EQUAL_UINT32(5000, d.delayMs);
 }
 
@@ -42,10 +45,9 @@ static void test_429_cap() { TEST_ASSERT_EQUAL_UINT32(30000, decide(out(429, 120
 
 static void test_429_default() { TEST_ASSERT_EQUAL_UINT32(1000, decide(out(429)).delayMs); }
 
-static void test_429_give_up() {
-  RetryDecision d = decide(out(429, 5, "", true, 3));
-  TEST_ASSERT_EQUAL(RetryDecision::Fail, d.action);
-  TEST_ASSERT_EQUAL(ErrorKind::RateLimited, d.kind);
+static void test_429_never_retries() {
+  for (uint8_t attempt = 0; attempt < 4; ++attempt)
+    TEST_ASSERT_EQUAL(RetryDecision::Fail, decide(out(429, 5, "", true, attempt)).action);
 }
 
 static void test_quota() {
@@ -106,7 +108,7 @@ int main() {
   RUN_TEST(test_429_retry_after);
   RUN_TEST(test_429_cap);
   RUN_TEST(test_429_default);
-  RUN_TEST(test_429_give_up);
+  RUN_TEST(test_429_never_retries);
   RUN_TEST(test_quota);
   RUN_TEST(test_5xx_get_once);
   RUN_TEST(test_no_active_device);

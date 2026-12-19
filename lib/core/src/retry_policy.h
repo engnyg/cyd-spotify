@@ -38,7 +38,6 @@ struct RetryDecision {
 };
 
 inline constexpr uint32_t kRetryAfterCapMs = 30000;
-inline constexpr uint8_t kMaxRateLimitAttempts = 3;
 
 RetryDecision decide(const HttpOutcome& o);
 // Toast text for an error (Global Constraints copy); empty when nothing should be shown.

@@ -17,7 +17,7 @@ enum class DeviceType : uint8_t { Smartphone, Computer, Speaker, TV, Other };
 // String caps in bytes (UTF-8 safe truncation, see utf8.h).
 inline constexpr size_t kTitleMax = 160;
 inline constexpr size_t kSubMax = 160;
-inline constexpr size_t kUrlMax = 120;
+inline constexpr size_t kUrlMax = 240;  // mosaic playlist images are ~190 chars
 inline constexpr size_t kIdMax = 64;
 
 // Token endpoint response. refreshToken is empty when the response did not include one;
